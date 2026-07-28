@@ -1,6 +1,6 @@
 # impl-77 — C3R.l: the composition twin (does the birth-stock saving motive win once the pricing and satiation walls are removed?)
 
-Status (spec): **v2.1 — dual review + confirm pass folded. BUILD-READY.**
+Status (spec): **v2.2 — dual review + two confirm passes folded. BUILD-READY.**
 
 This milestone does **not extend** the C3R arc. It **audits the arc's terminal claim** — the
 falsification twin C3R owes itself before that claim founds a successor programme.
@@ -117,6 +117,51 @@ The confirm pass also verified `saving_allocation_obs = true` is safe: runtime-o
 footprint is tag 32 (`digest.rs:649`), and a landed test proves ON is OFF-plus-that-tag with no
 behavioural drift (`saving_allocation_obs.rs:93`). Identical within each arm, so G-6 holds and no
 golden moves.
+
+### −0.7 Second confirm-pass fold (v2.2 — the control-inertness defect)
+
+A second confirm pass on v2.1 verified the substrate is coherent (see below) and found **one
+remaining defect of the same class as the two that killed v1 and v2**: a pre-registered design that
+converts an *un-measured substrate behaviour* into either an uninterpretable abort or a wrong bucket.
+
+**The defect.** §−0.6 #4 made three of G-2b's four legs conditional but left the fourth —
+`off_flour_baked == 0` in (Off, Off) — as an unconditional suite-failing guard. That condition is a
+**measured property of the C3R.k substrate** (5/5), not an invariant of this never-run one. This
+substrate is precisely where the control might bake unaided: earned transfers keep producer-house
+members gold-funded → heirs survive past founder death (the mechanism C3R.k lacked) → a surviving,
+less-satiated holder posts a flour ask → the L2 appraisal reads it → an heir adopts and bakes.
+Two ways that bites:
+
+1. **As a guard:** any walled, V-1-passing seed with `off_flour_baked > 0` **panics `cargo test`**,
+   aborting the pre-registered grid mid-build — forcing exactly the stop-and-report the design
+   elsewhere works to avoid, or inviting the build loop to "fix" it by weakening the guard.
+2. **If merely dropped:** the hole moves into the classifier. States 5–7 of v2.1 never consulted the
+   (Off, Off) control's sustain, so a self-sustaining substrate would classify
+   `SAVING_ALONE_CROSSES` → `SAVING-SUFFICES`, crediting the saving motive with what the substrate
+   does alone. (The panic was masking this misattribution; both handlings are wrong.)
+
+**Fixed** by demoting the leg to a measurement and adding the `CONTROL_NOT_INERT` per-seed state,
+ordered ahead of `SAVING_ALONE_CROSSES` so a self-recovering control routes to `GRID-INVALID`.
+
+**Substrate verified.** The pass traced the constructor chain and confirmed §−0.6 #1: `frontier()` →
+`frontier_endogenous()` sets `producer_subsistence = 4` (`scenarios.rs:294`) and nothing on the path
+to `..._heritable()` resets it, so **every landed C3R.k result did run with the mint**. `..._earned()`
+retires it by *quantity* (`= 0`, `scenarios.rs:441`), not by flag, so restoring 4 is coherent rather
+than contradictory, and `run_earned_provisioning_transfers` (`phases.rs:2984-3041`) is an orthogonal
+conserved transfer that composes with the mint.
+
+**One measurement obligation added.** Per C3R.c, the earned transfer fired **zero times in all
+fifteen runs** (the 16-gold child endowment against a price of ≈1 leaves the gap never positive,
+`scenarios.rs:311`, `phases.rs:3001`). The substrate is therefore likely "C3R.k with the gate open
+and near-inert transfers" — good for anchor fidelity. **The write-up must report
+`provisioning_transfers` before describing `earned_provisioning` as a live confound** rather than
+assuming it from the flag being set (§2.4 lens 7).
+
+**Minor items folded:** lens 5 is undefined on a no-wall seed (no `W` to delta from) → report
+whole-run or `N/A` there; `MATCHED_LIFT`/`ADVERSE` pinned to **either** lens, not both;
+`chain_config_birth_stock_saving_active` is a **private** fn (`mod.rs:14787`) so G-2a must replicate
+the predicate from the public fields; a 5/5 `ASK_ALONE_CROSSES` grid lands in `HETEROGENEOUS`, which
+is safe (it draws no conclusion) and is noted so it is not mistaken for an oversight.
 
 ---
 
@@ -238,6 +283,10 @@ arc-relevant evidence.
 6. **Succession/exit**: the census-row inheritor join and vocation-transition tracking the C3R.k
    harness itself uses (`surplus_ask.rs:495-501`, `candidate_recorded_inheritor`) plus the landed
    exit attribution — **not** the closure-gated `burden.rs` events (§−0.4).
+7. **Earned-transfer activity** (the substrate-delta check, §−0.7): `provisioning_transfers` /
+   `provisioning_gold` from the earned-provisioning stats (`phases.rs:3015-3030`). Reported in every
+   cell. C3R.c measured **zero** firings in 15/15 runs, so this lens establishes whether the one
+   real delta versus the C3R.k anchor is live or inert — it may **not** be assumed from the flag.
 
 ### 2.5 Hard guards (suite-failing) and validity checks
 
@@ -247,12 +296,15 @@ arc-relevant evidence.
 - **G-2a gate-active.** `chain_config_birth_stock_saving_active` is **true** in both saving-On cells
   and **false** in both saving-Off cells. This is the §−0.1 tripwire and is not optional.
 - **G-2b lever delivers — CONDITIONAL.** Evaluated only on seeds that have an applicable wall
-  (§2.3) *and* pass V-1. On those seeds, in (On, Off): `delivered()` holds per the landed join, and
-  `off_flour_baked == 0` in (Off, Off). A dead lever must fail here, not silently corrupt the joint
-  cell (§−0.5 #5). Seeds without a wall or failing V-1 are **reported as invalid states, never
-  suite-failures** — a seed cannot both hard-fail a guard and participate in `GRID-INVALID`
-  (§−0.6 #4). If the wall/V-1 hold but delivery does not, the seed is `INVALID_DELIVERY`, not a
-  guard violation.
+  (§2.3) *and* pass V-1. On those seeds, in (On, Off): `delivered()` holds per the landed join.
+  A dead lever must fail here, not silently corrupt the joint cell (§−0.5 #5). Seeds without a wall
+  or failing V-1 are **reported as invalid states, never suite-failures** — a seed cannot both
+  hard-fail a guard and participate in `GRID-INVALID` (§−0.6 #4). If the wall/V-1 hold but delivery
+  does not, the seed is `INVALID_DELIVERY`, not a guard violation.
+  **The control's inertness is NOT a guard.** `off_flour_baked == 0` is a *measured property of the
+  C3R.k substrate* (5/5, `surplus_ask.rs:5-15`), **not an invariant of this one** (§−0.7). A
+  (Off, Off) cell that bakes flour post-`W` classifies the seed `CONTROL_NOT_INERT` — a
+  measurement, never a suite failure.
 - **G-3 substrate identity.** Assert the constructed config equals the §2.1 recipe field-by-field
   (constructor-delta assertions — *not* identity to another test crate's private fn), and assert the
   redundant/no-op fields hold the values §2.1 names.
@@ -284,14 +336,22 @@ isolation (§−0.6 #5).
 | 2 | `INVALID_ASK` | V-1 fails in a lever-On cell |
 | 3 | `INVALID_DELIVERY` | wall and V-1 hold, but (On, Off) does not `deliver()` |
 | 4 | `NO_OVERLAP` | V-2 fails in (On, On) |
-| 5 | `SAVING_ALONE_CROSSES` | (Off, On) sustains |
-| 6 | `ASK_ALONE_CROSSES` | (On, Off) sustains |
-| 7 | `JOINT_CROSSES` | (On, On) sustains (and, by ordering, neither single-lever cell did) |
-| 8 | `MATCHED_LIFT` | (On, On) strictly exceeds **both** single-lever cells on lens 3 or lens 6 (producer-house births, or living Bakers at horizon) |
-| 9 | `ADVERSE` | (On, On) strictly below **both** single-lever cells on those lenses |
-| 10 | `NO_LIFT` | otherwise |
+| 5 | `CONTROL_NOT_INERT` | (Off, Off) bakes flour post-`W` (a fortiori if (Off, Off) sustains) |
+| 6 | `SAVING_ALONE_CROSSES` | (Off, On) sustains |
+| 7 | `ASK_ALONE_CROSSES` | (On, Off) sustains |
+| 8 | `JOINT_CROSSES` | (On, On) sustains (and, by ordering, neither single-lever cell did) |
+| 9 | `MATCHED_LIFT` | (On, On) strictly exceeds **both** single-lever cells on **either** lens 3 or lens 6 (producer-house births, or living Bakers at horizon) |
+| 10 | `ADVERSE` | (On, On) strictly below **both** single-lever cells on **either** of those lenses |
+| 11 | `NO_LIFT` | otherwise |
 
-States 1–4 are **invalid** for aggregation. States 5–10 are valid.
+States 1–5 are **invalid** for aggregation. States 6–11 are valid.
+
+`CONTROL_NOT_INERT` is ordered **before** `SAVING_ALONE_CROSSES` deliberately: a substrate that
+re-staffs its own chain without either lever must route to `GRID-INVALID`, **not** mint a
+`SAVING-SUFFICES` that credits the saving motive with what the substrate does on its own. It is also
+arc-relevant evidence in its own right — earned provisioning plus a producer subsistence floor
+re-igniting the chain unaided would bear directly on the terminal claim — so it is **reported, never
+panicked**.
 
 Lift is a strict numeric comparison against both single-lever cells — **not** v1's zero→nonzero
 special case, which excluded lifts from already-nonzero baselines.
@@ -382,7 +442,9 @@ the change description. Zero new config fields, zero behaviour changes, zero mov
 1. The 2×2 runs on all five seeds; every seed gets a per-seed state and the grid gets exactly one
    aggregate bucket, with `assert_determinate` proving the classification inverts the record.
 2. All six guards hold; V-1/V-2 are evaluated per seed and reported.
-3. The loss decomposition (lens 5) is reported for both saving-On cells regardless of outcome.
+3. The loss decomposition (lens 5) is reported for both saving-On cells regardless of outcome, as a
+   post-`W` delta on walled seeds and whole-run/`N/A` on no-wall seeds. Lens 7
+   (`provisioning_transfers`) is reported in every cell.
 4. `cargo test` green, `cargo clippy -D warnings` clean, `cargo fmt --check` clean.
 5. Every golden byte-identical; no digest implementation change.
 6. The finding is written up honestly, **including** the §−0.1 structural finding, which stands
