@@ -8,9 +8,15 @@
 //! the price the market actually read (the landed ask-side pattern, `agent.rs`).
 //!
 //! **This file measures; it does not expect.** Every diagnosis below is a legitimate outcome and
-//! NONE is asserted. The assertions are the substrate guards (§3 G-1…G-7) and the classifier's own
+//! NONE is asserted. The assertions are the substrate guards (§3 G-1…G-7), the classifier's own
 //! internal consistency (the two G-3 partition equalities, the anomaly-bucket zeros, and the
-//! vote/diagnosis inverse pair).
+//! vote/diagnosis inverse pair), and — the one assertion outside those two categories — the
+//! **instrument's non-vacuity** (`measured > 0`, the landed `independent > 0` tripwire of
+//! `saving_allocation_obs.rs` lifted from one seed to the experiment). That last one asserts the
+//! apparatus RAN, never which family won: an all-abstain run would print an `INDETERMINATE`
+//! indistinguishable from a live instrument that found no majority, and four designs in this arc
+//! were already killed for being dead by construction. It biases no family and expects no
+//! diagnosis.
 //!
 //! **CAVEAT ON ANY `reached_four` READING (spec §2.6, acceptance criterion 7).** On this substrate
 //! `producer_subsistence` and `child_food_endowment` are BOTH 4 — [`assert_cell_guards`] pins the
