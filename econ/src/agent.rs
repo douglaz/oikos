@@ -500,7 +500,7 @@ impl Agent {
         let protected_money = allocated_money_before_rank(&self.scale, &before, target, money_good);
         let price = self.gold.checked_sub(protected_money);
         // Unreachable: `protected_money` is the sum of THIS balance's own money
-        // allocations below `target`, which `provisioning_with_optional_money` caps at
+        // allocations above `target`, which `provisioning_with_optional_money` caps at
         // the balance itself.
         debug_assert!(
             price.is_some(),
@@ -525,22 +525,26 @@ impl Agent {
 
         let provisioned = after.provided.get(target).copied().unwrap_or(false);
         let preserved = preserved_above_target(&before.provided, &after.provided, target);
+        // Unreachable, and asserted HERE — over both exits below — rather than inside the
+        // `(true, false)` arm alone: `after` differs from `before` by added stock of `good`
+        // (monotone for every want ranked above `target`) and by a retained balance that is
+        // exactly the money those same ranks were allocated, so no want above the target can
+        // lose its provision, WHATEVER happens at the target itself. Asserting it only
+        // alongside `provisioned` would let a `(false, false)` break hide inside the ordinary
+        // economic `TargetNotProvisioned` exit with nothing firing — the one thing this
+        // milestone's buckets exist to prevent.
+        debug_assert!(
+            preserved,
+            "reservation bid: preservation above the target failed"
+        );
         match (provisioned, preserved) {
             (true, true) => BidOutcome::Price(price),
             // The reachable half of the executable `else`: the purchase did not cover
             // the target want's shortfall.
             (false, _) => BidOutcome::TargetNotProvisioned,
-            (true, false) => {
-                // Unreachable: `after` differs from `before` by added stock of `good`
-                // (monotone for every want below `target`) and by a retained balance
-                // that is exactly the money those same ranks were allocated, so no
-                // want above the target can lose its provision.
-                debug_assert!(
-                    false,
-                    "reservation bid: preservation above the target failed"
-                );
-                BidOutcome::DefensiveExit
-            }
+            // Preservation-only failure, kept in the defensive bucket so a diagnostic never
+            // reports it as a real economic reason.
+            (true, false) => BidOutcome::DefensiveExit,
         }
     }
 

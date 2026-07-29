@@ -4763,11 +4763,7 @@ impl BidOutcomeCounts {
 
     /// G-3 equality 1's left side: the outer leaves, which must equal `no_bid_posted`.
     pub fn outer_total(self) -> u64 {
-        self.reservation_none
-            + self.clamp_zero
-            + self.available_agent_failure
-            + self.post_failure
-            + self.unattributed
+        self.reservation_none + self.clamp_zero + self.available_agent_failure + self.post_failure
     }
 
     /// G-3 equality 2's left side: the sub-leaves, which must equal `reservation_none`.
@@ -4780,7 +4776,6 @@ impl BidOutcomeCounts {
             + self.target_not_provisioned
             + self.money_good_or_zero_qty
             + self.defensive_exit
-            + self.unresolved
     }
 
     /// The ONE place a `BidOutcome` becomes a bucket. A `ReservationNone` bumps BOTH its

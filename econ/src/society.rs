@@ -274,8 +274,12 @@ pub struct TracedBidOutcome {
     pub outcome: BidOutcome,
     /// `source_gold > 0 && available_gold == 0`: the whole balance is committed to live
     /// reservations, so a [`BidOutcome::NoGold`] here is portfolio conflict, NOT destitution.
-    /// [`Society::available_agent`] returns `None` unless `reserved_gold_all <= source.gold`,
-    /// so a genuinely empty balance can never match this — the two causes are disjoint.
+    /// Two separate facts make that read sound. Destitution is excluded by the
+    /// `source_gold > 0` conjunct ALONE — an empty balance simply fails it. What
+    /// [`Society::available_agent`] contributes is the other half: it returns `None` unless
+    /// `reserved_gold_all <= source.gold`, so the clone's gold is a true subtraction and never
+    /// a saturated one, and a zero therefore means EXACTLY fully reserved rather than merely
+    /// over-reserved. The two causes are disjoint.
     pub reservation_conflict: bool,
 }
 
@@ -5143,10 +5147,12 @@ impl Society {
     /// C3R.m (impl-78): this pass's `(tick, agent, good) → bid-rule exit` records (see
     /// [`TracedBidOutcome`]). Read right after a pass, before the next one clears it.
     ///
-    /// An entry is present exactly where the bid rule RAN while recording. It is absent
-    /// wherever the attempt bypassed that rule: `NoQuoteReason::NotMarketGood` and
+    /// During the instrumented `ensure_bid` loop, an entry is present exactly where the
+    /// attempt reached the bid rule. The projection also runs during pre-pass live-quote
+    /// reconciliation, while recording is inactive. An entry is absent where an instrumented
+    /// attempt bypassed the rule: `NoQuoteReason::NotMarketGood` and
     /// `NoQuoteReason::AvailableAgentFailure` exit first, while a bid override supplies the
-    /// reservation and limit directly. Absence is therefore information, not a gap.
+    /// reservation and limit directly. Absence in the pass is therefore information, not a gap.
     pub fn bid_outcome_trace(&self) -> &BTreeMap<(u64, AgentId, GoodId), TracedBidOutcome> {
         &self.bid_outcome_trace
     }
@@ -10225,6 +10231,44 @@ mod tests {
             "the trace records nothing unless explicitly enabled"
         );
         assert!(society.allocation_intent().is_empty());
+    }
+
+    #[test]
+    fn bid_outcome_trace_marks_fully_reserved_balance_as_conflict() {
+        let mut buyer = test_capitalist(Stock::new(SALT.0));
+        buyer.gold = Gold(3);
+        buyer.scale = scale_entries(&[(WantKind::Good(FOOD), Horizon::Next, 1)]);
+        let buyer_id = buyer.id;
+        let mut society = test_society(buyer);
+        let reserve = Order {
+            agent: buyer_id,
+            side: OrderSide::Bid,
+            good: WOOD,
+            limit: Gold(3),
+            qty: 1,
+            seq: 1,
+            expires_tick: 1,
+        };
+        assert!(society
+            .reservations
+            .reserve_order(&society.agents, &reserve));
+        let buyer_index = society.agent_index_for(buyer_id).unwrap();
+        assert_eq!(
+            society.available_agent(buyer_index, None).unwrap().gold,
+            Gold::ZERO
+        );
+
+        society.enable_allocation_trace();
+        society.allocation_trace_begin_pass();
+        society.ensure_bid(buyer_index, FOOD, &mut Vec::new());
+
+        assert_eq!(
+            society.bid_outcome_trace().get(&(0, buyer_id, FOOD)),
+            Some(&TracedBidOutcome {
+                outcome: BidOutcome::NoGold,
+                reservation_conflict: true,
+            })
+        );
     }
 
     #[test]
