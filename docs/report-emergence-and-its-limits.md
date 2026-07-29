@@ -1644,6 +1644,13 @@ reframed headline. Preserved on `feat/earned-provisioning-impl-rb`.
 
 ## 30. Saving works as built and the trap holds — the keystone closes into a bootstrap/allocation trap (C3R.d)
 
+> **⚠ PARTIALLY CORRECTED — see §40 (2026-07-29).** The measured null stands: the saving motive
+> engaged and did not restore continuity. What is retracted is the *causal* attribution — "the stock
+> unassembled for want of **winnable** bread" and "the saving bids almost never win" over-attribute,
+> because the instrument behind them counted already-provisioned bidders as losers. **This section's
+> own precise sentence is the one that survives:** *"No uncommitted surplus reaches saving" is the
+> precise statement — not, literally, that nothing exists to save.*
+
 C3R.c named the missing behavior; C3R.d built it, as minimally as the engine allows. While a producer
 household can still grow, its members carry the full four-unit `Next`-horizon bread want block — the same
 scale-extension shape as a producer's input buffer: a real market bid through the member's own machinery,
@@ -1706,6 +1713,16 @@ result-review ACCEPT-AS-HONEST-FINDING conditional on this narrowed framing. Pre
 ---
 
 ## 31. Why the saving bid loses — the trap is economic, correlated, and survives its sharpest challenge (C3R.e-obs)
+
+> **⚠ CORRECTED — see §40 (2026-07-29).** The `GoldBind` family this section reads as a *loss* cause is
+> not one: its dominant member is a bidder whose staple target was **already provisioned**, so no bid
+> was warranted. The instrument admitted already-satisfied members into its opportunity domain
+> (`mod.rs:9990-10008`) — a validity defect, not a matter of interpretation. The raw shares and the
+> `MixedDiagnosis` verdicts stand as measured; "every **failed** opportunity," the "three-way split of
+> **economic causes**," and "correlated economic bottlenecks, microstructure minor" are retracted as
+> stated. **The loss-renormalized split on this substrate is OPEN**, so the "no family reaches a
+> majority" conclusion does not survive here. Text below left unrewritten as the record of what was
+> claimed.
 
 Before building any trap-escape, the program did what both the C3R.d result-review and the second-opinion
 review demanded: it *instrumented the allocation contest*. A pure-observation slice — provably inert twice
@@ -2248,6 +2265,81 @@ one durable strengthening worth committing first, if the mechanism claim is to r
 a probe, is the exit-attribution split — per gate-fired heir-adopter: exits-while-alive vs
 `age == lifespan` vs a starvation counter, with `producer_subsistence`/`hunger_critical` asserted — using
 only existing accessors.)
+
+## 40. CORRECTION (2026-07-29) — the saving-loss instrument counted full shelves as losses (C3R.m)
+
+**This corrects §§30–31 and the C3R.e-obs material in `docs/c3r-keystone.md` and
+`docs/article-conditions-for-emergence.md`. Those sections are left standing above, unrewritten, with
+pointers here — what was claimed is itself part of the record.**
+
+### The defect, and why it is not merely a matter of interpretation
+
+impl-78 / C3R.m made `Agent::reservation_bid_for_money` a thin `Some/None` projection of a total
+`reservation_bid_outcome` (`econ/src/agent.rs`, mirroring the landed `reservation_ask_outcome`), then
+split the `GoldBind` / `no_bid_posted` family with the engine's own bid rule. Behaviour-preserving:
+every golden byte-identical, including the M-series.
+
+The split shows the family is **not a failure family**. Its dominant member is `NoUnprovidedTarget` —
+the bidder's staple stock already covered every `Now`/`Next` staple want, so **no bid was warranted**.
+Good-wants are provisioned from physical stock only (`econ/src/agent.rs:1139-1148`).
+
+This is a **validity defect of the instrument, not a re-reading of its output**, and it is
+substrate-independent. The C3R.e-obs opportunity domain (`sim/src/settlement/mod.rs:9990-10008`)
+excludes a member with an *unprovided Now* bread want, then admits any member whose scale merely
+**contains** a `Next` staple want — with **no check that the want is unprovisioned**. Such a member is
+counted as a failed opportunity and lands in `NoBidPosted`, which *is* `gold_bind()` (`mod.rs:5162`).
+The instrument counted people with a full shelf as losers of a contest.
+
+The mislabel's origin is `docs/impl-saving-allocation-obs.md`, which *defined* `GoldBind` as the bid
+never being posted "because higher-ranked wants reserved the gold" — a hypothesis name that hardened
+into a family name. C3R.m measures that reading false as a general account of the bucket.
+
+### What is corrected
+
+- **§31's framing.** "Every **failed** saving quote-opportunity," the "**three-way split of economic
+  causes**," and the endorsed "correlated economic bottlenecks, microstructure minor" are **retracted
+  as stated**. The raw outcome shares and the formal `MixedDiagnosis` verdicts stand as measured; their
+  interpretation as three economic *loss* causes does not. Honest restatement: **two diagnosed loss
+  families, one unresolved no-live-bid state, minor measured microstructure.**
+- **§31's stability.** The `MixedDiagnosis` result is **unstable**, not merely re-shaded. Removing
+  non-losses from the denominator lifts AllocationPriority (~⅓) toward a majority and widens
+  OfferScarcity (⅕–⅖) substantially. **The loss-renormalized split on C3R.d's own substrate is OPEN**
+  — never measured — so "no family reaches a majority" does not survive on that base.
+- **§30's causal clause.** "The stock unassembled for want of **winnable** bread" and "the saving bids
+  almost never win" over-attribute. §30's own precise sentence survives and is the diagnosis to read:
+  **"No uncommitted surplus reaches saving" is the precise statement — not, literally, that nothing
+  exists to save.**
+- **The keystone's terminal argument.** "nor an individual saving motive (**which loses the allocation
+  contest**)" is corrected to *which did not restore continuity*. The terminal claim itself is
+  unaffected — it never routed through this bucket, resting on C3R.c (the transfer fires zero, births
+  collapse), C3R.d's outcome metrics, and C3R.k.
+
+### What is NOT claimed
+
+- **No number here transfers to C3R.d.** C3R.m ran on impl-77's substrate with the producer mint
+  restored; C3R.d's base (`frontier_mortal_producers_saving()`) retires both producer food mints
+  (`producer_subsistence = 0`). The measured shares — `NoUnprovidedTarget` 65–100%, destitution 0–5%,
+  `ReservationConflict` exactly 0, `MoneyExhausts` 18–30% — are **bound to the C3R.m substrate**.
+  Destitution on C3R.d's poorer base is **unmeasured, not disproven**.
+- **Not "satisfied savers."** On the C3R.m substrate `producer_subsistence == child_food_endowment == 4`,
+  so a member at target may be a saver *or* a producer held at the subsistence line by the mint. The
+  licensed phrase is **"target already provisioned."** The exact `<4 → 4` crossing is unrun.
+- **The direction is nonetheless supported by the published record with no new run:** C3R.d reported
+  that on seeds 19/23 the stock assembles while births stay blocked (§30). An agent parked at its
+  target with the birth gate closed generates an already-provisioned opportunity every money-priced
+  tick. Only the magnitude is open.
+- **No mechanism is authorised by this correction.** `MoneyExhausts` — a buyer-side protected-balance
+  state — is a real, measured minority channel (18–30% on four seeds, 0 on the fifth) and is **not**
+  evidence for the seller-side non-satiated-money-demand proposal.
+
+### The one measurement that would close it
+
+Re-run the C3R.d cells under observation on their **own** mint-free substrate; the instrument is
+already engine-side and obs-gated, so it needs no new mechanism. **Not run here** — the statements
+above are bounded accordingly.
+
+*Related: impl-77 / C3R.l returned `GRID-INVALID` on its own instrument defect and is archived off
+master at the tag `archive/c3rl-grid-invalid`; its post-hoc `PARTIAL_LIFT` is adopted nowhere.*
 
 ## Appendix — milestone index
 

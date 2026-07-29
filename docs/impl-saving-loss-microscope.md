@@ -190,6 +190,11 @@ against the independent recount (§−0.5 #3).
 post-hoc `PARTIAL_LIFT` is never adopted; `sim/tests/lever_saving_composition.rs` is not modified;
 this milestone runs on **fresh seeds** (§2.3).
 
+> **Note (post-landing):** impl-77's suite is **archived off master** at the annotated tag
+> `archive/c3rl-grid-invalid` (commit `8553726`) — a known-invalid experiment is not kept as a
+> regression suite. Every reference to `sim/tests/lever_saving_composition.rs` in this document is to
+> that archived artifact, not to a file in the working tree.
+
 ---
 
 ## 2. Measurement and reporting

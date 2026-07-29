@@ -1,6 +1,30 @@
 # impl-77 — C3R.l: the composition twin (does the birth-stock saving motive win once the pricing and satiation walls are removed?)
 
-Status (spec): **v2.2 — dual review + two confirm passes folded. BUILD-READY.**
+> ## ⚠ ARCHIVED — the experiment this spec pre-registered returned `GRID-INVALID`
+>
+> **The pre-registered grid classified nothing economic.** Its validity check V-2 read
+> `birth_stock_eligible_opportunities`, incremented only inside `inject_birth_stock`
+> (`demography.rs:1285`) whose gate requires `!birth_stock_saving` (`gates.rs:82-86`) — so in a
+> Motive cell it is identically zero **at config time** and the check could never pass on the arm it
+> was written for. The defect is in this pre-registration, not in the economy.
+>
+> **The suite is NOT on master.** It is preserved as scientific history at the annotated tag
+> **`archive/c3rl-grid-invalid`** (`sim/tests/lever_saving_composition.rs` at commit `8553726`).
+>
+> **The post-hoc `PARTIAL_LIFT` that suite prints is adopted NOWHERE** and must never be cited as a
+> result — it is a diagnostic showing what the identical classifier would have said with an
+> arm-appropriate leg, and it classifies nothing.
+>
+> **What survives, from lenses independent of the broken check:** the saving motive is gate-active on
+> this substrate (which it cannot be on the base the C3R terminal claim was measured on — §−0.1); the
+> C3R.k lever delivers on 10/10 lever-On cells; no lever-Off cell bakes; no cell in any arm sustains.
+>
+> This spec is retained **unmodified below** as the pre-registration record. Superseded by
+> **impl-78 / C3R.m** (`docs/impl-saving-loss-microscope.md`), which decomposed the bucket this
+> milestone's surviving lens reported.
+
+Status (spec): **v2.2 — dual review + two confirm passes folded. BUILD-READY** *(superseded; see the
+archive banner above — the build that followed returned `GRID-INVALID`)*.
 
 This milestone does **not extend** the C3R arc. It **audits the arc's terminal claim** — the
 falsification twin C3R owes itself before that claim founds a successor programme.

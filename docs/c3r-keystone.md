@@ -77,6 +77,15 @@ saving opportunity gets exactly one pinned cause. The split is **economic, three
 arrival-order microstructure — explaining only **2–7%**. Correlated economic bottlenecks; microstructure
 minor. So the next lever should bypass all three at once rather than bet on one margin.
 
+> **⚠ CORRECTED 2026-07-29 (C3R.m; full detail in report §40).** The "no bid posted" third is **not a
+> loss cause**. Its dominant member is a bidder whose staple target was **already provisioned**, so no
+> bid was warranted — the instrument's opportunity domain admitted already-satisfied members
+> (`mod.rs:9990-10008`). This is a validity defect, substrate-independent. The paragraph above stands
+> as the record of what was claimed; **"the split is economic, three ways" is retracted**, the
+> renormalized split is **open**, and the correct reading of this rung is C3R.d's own precise sentence:
+> *no uncommitted surplus reaches saving.* The arc's terminal claim is unaffected — it never routed
+> through this bucket.
+
 **C3R.e — the escape experiment, and the horizon that closes it.** Three finite interventions against a
 six-criterion hysteresis bar. Neither escape nor relapse: the ladder returns **undetermined**, and that
 refusal is the finding. The redistribution failed its dose precondition on every seed because **every
@@ -215,5 +224,6 @@ try next, but a research programme of its own:
 
 Everything C3R measured says that fund is the binding object and that neither a subsidy (which destroys the
 margin), nor a transfer (which has no source in a collapsed chain), nor an individual saving motive (which
-loses the allocation contest) supplies it. That is a different arc, and it deserves its own pre-registered
+did not restore continuity — *corrected 2026-07-29 from "which loses the allocation contest"; see report
+§40*) supplies it. That is a different arc, and it deserves its own pre-registered
 cap rather than an extension of this one.

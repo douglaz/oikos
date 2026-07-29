@@ -38,6 +38,14 @@ institution; gold-reservation bind → a scale/want-ordering question). Build ba
 load-bearing DoD: pure observation adds no wants, no transfers, no behavior).
 **Slice 0 folds in the C3R.d verified test debt:** the `non_bread_*` counter assertions.
 
+> **⚠ CORRECTED 2026-07-29 (C3R.m; full detail in report §40).** The **gold-reservation bind** name
+> below is a *hypothesis* that hardened into a family name, and impl-78 measured that reading false as
+> a general account of the bucket. `GoldBind` is a bare alias for `no_bid_posted`, whose dominant
+> member is a bidder whose staple target was **already provisioned** — no bid warranted, not a bid
+> lost. The opportunity domain itself admits already-satisfied members (`mod.rs:9990-10008`), so this
+> is a validity defect and not a naming quibble. This spec is retained unmodified below as the
+> pre-registration record.
+
 Falsifiable bar (headline): C3R.d closed on an unresolved sub-diagnosis — "no uncommitted surplus reaches
 saving" could mean **offer scarcity** (nothing price-compatible for sale), **allocation priority loss**
 (bread exists but higher-limit bidders win it), **microstructure loss** (price-compatible asks existed but
