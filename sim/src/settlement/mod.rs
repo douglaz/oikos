@@ -5367,8 +5367,8 @@ fn first_incoming_index(records: &[AllocationRecord], seq: u64) -> Option<usize>
 /// trace's `NoQuoteReason`, carrying the bid rule's own recorded exit when it ran. Pure over
 /// the drained trace plus the side record, so like [`classify_saving_opportunity`] it reads no
 /// live engine state and cannot perturb one. Sim could not reconstruct the sub-split from a
-/// pre-step snapshot: econ consumes current wants inside the same pass, before the
-/// reserve-stripped clone is built and the reservation taken.
+/// pre-step snapshot: on V2, `run_direct_pass_for_money` consumes current wants before the
+/// separate instrumented quote pass builds the reserve-stripped clone and takes the reservation.
 fn classify_no_bid_leaf(
     records: &[AllocationRecord],
     bid_outcomes: &BTreeMap<(u64, AgentId, GoodId), TracedBidOutcome>,
@@ -9935,6 +9935,12 @@ impl Settlement {
         // drained trace, plus the bid rule's own recorded exits — still keyed to this pass
         // (`ensure_bid` writes them under the same guard; the next pass start clears the map).
         let tick = self.econ_tick;
+        debug_assert_eq!(
+            tick + 1,
+            self.society.tick.0,
+            "bid-outcome side-map join invariant: Society tick must be one ahead of Settlement \
+             econ_tick after Society::step"
+        );
         let exits = self.society.bid_outcome_trace();
         let mut bid = BidOutcomeCounts::default();
         for &member in &no_bid_members {

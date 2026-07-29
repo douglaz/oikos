@@ -5143,10 +5143,10 @@ impl Society {
     /// C3R.m (impl-78): this pass's `(tick, agent, good) → bid-rule exit` records (see
     /// [`TracedBidOutcome`]). Read right after a pass, before the next one clears it.
     ///
-    /// An entry is present exactly where the bid rule RAN. It is absent wherever the
-    /// attempt exited first — `NoQuoteReason::NotMarketGood` and
-    /// `NoQuoteReason::AvailableAgentFailure` both fire before any reservation exists — so
-    /// absence is itself information, not a gap.
+    /// An entry is present exactly where the bid rule RAN while recording. It is absent
+    /// wherever the attempt bypassed that rule: `NoQuoteReason::NotMarketGood` and
+    /// `NoQuoteReason::AvailableAgentFailure` exit first, while a bid override supplies the
+    /// reservation and limit directly. Absence is therefore information, not a gap.
     pub fn bid_outcome_trace(&self) -> &BTreeMap<(u64, AgentId, GoodId), TracedBidOutcome> {
         &self.bid_outcome_trace
     }
