@@ -5148,11 +5148,17 @@ impl Society {
     /// [`TracedBidOutcome`]). Read right after a pass, before the next one clears it.
     ///
     /// During the instrumented `ensure_bid` loop, an entry is present exactly where the
-    /// attempt reached the bid rule. The projection also runs during pre-pass live-quote
-    /// reconciliation, while recording is inactive. An entry is absent where an instrumented
-    /// attempt bypassed the rule: `NoQuoteReason::NotMarketGood` and
-    /// `NoQuoteReason::AvailableAgentFailure` exit first, while a bid override supplies the
-    /// reservation and limit directly. Absence in the pass is therefore information, not a gap.
+    /// attempt reached the bid rule. An entry is absent where an instrumented attempt bypassed
+    /// the rule: `NoQuoteReason::NotMarketGood` and `NoQuoteReason::AvailableAgentFailure` exit
+    /// first, while a bid override supplies the reservation and limit directly. Absence in the
+    /// pass is therefore information, not a gap.
+    ///
+    /// What keeps that one-entry-per-attempt read exact is the WRITER, not the recording flag:
+    /// [`Self::record_bid_outcome`] is called from `ensure_bid` and nowhere else. The
+    /// `Some/None` projection itself also runs inside the live-quote change detector
+    /// (`Self::live_quote_changed`) — reached both from the pre-pass reconciliation, where
+    /// recording is off, AND from `ensure_order_with_intent` mid-pass, where recording is very
+    /// much ACTIVE — and neither of those runs touches this map.
     pub fn bid_outcome_trace(&self) -> &BTreeMap<(u64, AgentId, GoodId), TracedBidOutcome> {
         &self.bid_outcome_trace
     }

@@ -126,9 +126,11 @@ fn oven_of(cfg: &SettlementConfig) -> GoodId {
 
 // --- §3 config-layer guards: G-2, G-5, substrate identity, and the 4 == 4 disclosure -------------
 
-/// G-2's predicate. Replicates the PRIVATE `chain_config_birth_stock_saving_active` from the public
-/// config fields, including the prerequisite chain it delegates through (`gates.rs`):
-/// `earned_provisioning` → `mortal_producer_inheritance` → `mortal_chain_producers`.
+/// G-2's predicate. Replicates the PRIVATE `chain_config_birth_stock_saving_active`
+/// (`sim/src/settlement/mod.rs`, where the whole `chain_config_*` family lives — `gates.rs` holds
+/// only the `chain_runtime_*` twins) from the public config fields, including the prerequisite
+/// chain it delegates through: `earned_provisioning` → `mortal_producer_inheritance` →
+/// `mortal_chain_producers`.
 fn saving_gate_active(cfg: &SettlementConfig) -> bool {
     cfg.chain.as_ref().is_some_and(|chain| {
         chain.birth_stock_saving
@@ -297,11 +299,14 @@ fn assert_obs_is_off_plus_tag32(on: &Settlement, off: &Settlement, context: &str
         off_bytes.len() + 2,
         "{context}: G-6 — the obs-ON stream must be exactly two bytes longer than its twin"
     );
+    // No difference over the zipped prefix means the tag is the STREAM SUFFIX — an inert twin,
+    // not a violation, so it must not read as one. The three assertions below still hold there:
+    // the last two bytes are the tag and the (empty) remainder matches.
     let split = on_bytes
         .iter()
         .zip(&off_bytes)
         .position(|(a, b)| a != b)
-        .expect("G-6: obs-ON and obs-OFF must differ at the tag-32 emission");
+        .unwrap_or(off_bytes.len());
     assert_eq!(
         &on_bytes[split..split + 2],
         &[32u8, 1u8],
@@ -713,13 +718,31 @@ fn bid_outcome_microscope() {
         .copied()
         .map(|family| (family, votes_for(&votes, family)))
         .collect();
+    // Seeds that actually reached a decomposition — a wall existed AND the post-`W` opportunity
+    // denominator was positive. Reported in the table below, then asserted non-zero.
+    let measured = votes
+        .iter()
+        .filter(|vote| !matches!(vote, Vote::NoWall | Vote::ZeroDenominator))
+        .count();
     println!(
-        "C3R.m DIAGNOSIS={diagnosis:?} (≥{VOTES_TO_WIN} of {} seeds) tally={tally:?} \
-         ballots={ballots:?} seeds_without_a_wall={seeds_without_a_wall:?}",
+        "C3R.m DIAGNOSIS={diagnosis:?} (≥{VOTES_TO_WIN} of {} seeds) measured_seeds={measured} \
+         tally={tally:?} ballots={ballots:?} seeds_without_a_wall={seeds_without_a_wall:?}",
         SEEDS.len()
     );
     println!(
         "C3R.m NOTE: no diagnosis above authorises a mechanism milestone; choosing a successor \
          from it is a separate, argued decision."
+    );
+    // The instrument's own non-vacuity guard — the landed `independent > 0` tripwire
+    // (`sim/tests/saving_allocation_obs.rs`) lifted from one seed to the experiment. Each
+    // per-seed abstention above remains legitimate on its own, but if EVERY seed took one before
+    // a decomposition existed, this suite classified nothing, and the `INDETERMINATE` it would
+    // print is an artefact of a dead instrument — indistinguishable in the reported result from a
+    // live one that found no majority. This asserts the apparatus ran. It asserts nothing
+    // whatsoever about which family wins, and no diagnosis above is expected or asserted.
+    assert!(
+        measured > 0,
+        "the instrument is vacuous: every seed abstained before a decomposition existed, so \
+         {diagnosis:?} measures nothing ({ballots:?})"
     );
 }

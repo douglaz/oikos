@@ -4705,7 +4705,9 @@ pub struct SavingSupplyTick {
 /// cumulative subtraction.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct BidOutcomeCounts {
-    // --- level 1: the outer no-quote leaves; these sum to the tick's `NoBidPosted` count.
+    // --- level 1: the outer no-quote leaves. `classify_no_bid_leaf` is TOTAL, so these five
+    // fields together cover every `NoBidPosted` opportunity — but only the four REAL leaves are
+    // summed by `outer_total()`; the residual is deliberately left out (see `unattributed`).
     /// The bid rule declined (`Agent::reservation_bid_for_money` returned `None`).
     pub reservation_none: u64,
     /// The gold/free-tender clamp drove the shaded limit to zero (G-7 anomaly bucket).
@@ -4717,10 +4719,12 @@ pub struct BidOutcomeCounts {
     pub post_failure: u64,
     /// A `NoBidPosted` opportunity the join could not attribute to a real leaf: no `NoQuote`
     /// outcome on the bid attempt at all, or one carrying a reason no staple bid can take.
-    /// A classifier inconsistency — reported so level 1 stays TOTAL, never diagnosed.
+    /// A classifier inconsistency, never diagnosed — and EXCLUDED from [`Self::outer_total`],
+    /// so one of these breaks G-3 equality 1 rather than being absorbed by it.
     pub unattributed: u64,
 
-    // --- level 2: `reservation_none` split by `BidOutcome`; these sum to `reservation_none`.
+    // --- level 2: `reservation_none` split by `BidOutcome`. Same shape as level 1: the seven
+    // real sub-leaves are what `sub_leaf_total()` sums, with `unresolved` held out as a residual.
     /// `RECORD-CORRECTION`: no unprovided Now/Next staple want for the purchase to provision.
     pub no_unprovided_target: u64,
     /// `CASHLESS-AT-ATTEMPT`: zero gold on the clone AND zero at the source.
@@ -4761,13 +4765,16 @@ impl BidOutcomeCounts {
         }
     }
 
-    /// G-3 equality 1's left side: the outer leaves, which must equal `no_bid_posted`.
+    /// G-3 equality 1's left side: the four REAL outer leaves, which must equal `no_bid_posted`.
+    /// [`Self::unattributed`] is not summed here — an unattributable opportunity must FAIL this
+    /// equality, not silently satisfy it.
     pub fn outer_total(self) -> u64 {
         self.reservation_none + self.clamp_zero + self.available_agent_failure + self.post_failure
     }
 
     /// G-3 equality 2's left side: the sub-leaves, which must equal `reservation_none`.
     /// Reservation-conflict REPLACES the ordinary cashless leaf here; it never overlaps it.
+    /// [`Self::unresolved`] is excluded for the same reason `unattributed` is above.
     pub fn sub_leaf_total(self) -> u64 {
         self.no_unprovided_target
             + self.cashless_at_attempt
@@ -4818,6 +4825,178 @@ enum BidLeaf {
     AvailableAgentFailure,
     PostFailure,
     Unattributed,
+}
+
+/// C3R.m: the leaf → bucket mapping, pinned in isolation. Kept inline beside [`BidLeaf`] and
+/// [`BidOutcomeCounts::record`] — both module-private, so no visibility widening is involved —
+/// rather than in the `settlement::tests` child module, so each arm and the bucket it is pinned
+/// to read side by side.
+#[cfg(test)]
+mod bid_leaf_mapping_tests {
+    use super::*;
+
+    /// ONE leaf into a fresh accumulator, so the assertion below is over that leaf alone.
+    fn counted(leaf: BidLeaf) -> BidOutcomeCounts {
+        let mut counts = BidOutcomeCounts::default();
+        counts.record(leaf);
+        counts
+    }
+
+    fn reservation_none(outcome: BidOutcome, reservation_conflict: bool) -> BidLeaf {
+        BidLeaf::ReservationNone(Some(TracedBidOutcome {
+            outcome,
+            reservation_conflict,
+        }))
+    }
+
+    /// [`BidOutcomeCounts::record`] is the ONE place a `BidOutcome` becomes a bucket, and which
+    /// bucket it picks IS this milestone's deliverable — yet the run's own guards cannot see a
+    /// mis-mapping. Swapping two arms only moves counts BETWEEN buckets, so both G-3 equalities,
+    /// G-7's four zeros and the family partition all stay green while the reported diagnosis
+    /// flips. Every arm is therefore pinned here by WHOLE-STRUCT equality, which also catches a
+    /// double count and a dropped `reservation_none` bump. Both values of the §1.2 conflict flag
+    /// are exercised on non-`NoGold` outcomes: it must discriminate `NoGold` and nothing else.
+    #[test]
+    fn every_bid_leaf_maps_to_exactly_one_bucket_at_each_level() {
+        let cases = [
+            (
+                BidLeaf::ClampZero,
+                BidOutcomeCounts {
+                    clamp_zero: 1,
+                    ..Default::default()
+                },
+            ),
+            (
+                BidLeaf::AvailableAgentFailure,
+                BidOutcomeCounts {
+                    available_agent_failure: 1,
+                    ..Default::default()
+                },
+            ),
+            (
+                BidLeaf::PostFailure,
+                BidOutcomeCounts {
+                    post_failure: 1,
+                    ..Default::default()
+                },
+            ),
+            (
+                BidLeaf::Unattributed,
+                BidOutcomeCounts {
+                    unattributed: 1,
+                    ..Default::default()
+                },
+            ),
+            (
+                reservation_none(BidOutcome::NoUnprovidedTarget, false),
+                BidOutcomeCounts {
+                    reservation_none: 1,
+                    no_unprovided_target: 1,
+                    ..Default::default()
+                },
+            ),
+            (
+                reservation_none(BidOutcome::NoUnprovidedTarget, true),
+                BidOutcomeCounts {
+                    reservation_none: 1,
+                    no_unprovided_target: 1,
+                    ..Default::default()
+                },
+            ),
+            (
+                reservation_none(BidOutcome::NoGold, false),
+                BidOutcomeCounts {
+                    reservation_none: 1,
+                    cashless_at_attempt: 1,
+                    ..Default::default()
+                },
+            ),
+            (
+                reservation_none(BidOutcome::NoGold, true),
+                BidOutcomeCounts {
+                    reservation_none: 1,
+                    reservation_conflict: 1,
+                    ..Default::default()
+                },
+            ),
+            (
+                reservation_none(BidOutcome::MoneyExhausts, false),
+                BidOutcomeCounts {
+                    reservation_none: 1,
+                    money_exhausts: 1,
+                    ..Default::default()
+                },
+            ),
+            (
+                reservation_none(BidOutcome::MoneyExhausts, true),
+                BidOutcomeCounts {
+                    reservation_none: 1,
+                    money_exhausts: 1,
+                    ..Default::default()
+                },
+            ),
+            (
+                reservation_none(BidOutcome::TargetNotProvisioned, false),
+                BidOutcomeCounts {
+                    reservation_none: 1,
+                    target_not_provisioned: 1,
+                    ..Default::default()
+                },
+            ),
+            (
+                reservation_none(BidOutcome::MoneyGoodOrZeroQty, false),
+                BidOutcomeCounts {
+                    reservation_none: 1,
+                    money_good_or_zero_qty: 1,
+                    ..Default::default()
+                },
+            ),
+            (
+                reservation_none(BidOutcome::DefensiveExit, false),
+                BidOutcomeCounts {
+                    reservation_none: 1,
+                    defensive_exit: 1,
+                    ..Default::default()
+                },
+            ),
+            // The two classifier-inconsistency shapes: the rule priced a bid the pass recorded as
+            // `ReservationNone`, and a `ReservationNone` with no side record at all.
+            (
+                reservation_none(BidOutcome::Price(Gold(3)), false),
+                BidOutcomeCounts {
+                    reservation_none: 1,
+                    unresolved: 1,
+                    ..Default::default()
+                },
+            ),
+            (
+                BidLeaf::ReservationNone(None),
+                BidOutcomeCounts {
+                    reservation_none: 1,
+                    unresolved: 1,
+                    ..Default::default()
+                },
+            ),
+        ];
+
+        for (leaf, expected) in cases {
+            let counts = counted(leaf);
+            assert_eq!(counts, expected, "{leaf:?} landed in the wrong bucket");
+            // Level 1 totality: one opportunity in, exactly one outer leaf or the residual out.
+            assert_eq!(
+                counts.outer_total() + counts.unattributed,
+                1,
+                "{leaf:?} is not exactly one level-1 leaf ({counts:?})"
+            );
+            // Level 2 totality: a `ReservationNone` bumps exactly one sub-leaf or the residual;
+            // every other leaf subdivides nothing at all.
+            assert_eq!(
+                counts.sub_leaf_total() + counts.unresolved,
+                counts.reservation_none,
+                "{leaf:?} does not subdivide its own `reservation_none` ({counts:?})"
+            );
+        }
+    }
 }
 
 /// Runtime-only per-run accumulator for the §2 loss decomposition. NEVER serialized.
