@@ -60,7 +60,7 @@
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
-use econ::agent::{Agent, AgentId, AskOutcome, Role, Want, WantKind};
+use econ::agent::{Agent, AgentId, AskOutcome, BidOutcome, Role, Want, WantKind};
 use econ::agio::{provisioning_bitmap_for_money, TemporalEndowment};
 use econ::bank::{Bank, BankPolicy};
 use econ::barter::{BarterReason, BarterTrade};
@@ -94,7 +94,8 @@ use econ::scenario::{
 };
 use econ::shadow::run_credit_disabled_shadow;
 use econ::society::{
-    AllocationExecutionStatus, AllocationRecord, QuoteOutcome, Society, TracedWant,
+    AllocationExecutionStatus, AllocationRecord, NoQuoteReason, QuoteOutcome, Society,
+    TracedBidOutcome, TracedWant,
 };
 use econ::timemarket::{DebtContract, DebtId, DebtState};
 
@@ -4686,6 +4687,142 @@ pub struct SavingSupplyTick {
     /// post-cancellation pass-start book snapshot plus asks freshly posted during the pass,
     /// deduped by seq) — trace-AUTHORITATIVE.
     pub posted_asks: u64,
+    /// C3R.m (impl-78): this tick's decomposition of the `NoBidPosted` opportunities the §2
+    /// join produced — see [`BidOutcomeCounts`].
+    pub bid: BidOutcomeCounts,
+}
+
+/// C3R.m (impl-78): the bid-side decomposition of ONE money-priced spot tick's `NoBidPosted`
+/// opportunities, at TWO partition levels — the outer `NoQuoteReason` leaves, of which only
+/// `reservation_none` is subdivided, by the `BidOutcome` the engine's own bid rule returned
+/// plus the §1.2 reservation-conflict discriminator. Runtime-only; NEVER serialized.
+///
+/// A NEW standalone struct, riding on [`SavingSupplyTick`] — the per-money-priced-spot-tick
+/// row the same join already appends — rather than becoming a field on [`SavingAllocationObs`]
+/// or on `Settlement`: both of those are destructured EXHAUSTIVELY (no `..`) by the
+/// digest-coverage checks in `digest.rs`, and `Settlement` is also constructed field-by-field
+/// in `generation.rs`. Per-tick rows also make a post-`W` window an exact sum rather than a
+/// cumulative subtraction.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct BidOutcomeCounts {
+    // --- level 1: the outer no-quote leaves; these sum to the tick's `NoBidPosted` count.
+    /// The bid rule declined (`Agent::reservation_bid_for_money` returned `None`).
+    pub reservation_none: u64,
+    /// The gold/free-tender clamp drove the shaded limit to zero (G-7 anomaly bucket).
+    pub clamp_zero: u64,
+    /// The reserve-stripped clone could not be built — fires BEFORE any bid outcome exists,
+    /// which is why the side record is naturally absent there.
+    pub available_agent_failure: u64,
+    /// The priced bid could not be posted (`mul_qty` overflow / free tender short / reserve).
+    pub post_failure: u64,
+    /// A `NoBidPosted` opportunity the join could not attribute to a real leaf: no `NoQuote`
+    /// outcome on the bid attempt at all, or one carrying a reason no staple bid can take.
+    /// A classifier inconsistency — reported so level 1 stays TOTAL, never diagnosed.
+    pub unattributed: u64,
+
+    // --- level 2: `reservation_none` split by `BidOutcome`; these sum to `reservation_none`.
+    /// `RECORD-CORRECTION`: no unprovided Now/Next staple want for the purchase to provision.
+    pub no_unprovided_target: u64,
+    /// `CASHLESS-AT-ATTEMPT`: zero gold on the clone AND zero at the source.
+    pub cashless_at_attempt: u64,
+    /// `RESERVATION-CONFLICT` (§1.2): zero gold on the clone but positive at the source, so
+    /// the whole balance is committed to live reservations.
+    pub reservation_conflict: u64,
+    /// `PROTECTED-BALANCE`: money allocated to wants above the target exhausts the balance.
+    pub money_exhausts: u64,
+    /// G-7 anomaly bucket (unit wants make a qty-1 bid always cover a shortfall of 1).
+    pub target_not_provisioned: u64,
+    /// G-7 anomaly bucket (the staple is never the money good, and `ensure_bid` asks for 1).
+    pub money_good_or_zero_qty: u64,
+    /// G-7 anomaly bucket (arithmetically unreachable exits, debug-asserted in `agent.rs`).
+    pub defensive_exit: u64,
+    /// `ReservationNone` with no side-record entry, or one that says `Price` — the trace and
+    /// the bid rule disagree. A classifier inconsistency, never a diagnosis.
+    pub unresolved: u64,
+}
+
+impl BidOutcomeCounts {
+    /// Field-wise sum, so a windowed total is a fold over the per-tick rows.
+    pub fn merged(self, o: Self) -> Self {
+        Self {
+            reservation_none: self.reservation_none + o.reservation_none,
+            clamp_zero: self.clamp_zero + o.clamp_zero,
+            available_agent_failure: self.available_agent_failure + o.available_agent_failure,
+            post_failure: self.post_failure + o.post_failure,
+            unattributed: self.unattributed + o.unattributed,
+            no_unprovided_target: self.no_unprovided_target + o.no_unprovided_target,
+            cashless_at_attempt: self.cashless_at_attempt + o.cashless_at_attempt,
+            reservation_conflict: self.reservation_conflict + o.reservation_conflict,
+            money_exhausts: self.money_exhausts + o.money_exhausts,
+            target_not_provisioned: self.target_not_provisioned + o.target_not_provisioned,
+            money_good_or_zero_qty: self.money_good_or_zero_qty + o.money_good_or_zero_qty,
+            defensive_exit: self.defensive_exit + o.defensive_exit,
+            unresolved: self.unresolved + o.unresolved,
+        }
+    }
+
+    /// G-3 equality 1's left side: the outer leaves, which must equal `no_bid_posted`.
+    pub fn outer_total(self) -> u64 {
+        self.reservation_none
+            + self.clamp_zero
+            + self.available_agent_failure
+            + self.post_failure
+            + self.unattributed
+    }
+
+    /// G-3 equality 2's left side: the sub-leaves, which must equal `reservation_none`.
+    /// Reservation-conflict REPLACES the ordinary cashless leaf here; it never overlaps it.
+    pub fn sub_leaf_total(self) -> u64 {
+        self.no_unprovided_target
+            + self.cashless_at_attempt
+            + self.reservation_conflict
+            + self.money_exhausts
+            + self.target_not_provisioned
+            + self.money_good_or_zero_qty
+            + self.defensive_exit
+            + self.unresolved
+    }
+
+    /// The ONE place a `BidOutcome` becomes a bucket. A `ReservationNone` bumps BOTH its
+    /// sub-leaf and `reservation_none` — that is exactly what makes G-3 two equalities.
+    fn record(&mut self, leaf: BidLeaf) {
+        let record = match leaf {
+            BidLeaf::ClampZero => return self.clamp_zero += 1,
+            BidLeaf::AvailableAgentFailure => return self.available_agent_failure += 1,
+            BidLeaf::PostFailure => return self.post_failure += 1,
+            BidLeaf::Unattributed => return self.unattributed += 1,
+            BidLeaf::ReservationNone(record) => record,
+        };
+        self.reservation_none += 1;
+        match record.map(|r| (r.outcome, r.reservation_conflict)) {
+            Some((BidOutcome::NoUnprovidedTarget, _)) => self.no_unprovided_target += 1,
+            // §1.2: on the reserve-stripped clone `NoGold` conflates destitution with a
+            // fully-committed portfolio. The source balance told them apart at the seam;
+            // neither quantity survives to here.
+            Some((BidOutcome::NoGold, true)) => self.reservation_conflict += 1,
+            Some((BidOutcome::NoGold, false)) => self.cashless_at_attempt += 1,
+            Some((BidOutcome::MoneyExhausts, _)) => self.money_exhausts += 1,
+            Some((BidOutcome::TargetNotProvisioned, _)) => self.target_not_provisioned += 1,
+            Some((BidOutcome::MoneyGoodOrZeroQty, _)) => self.money_good_or_zero_qty += 1,
+            Some((BidOutcome::DefensiveExit, _)) => self.defensive_exit += 1,
+            // The rule priced a bid yet the pass recorded `ReservationNone`, or no record
+            // exists at all: the two engine records disagree. Reported, never diagnosed.
+            Some((BidOutcome::Price(_), _)) | None => self.unresolved += 1,
+        }
+    }
+}
+
+/// C3R.m: which leaf ONE `NoBidPosted` opportunity falls in. `ReservationNone` — carrying the
+/// bid rule's own recorded exit — is the only leaf that subdivides; the others are peer OUTER
+/// leaves that fire before the rule runs (`AvailableAgentFailure`) or after it priced a bid
+/// (`ClampZero`, `PostFailure`). That is why G-3 is two equalities at two levels.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum BidLeaf {
+    ReservationNone(Option<TracedBidOutcome>),
+    ClampZero,
+    AvailableAgentFailure,
+    PostFailure,
+    Unattributed,
 }
 
 /// Runtime-only per-run accumulator for the §2 loss decomposition. NEVER serialized.
@@ -5224,6 +5361,44 @@ fn first_incoming_index(records: &[AllocationRecord], seq: u64) -> Option<usize>
             AllocationRecord::Execution { incoming_seq, .. } if *incoming_seq == seq => Some(index),
             _ => None,
         })
+}
+
+/// C3R.m (impl-78): the leaf of ONE snapshot member's `NoBidPosted` staple opportunity — the
+/// trace's `NoQuoteReason`, carrying the bid rule's own recorded exit when it ran. Pure over
+/// the drained trace plus the side record, so like [`classify_saving_opportunity`] it reads no
+/// live engine state and cannot perturb one. Sim could not reconstruct the sub-split from a
+/// pre-step snapshot: econ consumes current wants inside the same pass, before the
+/// reserve-stripped clone is built and the reservation taken.
+fn classify_no_bid_leaf(
+    records: &[AllocationRecord],
+    bid_outcomes: &BTreeMap<(u64, AgentId, GoodId), TracedBidOutcome>,
+    tick: u64,
+    staple: GoodId,
+    member: AgentId,
+) -> BidLeaf {
+    // Exactly one bid QuoteAttempt exists per (agent, good) per pass: the quote loop calls
+    // `ensure_bid` once per agent × market good over deduplicated market goods, and every
+    // path through it records exactly one attempt.
+    let reason = records.iter().find_map(|record| match record {
+        AllocationRecord::QuoteAttempt {
+            agent,
+            good,
+            side: OrderSide::Bid,
+            outcome: QuoteOutcome::NoQuote(reason),
+            ..
+        } if *agent == member && *good == staple => Some(*reason),
+        _ => None,
+    });
+    match reason {
+        Some(NoQuoteReason::ReservationNone) => {
+            BidLeaf::ReservationNone(bid_outcomes.get(&(tick, member, staple)).copied())
+        }
+        Some(NoQuoteReason::ClampZero) => BidLeaf::ClampZero,
+        Some(NoQuoteReason::AvailableAgentFailure) => BidLeaf::AvailableAgentFailure,
+        Some(NoQuoteReason::PostFailure) => BidLeaf::PostFailure,
+        // No `NoQuote` at all, or a reason a staple bid attempt cannot take.
+        Some(NoQuoteReason::NoAsk | NoQuoteReason::NotMarketGood) | None => BidLeaf::Unattributed,
+    }
 }
 
 /// Whether the member had ANY staple bid QuoteAttempt this pass (else it is a drop).
@@ -9731,6 +9906,13 @@ impl Settlement {
                 classify_saving_opportunity(&trace, intent, staple, member, &input_goods),
             ));
         }
+        // C3R.m (impl-78): the members this tick's join sent to `NoBidPosted` — the exact
+        // set the bid-outcome decomposition below partitions.
+        let no_bid_members: Vec<AgentId> = outcomes
+            .iter()
+            .filter(|(_, outcome)| *outcome == SavingLossOutcome::NoBidPosted)
+            .map(|(member, _)| *member)
+            .collect();
         // The `intent` borrow of `self.society` ends here; now mutate the accumulator.
         self.saving_allocation_obs.filled += filled;
         for (member, outcome) in outcomes {
@@ -9749,13 +9931,23 @@ impl Settlement {
         let posted_asks = count_window_staple_asks(&trace, staple);
         let (offerable_sellers_member, offerable_sellers_other) =
             self.saving_obs_pending_offerable.take().unwrap_or((0, 0));
+        // C3R.m (impl-78): decompose THIS tick's `NoBidPosted` opportunities against the same
+        // drained trace, plus the bid rule's own recorded exits — still keyed to this pass
+        // (`ensure_bid` writes them under the same guard; the next pass start clears the map).
+        let tick = self.econ_tick;
+        let exits = self.society.bid_outcome_trace();
+        let mut bid = BidOutcomeCounts::default();
+        for &member in &no_bid_members {
+            bid.record(classify_no_bid_leaf(&trace, exits, tick, staple, member));
+        }
         self.saving_allocation_obs
             .supply_series
             .push(SavingSupplyTick {
-                tick: self.econ_tick,
+                tick,
                 offerable_sellers_member,
                 offerable_sellers_other,
                 posted_asks,
+                bid,
             });
     }
 

@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use crate::agent::{Agent, AgentId, Role, TickProvisions, WantKind};
+use crate::agent::{Agent, AgentId, BidOutcome, Role, TickProvisions, WantKind};
 use crate::agio::AgioSchedule;
 use crate::arena::AgentArena;
 use crate::bank::{Bank, BankPolicy};
@@ -260,6 +260,23 @@ pub enum NoQuoteReason {
 pub struct TracedWant {
     pub kind: WantKind,
     pub horizon: Horizon,
+}
+
+/// C3R.m: which exit the bid rule took at ONE `(tick, agent, good)` quote attempt, plus the
+/// reserve-stripping context a reader needs to interpret [`BidOutcome::NoGold`]. Recorded in
+/// [`Society::bid_outcome_trace`] under the same recording guard as the allocation trace.
+/// Pure observation: never serialized, never read by a rule.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct TracedBidOutcome {
+    /// The exit [`Agent::reservation_bid_outcome`] took on the reserve-stripped clone —
+    /// the SAME body `reservation_bid_for_money` projects, so this cannot drift from the
+    /// price the market read.
+    pub outcome: BidOutcome,
+    /// `source_gold > 0 && available_gold == 0`: the whole balance is committed to live
+    /// reservations, so a [`BidOutcome::NoGold`] here is portfolio conflict, NOT destitution.
+    /// [`Society::available_agent`] returns `None` unless `reserved_gold_all <= source.gold`,
+    /// so a genuinely empty balance can never match this — the two causes are disjoint.
+    pub reservation_conflict: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -566,6 +583,13 @@ pub struct Society {
     /// Persistent `seq → first-unprovided want` captured at post time and pruned to live
     /// orders at each pass start — the carried intent map for `winner_intent`.
     allocation_intent: BTreeMap<u64, TracedWant>,
+    /// C3R.m (impl-78): `(tick, agent, good) → the bid rule's exit` for this pass's
+    /// `ensure_bid` attempts (see [`TracedBidOutcome`]). Same lifecycle as
+    /// `allocation_intent` — written only while the trace records, read by the settlement
+    /// right after the pass — except that it is CLEARED at each pass start rather than
+    /// pruned, because a bid outcome describes one attempt and never outlives it.
+    /// Runtime-only; NEVER serialized.
+    bid_outcome_trace: BTreeMap<(u64, AgentId, GoodId), TracedBidOutcome>,
     /// DH.b-obs (impl-70): the pure-observation staple-stock event tape. Off by default and
     /// read by NO engine path, so every conformance golden is byte-identical; the birth-gate
     /// obs settlement opens a per-tick window via [`Society::begin_staple_obs_window`]. All
@@ -747,6 +771,7 @@ impl Society {
             allocation_trace_order_pos: 0,
             allocation_trace: Vec::new(),
             allocation_intent: BTreeMap::new(),
+            bid_outcome_trace: BTreeMap::new(),
             staple_obs_active: false,
             staple_obs_good: None,
             staple_stock_events: Vec::new(),
@@ -3309,7 +3334,12 @@ impl Society {
         let (reservation, mut limit) = match self.bid_override_for(agent_id, good) {
             Some((reservation, limit)) => (reservation, limit),
             None => {
-                let Some(reservation) = agent.reservation_bid_for_money(good, 1, money_good) else {
+                // ONE call: `reservation_bid_for_money` is the `Some/None` projection of
+                // this, so calling both would redo the provisioning model and the stock
+                // clone on the quote hot path for no gain.
+                let outcome = agent.reservation_bid_outcome(good, 1, money_good);
+                self.record_bid_outcome(agent_index, good, agent.gold, outcome);
+                let BidOutcome::Price(reservation) = outcome else {
                     self.allocation_trace_record_attempt(
                         agent_id,
                         good,
@@ -3346,6 +3376,32 @@ impl Society {
             },
             filled,
             traced_target,
+        );
+    }
+
+    /// C3R.m (impl-78): record WHY the bid rule exited, keyed `(tick, agent, good)`, with
+    /// the §1.2 discriminator that separates a fully-reserved portfolio from an empty one.
+    /// `available_gold` is the reserve-stripped clone's balance the rule actually read;
+    /// the source balance is taken from the live agent. Gated on the same recording flag
+    /// as the allocation trace, so it is inert in every golden.
+    fn record_bid_outcome(
+        &mut self,
+        agent_index: usize,
+        good: GoodId,
+        available_gold: Gold,
+        outcome: BidOutcome,
+    ) {
+        if !self.allocation_trace_recording() {
+            return;
+        }
+        let source = &self.agents[agent_index];
+        let (agent_id, source_gold) = (source.id, source.gold);
+        self.bid_outcome_trace.insert(
+            (self.tick.0, agent_id, good),
+            TracedBidOutcome {
+                outcome,
+                reservation_conflict: source_gold > Gold::ZERO && available_gold == Gold::ZERO,
+            },
         );
     }
 
@@ -5084,6 +5140,17 @@ impl Society {
         &self.allocation_intent
     }
 
+    /// C3R.m (impl-78): this pass's `(tick, agent, good) → bid-rule exit` records (see
+    /// [`TracedBidOutcome`]). Read right after a pass, before the next one clears it.
+    ///
+    /// An entry is present exactly where the bid rule RAN. It is absent wherever the
+    /// attempt exited first — `NoQuoteReason::NotMarketGood` and
+    /// `NoQuoteReason::AvailableAgentFailure` both fire before any reservation exists — so
+    /// absence is itself information, not a gap.
+    pub fn bid_outcome_trace(&self) -> &BTreeMap<(u64, AgentId, GoodId), TracedBidOutcome> {
+        &self.bid_outcome_trace
+    }
+
     /// True when the trace should record — enabled AND inside an instrumented spot pass.
     #[inline]
     fn allocation_trace_recording(&self) -> bool {
@@ -5110,6 +5177,9 @@ impl Society {
             })
             .collect();
         self.allocation_intent.retain(|seq, _| live.contains(seq));
+        // C3R.m: a bid outcome describes ONE attempt in ONE pass, so the map is cleared
+        // rather than pruned — the settlement reads it between the pass and the next one.
+        self.bid_outcome_trace.clear();
         // Build the pass-start batch in a local, then extend, to keep the immutable
         // `self.books` borrow disjoint from the `self.allocation_trace` mutation.
         let mut rows = vec![AllocationRecord::PassStart { tick }];
