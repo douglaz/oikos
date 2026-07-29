@@ -163,6 +163,42 @@ pub enum AskOutcome {
     DefensiveExit,
 }
 
+/// Which exit [`Agent::reservation_bid_for_money`] took. Every return path of that
+/// rule has a variant here, and the rule itself is the `Price(p) => Some(p)`
+/// projection of this, so a diagnostic reading it cannot drift from the executable
+/// bid. Read-only: constructing one changes nothing.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BidOutcome {
+    /// The reservation price the purchase would justify.
+    Price(Gold),
+    /// `good` is the money good, or `qty` is zero. The guard's two STRUCTURAL
+    /// disjuncts, split off from the third so [`Self::NoGold`] carries the
+    /// destitution signal alone — merging them would corrupt it.
+    MoneyGoodOrZeroQty,
+    /// The bidder holds no money at all. Note the *caller's* framing decides what
+    /// this means: quoted off a reserve-stripped clone (`Society::available_agent`)
+    /// a fully-committed portfolio reads as zero gold too, which is a conflict, not
+    /// destitution — the two are told apart at the call site, never here.
+    NoGold,
+    /// No unprovided `Now`/`Next` want for `good` — nothing the purchase would
+    /// provision.
+    NoUnprovidedTarget,
+    /// Money already allocated to wants ranked above the target exhausts the
+    /// balance, leaving a zero price.
+    MoneyExhausts,
+    /// The purchase leaves the target want still unprovided — `qty` does not cover
+    /// its shortfall.
+    TargetNotProvisioned,
+    /// A defensive exit the rule's own preconditions make unreachable: either
+    /// `checked_sub` (the protected money is a sub-total of the same balance, and
+    /// the price is a difference from it), or a preservation-only failure (added
+    /// stock is monotone and the retained gold reconstructs the pre-target money
+    /// allocation exactly). Each site is debug-asserted; keeping them in their own
+    /// bucket means a diagnostic never reports one of them as a real economic
+    /// reason.
+    DefensiveExit,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct TickProvisions {
     pub(crate) provided: Vec<bool>,
@@ -420,36 +456,91 @@ impl Agent {
         self.reservation_bid_for_money(good, qty, GOLD)
     }
 
+    /// The executable bid, a thin projection of [`Self::reservation_bid_outcome`].
+    /// Keeping the rule in ONE body means the diagnostic can never drift from the
+    /// price the market actually reads.
     pub fn reservation_bid_for_money(
         &self,
         good: GoodId,
         qty: u32,
         money_good: GoodId,
     ) -> Option<Gold> {
-        if good == money_good || qty == 0 || self.gold == Gold::ZERO {
-            return None;
+        match self.reservation_bid_outcome(good, qty, money_good) {
+            BidOutcome::Price(price) => Some(price),
+            _ => None,
+        }
+    }
+
+    /// WHY the bid rule returned what it did, over every one of its exits. Read-only
+    /// and side-effect free; [`Self::reservation_bid_for_money`] is its `Some/None`
+    /// projection.
+    pub fn reservation_bid_outcome(
+        &self,
+        good: GoodId,
+        qty: u32,
+        money_good: GoodId,
+    ) -> BidOutcome {
+        // The executable guard is one three-disjunct test; it is split here ONLY so the
+        // destitution disjunct gets its own bucket. Same short-circuit, same exit.
+        if good == money_good || qty == 0 {
+            return BidOutcome::MoneyGoodOrZeroQty;
+        }
+        if self.gold == Gold::ZERO {
+            return BidOutcome::NoGold;
         }
 
         let before = provisioning_for_money(&self.scale, &self.stock, self.gold, money_good);
-        let target = self.first_unprovided_bid_target_index(good, &before)?;
+        let Some(target) = self.first_unprovided_bid_target_index(good, &before) else {
+            return BidOutcome::NoUnprovidedTarget;
+        };
 
         let mut after_stock = self.stock.clone();
         after_stock.add(good, qty);
 
         let protected_money = allocated_money_before_rank(&self.scale, &before, target, money_good);
-        let price = self.gold.checked_sub(protected_money)?;
+        let price = self.gold.checked_sub(protected_money);
+        // Unreachable: `protected_money` is the sum of THIS balance's own money
+        // allocations below `target`, which `provisioning_with_optional_money` caps at
+        // the balance itself.
+        debug_assert!(
+            price.is_some(),
+            "reservation bid: protected money exceeded the balance"
+        );
+        let Some(price) = price else {
+            return BidOutcome::DefensiveExit;
+        };
         if price == Gold::ZERO {
-            return None;
+            return BidOutcome::MoneyExhausts;
         }
-        let after_gold = self.gold.checked_sub(price)?;
+        let after_gold = self.gold.checked_sub(price);
+        // Unreachable: `price` is itself `gold - protected_money`.
+        debug_assert!(
+            after_gold.is_some(),
+            "reservation bid: gold - price underflowed"
+        );
+        let Some(after_gold) = after_gold else {
+            return BidOutcome::DefensiveExit;
+        };
         let after = provisioning_for_money(&self.scale, &after_stock, after_gold, money_good);
 
-        if after.provided.get(target).copied().unwrap_or(false)
-            && preserved_above_target(&before.provided, &after.provided, target)
-        {
-            Some(price)
-        } else {
-            None
+        let provisioned = after.provided.get(target).copied().unwrap_or(false);
+        let preserved = preserved_above_target(&before.provided, &after.provided, target);
+        match (provisioned, preserved) {
+            (true, true) => BidOutcome::Price(price),
+            // The reachable half of the executable `else`: the purchase did not cover
+            // the target want's shortfall.
+            (false, _) => BidOutcome::TargetNotProvisioned,
+            (true, false) => {
+                // Unreachable: `after` differs from `before` by added stock of `good`
+                // (monotone for every want below `target`) and by a retained balance
+                // that is exactly the money those same ranks were allocated, so no
+                // want above the target can lose its provision.
+                debug_assert!(
+                    false,
+                    "reservation bid: preservation above the target failed"
+                );
+                BidOutcome::DefensiveExit
+            }
         }
     }
 
