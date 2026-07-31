@@ -32,7 +32,7 @@ pub const GENERATED_WORLD_NAME: &str = "emergence-world";
 pub const WORLD_PERIODS: u64 = 40;
 
 /// Default demand-breadth skew (M20). The M19 study
-/// (`docs/emergence-study.md`, "Recommended G5 worldgen envelope") found
+/// (the lab's `docs/emergence-study.md`, "Recommended G5 worldgen envelope") found
 /// asymmetry to be the Goodhart-safe lever: at 7500 bps the emergence rate
 /// roughly doubles while quality IMPROVES (money-use 10000 bps,
 /// winner-share median 5000) and false positives stay at zero. Symmetric

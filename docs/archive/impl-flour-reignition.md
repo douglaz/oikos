@@ -2,7 +2,7 @@
 
 Status (spec): **CENSUS BUILT — result `HolderWithoutAsk`; R2-as-specced closed (INTERVENTION-INVALID) before it was built.** The `flour_reignition_census` diagnostic landed (`sim/tests/flour_reignition_census.rs`, non-steering, byte-identical) and was hardened under a second adversarial Codex+Fable review. R2 is NOT built. See `## −0.9` for the result. Milestone is at its census-cut decision point; the next seam (decompose the holders' `None`) is scoped but unbuilt under the one-milestone cap.
 Successor to impl-73 (C3R.h). Origin:
-the impl-71 (C3R.f) redirect (`docs/impl-producer-lifespan-ratio.md` §−2) — a dual review proved
+the impl-71 (C3R.f) redirect (`docs/archive/impl-producer-lifespan-ratio.md` §−2) — a dual review proved
 lifespan is *not* the lever; the mortal chain dies via a flour-market **re-ignition deadlock**. This
 milestone attacks that deadlock directly. **Hard cap: ONE milestone.** If neither lever clears the
 five-seed gate, pin the null and STOP the C3R wall-chasing — do not chase a ninth "obvious lever".

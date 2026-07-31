@@ -8,7 +8,7 @@
 //! heritable `forecast_bias_bps` — instead of the shared last realized price. The market
 //! still clears at the REAL price, so a wrong forecast bears the profit/loss through
 //! CAPITAL accumulation (not mortality — `hunger_critical` stays disabled). These are the
-//! named acceptance tests from `docs/impl-entrepreneurial-uncertainty.md`.
+//! named acceptance tests from `docs/archive/impl-entrepreneurial-uncertainty.md`.
 
 use sim::{
     capital_build_outcome_with_forecast, CapitalDeclineReason, CultureParams, Gold, GoodId,

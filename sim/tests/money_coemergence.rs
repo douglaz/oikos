@@ -9,7 +9,7 @@
 //! SUSTAINS on emerged money (it does not freeze at the cutover), capital forms on the
 //! emerged unit, hunger stays bounded, and everything conserves and is deterministic.
 //!
-//! These are the named acceptance tests from `docs/impl-money-coemergence.md`. Two of
+//! These are the named acceptance tests from `docs/archive/impl-money-coemergence.md`. Two of
 //! them land a **principled finding** rather than the spec's hypothesized mechanism,
 //! reported honestly as PASSING diagnostics that assert the OBSERVED behavior via the
 //! S8.0 probe (see `tension_b_*`):

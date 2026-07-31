@@ -6,7 +6,7 @@
 //! Everything here is PURE OBSERVATION: every runtime hook gates through
 //! [`Settlement::birth_gate_obs_active`] (configured AND [`Settlement::closure_active`]), so a
 //! force-disabled or non-closed run records nothing and stays byte-identical. Nothing is serialized
-//! beyond the configured-only tag-35 flag byte (see `docs/impl-birth-gate-obs.md`).
+//! beyond the configured-only tag-35 flag byte (see `docs/archive/impl-birth-gate-obs.md`).
 //!
 //! The classifier ([`classify_birth_gate_opportunity`]) replays `[WindowStart, event_end)` and
 //! returns exactly one [`ClassifiedBirthGateOpportunity`] per endowment-gate opportunity; the

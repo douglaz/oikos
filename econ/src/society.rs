@@ -5297,7 +5297,7 @@ impl Society {
     /// Credit `qty` units of `good` to a live agent's stock, returning `false`
     /// for an unknown, stale, or removed `agent` (then nothing is credited).
     ///
-    /// The G2b world→econ transfer seam (`docs/impl-g2b.md`). The `sim` crate's
+    /// The G2b world→econ transfer seam (`docs/archive/impl-g2b.md`). The `sim` crate's
     /// two-rate loop hauls a physical good through `world` (node → carry →
     /// exchange stockpile) and, once per econ tick, **relocates** the units it
     /// withdrew from that stockpile into the depositing colonist's econ stock
@@ -5333,7 +5333,7 @@ impl Society {
     /// fewer than `qty` (then nothing is debited — the stock never goes
     /// negative). The withdrawing mirror of [`Society::credit_stock`].
     ///
-    /// The G2c caravan seam (`docs/impl-g2c.md`). A `Region` shuttles a resident
+    /// The G2c caravan seam (`docs/archive/impl-g2c.md`). A `Region` shuttles a resident
     /// trader's wealth between two settlements: it debits the trader here and
     /// credits the same amount into its own route escrow, so the move is
     /// **net-zero** across the `[society ∪ escrow]` ledger — value is moved, never

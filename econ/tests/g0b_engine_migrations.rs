@@ -1,4 +1,4 @@
-//! G0b engine-migrations acceptance tests (`docs/impl-g0b.md`).
+//! G0b engine-migrations acceptance tests (`docs/archive/impl-g0b.md`).
 //!
 //! Three migrations behind a compatibility surface — a dynamic `GoodRegistry`,
 //! a generational `AgentId` arena, and additive `Command` result semantics —

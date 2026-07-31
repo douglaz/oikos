@@ -15,7 +15,7 @@ provision, custom, inheritance) is *not* scaffolding and is allowed; a global
 "richest holder hands grain to every producer" phase (`run_input_advance`) is.
 
 This replaces the over-strict "atomized market-only survival" bar. The twelve
-experiments (`docs/experiment-money-circulation.md`) showed the chain only
+experiments (`docs/archive/experiment-money-circulation.md`) showed the chain only
 sustains under curated placement (Experiment 12 scaffold); strip it and the chain
 dies ~tick 150 (Experiments 12 ablations, 13). The target: it lives without the
 chain-specific global placement.

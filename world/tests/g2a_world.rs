@@ -4,7 +4,7 @@
 //! and ticking, deterministic BFS movement around obstacles, and the
 //! conservation/capacity ledger invariants. They reach for **no** economic
 //! concept — no prices, money, wants, or trades — because those are G2b, not
-//! here (the milestone boundary in `docs/impl-g2a.md`).
+//! here (the milestone boundary in `docs/archive/impl-g2a.md`).
 //!
 //! Determinism (tests 1–2) and conservation (tests 6–8) are the two contracts;
 //! pathfinding (tests 3–5) and the distance accessor (test 10) are the genuine

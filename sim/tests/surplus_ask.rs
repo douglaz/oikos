@@ -1,6 +1,6 @@
 //! impl-76 / C3R.k — the satiated-surplus ask: does a marginal money bid on a *costless*
 //! surplus re-coordinate the mortal grain→flour→bread chain past the C3R.j money-satiation
-//! wall? A PAIRED, pre-registered experiment (`docs/impl-surplus-ask.md`, §§−0.5/−0).
+//! wall? A PAIRED, pre-registered experiment (`docs/archive/impl-surplus-ask.md`, §§−0.5/−0).
 //!
 //! **Measured result — `DOWNSTREAM_NULL` on all five seeds.** The lever DELIVERS: with the
 //! flag active a satiated flour holder prices its costless surplus at 1, `fresh_input_ask`
@@ -16,7 +16,7 @@
 //!
 //! The assertions pin that finding: a legitimate economy change that makes the lever REIGNITE a
 //! solvent chain, or that makes the OFF control bake flour on its own, will FAIL this suite and
-//! force a re-read of `docs/impl-surplus-ask.md`.
+//! force a re-read of `docs/archive/impl-surplus-ask.md`.
 
 use std::collections::{BTreeMap, BTreeSet};
 

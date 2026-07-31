@@ -137,7 +137,7 @@ conflict.
 
 ## 0. What C3R.j Cut 1 established (the wall this milestone tests)
 The mortal chain's post-death wall is an actor-independent **money-satiation** wall (report §38,
-`docs/impl-holder-ask-absence.md` §−0.9): every flour holder's gold already provisions every money want
+`docs/archive/impl-holder-ask-absence.md` §−0.9): every flour holder's gold already provisions every money want
 on its ENTIRE value scale (`lost_rank == scale_len`), so the ordinal ask rule
 (`econ/src/agent.rs::reservation_ask_for_money`, now a projection of `reservation_ask_outcome`) yields no
 reservation price and `ensure_ask` posts none. The unit's sale drops **no current-period allocation** —

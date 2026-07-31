@@ -9,7 +9,7 @@
 //! cast.
 //!
 //! These pin the mechanism + the curated demonstrations (the multi-seed
-//! stability/selection STUDIES are deferred, per `docs/impl-g4b.md`):
+//! stability/selection STUDIES are deferred, per `docs/archive/impl-g4b.md`):
 //! - the run is deterministic with births and deaths (test 1);
 //! - `Society::add_agent` reconciles every cache so a newborn participates (test 2);
 //! - the population sustains in a band — births ≈ deaths, no extinction/blowup (test 3);

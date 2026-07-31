@@ -31,7 +31,7 @@ use world::Pos;
 /// tripwire for test 7. A no-death run NEVER frees an agent, so it must reproduce
 /// the pre-G4a (tombstone-era) bytes exactly. If this constant moves, the free +
 /// reconciliation machinery leaked into the no-free hot path; fix that, do not
-/// re-pin (see `docs/impl-g4a.md`).
+/// re-pin (see `docs/archive/impl-g4a.md`).
 const VIABLE_NO_DEATH_DIGEST: u64 = 0xa174_8567_db1c_4341;
 
 /// A marginal-supply settlement that produces a **partial die-off with survivors**:

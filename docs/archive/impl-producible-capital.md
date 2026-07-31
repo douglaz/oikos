@@ -1,6 +1,6 @@
 # Implementation Spec: producible capital goods (S7)
 
-> The S6 milestone (`docs/impl-provisioning-at-scale.md`) scaled the *untooled*
+> The S6 milestone (`docs/archive/impl-provisioning-at-scale.md`) scaled the *untooled*
 > subsistence base and explicitly carved out the *tooled* grain→flour→bread chain:
 > mills/ovens are seeded-only, never produced, and `latent` (the producer-eligibility
 > gate) is write-once, so the chain's throughput is hard-capped at the fixed seeded

@@ -1,6 +1,6 @@
 # Finding: household subsistence at scale (S12) — NO MIDDLE BAND
 
-> Outcome of implementing `docs/impl-household-subsistence.md`. The own-labor
+> Outcome of implementing `docs/archive/impl-household-subsistence.md`. The own-labor
 > subsistence mechanism is built, gated, conserving, and feeds the surviving spatial
 > tail, but the **milestone's falsifiable core is FALSIFIED**: once the food mints are
 > retired (as the milestone requires), money no longer emerges at any forage yield. This is the

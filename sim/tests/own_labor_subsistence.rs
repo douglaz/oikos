@@ -401,7 +401,7 @@ fn food_mint_isolation_controls_are_reproducible() {
 
 #[test]
 fn subsistence_and_monetization_have_no_middle_band() {
-    // The pinned sweep (`docs/finding-household-subsistence.md`): forage-yield grid
+    // The pinned sweep (`docs/archive/finding-household-subsistence.md`): forage-yield grid
     // {0,1,2,3,4,6,8} carry/tick × seeds {1,7,0xC0FFEE} × 1600 ticks. The milestone PASSES
     // its falsifiable core iff >= 1 cell has bounded hunger AND SALT promoted AND tail
     // bread/input trades. None does: the food mints, once retired, take SALT emergence

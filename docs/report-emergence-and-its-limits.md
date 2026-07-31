@@ -2290,7 +2290,7 @@ excludes a member with an *unprovided Now* bread want, then admits any member wh
 counted as a failed opportunity and lands in `NoBidPosted`, which *is* `gold_bind()` (`mod.rs:5162`).
 The instrument counted people with a full shelf as losers of a contest.
 
-The mislabel's origin is `docs/impl-saving-allocation-obs.md`, which *defined* `GoldBind` as the bid
+The mislabel's origin is `docs/archive/impl-saving-allocation-obs.md`, which *defined* `GoldBind` as the bid
 never being posted "because higher-ranked wants reserved the gold" — a hypothesis name that hardened
 into a family name. C3R.m measures that reading false as a general account of the bucket.
 

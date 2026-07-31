@@ -21,7 +21,7 @@ goldens do not move.
 
 ---
 
-## G0b — engine migrations behind compatibility (`docs/impl-g0b.md`)
+## G0b — engine migrations behind compatibility (`docs/archive/impl-g0b.md`)
 
 Three migrations from game-spec §11, each priced honestly and each gated by the
 same proof: the conformance suite stays green and the lab goldens stay
@@ -181,7 +181,7 @@ above — not re-litigated as a G0b regression.
 
 ---
 
-## G1 — needs → wants (the `life` crate, `docs/impl-g1.md`)
+## G1 — needs → wants (the `life` crate, `docs/archive/impl-g1.md`)
 
 G1 adds the `life` crate (the first genuinely new game code) and the
 needs→wants transformation: a colonist's value scale is **generated from need
@@ -290,7 +290,7 @@ seam parked here until then.
 
 ---
 
-## G2a — the `world` crate (spatial substrate, `docs/impl-g2a.md`)
+## G2a — the `world` crate (spatial substrate, `docs/archive/impl-g2a.md`)
 
 G2a adds the `world` crate (the spatial substrate) and, with it, a planning
 decision: **G2 is decomposed.** This is recorded here because it changes the
@@ -381,7 +381,7 @@ carried by agents.
 
 ---
 
-## G2b — two-rate loop + delivery escrow (the `sim` crate, `docs/impl-g2b.md`)
+## G2b — two-rate loop + delivery escrow (the `sim` crate, `docs/archive/impl-g2b.md`)
 
 G2b adds the `sim` crate — the two-rate orchestrator (game-spec §4.1, §4.3) — and
 wires `world` delivery under the econ tick for **one** settlement. `sim` owns a
@@ -506,7 +506,7 @@ changes:
 
 ---
 
-## G2d — debug viewer + inspectors (the `oikos` binary, `docs/impl-g2d.md`)
+## G2d — debug viewer + inspectors (the `oikos` binary, `docs/archive/impl-g2d.md`)
 
 G2d adds the `viewer` crate — the workspace's **first binary** (`oikos`) — a
 headless, deterministic, text-only debug viewer with the two inspectors the G2
@@ -593,7 +593,7 @@ committed.
 
 ---
 
-## G2c — multiple settlements + caravans (the `Region`, `docs/impl-g2c.md`)
+## G2c — multiple settlements + caravans (the `Region`, `docs/archive/impl-g2c.md`)
 
 G2c completes the revised G2 (G2a space, G2b space-meets-economy, G2d viewer,
 G2c here): **multiple settlements exist and trade.** The game-spec frames this as
@@ -738,7 +738,7 @@ iteration, `BTreeMap`/`Vec` — `region_run_is_deterministic` is the tripwire.
 
 ---
 
-## G3a — production chains (content recipes, seeded) (`docs/impl-g3a.md`)
+## G3a — production chains (content recipes, seeded) (`docs/archive/impl-g3a.md`)
 
 G3a adds **production**: a content-defined recipe chain — grain → flour → bread —
 transforms goods through seeded producer roles. It is content + `sim` wiring + a
@@ -858,7 +858,7 @@ is what makes the producer mix arise rather than be hand-set.
   conserving; no `HashMap` in logic; nothing drawn in the loops. Determinism is
   inherited (`chain_run_is_deterministic` is the tripwire).
 
-## G3b — production roles emerge from price spreads (`docs/impl-g3b.md`)
+## G3b — production roles emerge from price spreads (`docs/archive/impl-g3b.md`)
 
 G3a operated the grain→flour→bread chain with **seeded** producer roles. G3b removes
 the seeding: a colonist **chooses** to mill or bake because the realized price spread
@@ -966,7 +966,7 @@ or production phases (`emergent_chain_run_is_deterministic` is the tripwire).
 
 ---
 
-## G4a — real death: arena free, estate, cache reconciliation (`docs/impl-g4a.md`)
+## G4a — real death: arena free, estate, cache reconciliation (`docs/archive/impl-g4a.md`)
 
 Every milestone since G0b deferred one piece: actually **removing** an agent from a
 running `Society`. G0b built `AgentArena::free` but parked its Society-cache
@@ -1071,7 +1071,7 @@ the forward tripwire.
 
 ---
 
-## G4b — births, aging, households, culture inheritance (`docs/impl-g4b.md`)
+## G4b — births, aging, households, culture inheritance (`docs/archive/impl-g4b.md`)
 
 G4a gave the engine real death (runtime removal + estate + cache reconciliation). G4b
 completes demography: colonists **age**, **die of old age** (reusing G4a's removal),
@@ -1209,7 +1209,7 @@ deaths, and per-lineage wealth tick over tick.
 - No `HashMap` in logic; nothing drawn in the loops (deterministic mutation); no asserted
   magnitudes beyond the sign claims.
 
-## G5a — money emerges from spatial barter (`docs/impl-g5a.md`)
+## G5a — money emerges from spatial barter (`docs/archive/impl-g5a.md`)
 
 Every settlement before G5a ran on econ's **designated GOLD** market (`step_v2`'s
 designated branch, `MarketMoneyConfig::Designated(GOLD)`) — money was assumed. G5a makes
@@ -1359,7 +1359,7 @@ realized spatial barter.
   the opt-in spatial promotion rejection boundary).
 - No `HashMap` in logic; nothing drawn in the loops; no money moves in the fast loop.
 
-## G5b — emergence composed with the full stack, the `frontier` (`docs/impl-g5b.md`)
+## G5b — emergence composed with the full stack, the `frontier` (`docs/archive/impl-g5b.md`)
 
 G5a/G3b/G4b each proved one emergent phenomenon in isolation. **G5b composes all three in
 ONE settlement.** `SettlementConfig::frontier()` is a barter camp where money **emerges**
@@ -1483,7 +1483,7 @@ also rejects a medium that names a node good, a chain good, or a demography-prov
 - No `HashMap` in logic; nothing drawn in the loops; no asserted magnitudes beyond
   all-three-fire and exact conservation.
 
-## G6a — era detection: the era is measured, never set (`docs/impl-g6a.md`)
+## G6a — era detection: the era is measured, never set (`docs/archive/impl-g6a.md`)
 
 The frontier (G5b) already passes through institutional phases, but nothing **named** the
 era. G6a adds `sim::EraDetector`: a **read-only** classification of the settlement's
@@ -1567,7 +1567,7 @@ non-emergent settlement surfaces no era (the ladder classifies the emergent path
   nothing drawn, no asserted magnitudes beyond the ordered-progression and hysteresis-sign
   claims.
 
-## G6b — research & tech tiers: capabilities are earned, not timed (`docs/impl-g6b.md`)
+## G6b — research & tech tiers: capabilities are earned, not timed (`docs/archive/impl-g6b.md`)
 
 G6a *names* the era a society has earned; **G6b lets it advance its capabilities**: a
 **scholar** vocation produces **Knowledge** from labor, and crossing a Knowledge threshold
@@ -1668,7 +1668,7 @@ appearing only after the unlock tick.
 
 ---
 
-## G7 — roads: infrastructure cuts trip cost (`docs/impl-g7.md`)
+## G7 — roads: infrastructure cuts trip cost (`docs/archive/impl-g7.md`)
 
 G2c proved a **caravan** converges two settlements' prices; **G7 adds a road** — the one
 genuinely-new trade mechanic the game-spec reserved for this slot. A road is a **public-works
@@ -1753,7 +1753,7 @@ deterministic, like every other viewer surface.
   template constructor. No `HashMap` in logic, nothing drawn in the loops, no asserted magnitudes
   beyond road-speeds-convergence (sign vs the control) and conserved labor/materials.
 
-## G8a — the M3-ledger money settlement (`docs/impl-g8a.md`)
+## G8a — the M3-ledger money settlement (`docs/archive/impl-g8a.md`)
 
 Every settlement through G7 ran on econ's **closed-GOLD M1** money — `Agent.gold`, no
 `MoneySystem`. G8a is the finance foundation: it runs the spatial settlement on econ's
@@ -1888,7 +1888,7 @@ only for an M3 settlement; the closed-GOLD M1 dashboards are byte-identical.
   nothing drawn in the loops; no asserted magnitudes beyond economic-equivalence-to-M1
   (specie, no banks) and exact M3 conservation.
 
-## G8b — banks & credit (`docs/impl-g8b.md`)
+## G8b — banks & credit (`docs/archive/impl-g8b.md`)
 
 G8a put the settlement on M3 ledger **specie**. G8b adds the **bank**: a chartered
 institution that takes **deposits** and lends **fiduciary credit** (demand claims beyond
@@ -2013,7 +2013,7 @@ view of the reused econ `Bank`. Both appear only for a banked settlement.
   nothing drawn in the loops; no asserted magnitudes beyond fiduciary-lent > 0 (fractional)
   vs == 0 (full reserve) and exact M3 conservation.
 
-## G8c-1 — fiat, the regime ladder, and the credit cycle (`docs/impl-g8c1.md`)
+## G8c-1 — fiat, the regime ladder, and the credit cycle (`docs/archive/impl-g8c1.md`)
 
 This is the **climax** of the economic engine: the **Austrian business cycle**, in the
 colony game, on econ's **unchanged** ABCT/regime/shadow machinery. G8a put the sim on M3
@@ -2122,7 +2122,7 @@ read-only function of the run, so observing the gap never perturbs it. No `HashM
 - No asserted magnitudes beyond the signs: a positive gap vs ≈ 0, abandonments and
   capital-consumed positive vs zero, and exact M3 (fiat-base) conservation.
 
-## G8c-2 — tender policies (the acceptance levers) (`docs/impl-g8c2.md`)
+## G8c-2 — tender policies (the acceptance levers) (`docs/archive/impl-g8c2.md`)
 
 G8c-1 gave the game the credit cycle. **G8c-2** adds the **tender policies** the lab built
 across M11–M17 — explicit rules for *which media must be accepted* on each settlement surface
@@ -2220,7 +2220,7 @@ alike. No `HashMap` in logic.
 - **No multi-seed study.** Magnitudes are SIGN only (the cycle fires vs is inert) plus exact
   conservation.
 
-## G8c-3 — tax receivability (the state's counter-lever) (`docs/impl-g8c3.md`)
+## G8c-3 — tax receivability (the state's counter-lever) (`docs/archive/impl-g8c3.md`)
 
 G8c-2 gave the player the *private* acceptance levers: when the labor market refuses fiat wages,
 fiat credit is **inert**. **G8c-3** adds the *state's* counter-lever — **tax receivability** (the

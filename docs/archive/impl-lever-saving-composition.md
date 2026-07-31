@@ -20,7 +20,7 @@
 > C3R.k lever delivers on 10/10 lever-On cells; no lever-Off cell bakes; no cell in any arm sustains.
 >
 > This spec is retained **unmodified below** as the pre-registration record. Superseded by
-> **impl-78 / C3R.m** (`docs/impl-saving-loss-microscope.md`), which decomposed the bucket this
+> **impl-78 / C3R.m** (`docs/archive/impl-saving-loss-microscope.md`), which decomposed the bucket this
 > milestone's surviving lens reported.
 
 Status (spec): **v2.2 — dual review + two confirm passes folded. BUILD-READY** *(superseded; see the

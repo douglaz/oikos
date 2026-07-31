@@ -1351,7 +1351,7 @@ The twelve money-circulation experiments showed the production chain only sustai
 placement** — a planner handing food and inputs to every producer; strip it and the chain died
 ~tick 150. This milestone makes the **division of labor self-organize**: grain→flour→bread
 specialization emerges atop a **household/subsistence base** and **sustains on real market trade**,
-with **no chain-specific global placement**. Sliced per `docs/impl-endogenous-specialization.md`:
+with **no chain-specific global placement**. Sliced per `docs/archive/impl-endogenous-specialization.md`:
 
 - [x] **S1 — econ order-book bid override** (`econ/src/society.rs`): a gated per-`(agent, good)`
       spot-bid override. The sim sets `(reservation, limit)` before `step()`; `ensure_bid` consults it
@@ -1444,7 +1444,7 @@ scale, not an unbounded colony-wide construction rate.
 S5/S6/S7 run on **designated GOLD** — the colony is *handed* a money good and only then calculates,
 bids, and builds. This milestone removes that scaffold: money, the grain→flour→bread division of
 labor, and capital all **co-emerge in one run** from a no-money barter start. Sliced per
-`docs/impl-money-coemergence.md`:
+`docs/archive/impl-money-coemergence.md`:
 
 - [x] **S8.0 — the emergence probe** (`Settlement::emergence_acceptances` / `producer_cash` /
       `bread_for_salt_volume` / `peak_pre_promotion_hunger` / `critical_ticks_before_promotion`,
@@ -1501,7 +1501,7 @@ capitalizes the producers across the cutover.
 
 S8 left one circularity: SALT promoted because every colonist was *configured* to want it as a medium
 (`medium_want_qty`) — agents wanting SALT as money before it is money. S9 removes that and tests
-whether money emerges from **real saleability**. Sliced per `docs/impl-strong-bar-emergence.md`:
+whether money emerges from **real saleability**. Sliced per `docs/archive/impl-strong-bar-emergence.md`:
 
 - [x] **S9.1 — SALT's heterogeneous real direct use** (`BarterConfig::salt_direct_use_qty` /
       `salt_direct_use_period`): a modest, **fixed** `Good(SALT)/Now` consumption want given to only
@@ -1552,7 +1552,7 @@ S9 left the **capital** decision as the least authentic major mechanism: S7's bu
 capital_payback_cycles` test, and a first-eligible-fed-builder assignment. That is "build if the math
 beats cost", not Böhm-Bawerk/Mises capital: an *individual* actor choosing to sacrifice present
 goods/labor for a future, more-roundabout return, on its own value scale, with its own time preference.
-S10 moves the decision from the planner into the colonist. Sliced per `docs/impl-originary-interest.md`:
+S10 moves the decision from the planner into the colonist. Sliced per `docs/archive/impl-originary-interest.md`:
 
 - [x] **S10.1 — the per-agent ordinal build appraisal** (`appraise_capital_tool_bundle_for_money`,
       `sim/src/settlement.rs`), behind a default-off `ChainConfig::per_agent_capital`. The PRESENT side
@@ -1608,7 +1608,7 @@ realized price** as a *certain* point estimate, identical for everyone — a wro
 nothing differential. Misesian entrepreneurship is action under **uncertainty**: actors *forecast*
 future prices, differ in their forecasts, can be **wrong**, and bear the **profit or loss**. S11 makes
 forecasts heterogeneous and fallible, and makes the loss *select* — through **capital, not mortality**.
-Sliced per `docs/impl-entrepreneurial-uncertainty.md`, behind a default-off
+Sliced per `docs/archive/impl-entrepreneurial-uncertainty.md`, behind a default-off
 `ChainConfig::entrepreneurial_forecasts`:
 
 - [x] **S11.1 — heterogeneous fallible forecasts feed decisions.** A heritable
@@ -1668,7 +1668,7 @@ The co-emergent colony was kept alive by exogenous **hearths that MINT food with
 (`producer_subsistence`'s staple + the demographic `food_provision`). S12 retires that food
 minting and replaces it with **own-labor subsistence**: a labor-produced survival **floor**. Built,
 gated, conserving — behind a default-off `ChainConfig::own_labor_subsistence`, per
-`docs/impl-household-subsistence.md`:
+`docs/archive/impl-household-subsistence.md`:
 
 - [x] **S12.1 — own-labor subsistence (retire the food mint).** A new low-grade `FORAGE` good
       (interned via `ContentSet::with_forage`, wired `KnownGoods::subsistence` so the consume readback
@@ -1706,7 +1706,7 @@ pre-promotion bread supply the strong-bar emergence window needs, while its remo
 bread demand. With a **single hunger scalar**, the labor floor relieves the same hunger bread does, so
 feeding the tail by a non-bread floor removes the bread trade that monetizes SALT. The faithful fix is
 **differentiated food quality/services** (bread satisfying a want forage cannot), a model change
-deliberately out of S12 scope. Landed honestly as a finding (`docs/finding-household-subsistence.md`),
+deliberately out of S12 scope. Landed honestly as a finding (`docs/archive/finding-household-subsistence.md`),
 not forced with re-minted food or raw-grain edibility.
 
 ## Status: S13 (spatial households — unify the colonist model) — complete
@@ -1717,7 +1717,7 @@ disjoint populations** — a *spatial* non-lineage roster (world agents that for
 So the population that *grows* could not *forage*, and a forage-carrying-capacity story was impossible.
 S13 **unifies the model**: it makes lineage members (founders + newborns) **spatial**, so the
 reproducing population can forage like anyone else. Built, gated, conserving — behind a default-off
-`DemographyConfig::spatial_households`, per `docs/impl-spatial-households.md`:
+`DemographyConfig::spatial_households`, per `docs/archive/impl-spatial-households.md`:
 
 - [x] **S13.0 — `World::add_agent_with_id` (the id-mirror primitive).** Inserts a world agent at the
       **exact** econ `AgentId` (generation included), so the world mirrors the econ `AgentArena`'s id
@@ -1760,7 +1760,7 @@ commons** and lets population **grow to press on it**, so the colony's carrying 
 **endogenous** (forage-flow-determined) via Malthus's **preventive check** — the existing
 birth-hunger gate stalls births when forage scarcity raises hunger — instead of the artificial
 `max_household_size` knob. NO cultivation, NO money, NO mortality (deaths stay old-age only; those
-are the deferred S15→S16 arc). Built, gated, conserving — per `docs/impl-forage-carrying-capacity.md`:
+are the deferred S15→S16 arc). Built, gated, conserving — per `docs/archive/impl-forage-carrying-capacity.md`:
 
 - [x] **S14.1 — FORAGE as a real capped commons (a distinct gated mode).** A new default-off
       `ChainConfig::forage_commons { stock, regen, cap }`. With it OFF, S12's fixed-credit forage path
@@ -1842,7 +1842,7 @@ it **cultivates bread by its own labor** (haul grain from the abundant grain nod
 population pressure** and its carrying capacity **rises** above the forage-only plateau (Boserup);
 cultivation is *chosen only under scarcity* because it costs more labor than foraging. NO money/SALT
 (the bread is own-use, not traded — that is S16), NO mortality (deaths stay old-age only). Built,
-gated, conserving — per `docs/impl-pre-money-cultivation.md`:
+gated, conserving — per `docs/archive/impl-pre-money-cultivation.md`:
 
 - [x] **S15.1 — the `Cultivate` recipe (enum + tags) + the own-use cultivation phase.** A new closed
       `RecipeId::Cultivate` enum variant (`econ/src/project.rs`) with its canonical sim tag (`= 7`),
@@ -1918,7 +1918,7 @@ reproducing population that, under forage scarcity, **cultivates bread by its ow
 the loop: let that **produced** bread be **traded** for SALT, and test whether **money emerges against
 produced (not minted) bread**. Both a success and a deeper characterized finding were first-class; the
 honest outcome is the **principled failure** (`produced_bread_does_not_monetize`) — which **sharpens**
-S12 rather than faking around it. Built, gated, conserving — per `docs/impl-money-from-produced-bread.md`:
+S12 rather than faking around it. Built, gated, conserving — per `docs/archive/impl-money-from-produced-bread.md`:
 
 - [x] **S16.1 — the cultivated-bread → market surplus seam + the buy/sell split.** A default-off
       `cultivation_sells_surplus` flag (`ChainConfig`/`ChainRuntime` + the active-path helpers). The
@@ -2005,7 +2005,7 @@ NOT tuned to manufacture a band), so on the fed-and-plateaued cultivation colony
 hunger kills. Population is now bounded by **births AND deaths** both responding to the carrying
 capacity — the full Malthusian system. Independent of money (the bread stays own-use). The death
 machinery (streak-gated kill, `settle_death → collect_estate → commons/heirs`, the `can_remove_agent`
-guard) is **reused unchanged**. Built, gated, conserving — per `docs/impl-mortality.md`:
+guard) is **reused unchanged**. Built, gated, conserving — per `docs/archive/impl-mortality.md`:
 
 - [x] **S17.1 — enable starvation + attribute it.** A `starvation_deaths_total` accumulator
       (mirrors `old_age_deaths_total`) incremented from the death count
@@ -2079,7 +2079,7 @@ WOODCUTTERS (non-lineage gatherers pinned to the WOOD node, selling WOOD and wan
 SALT-anchor consumers (holding SALT, buying both). Food and WOOD mints are off in the flagship,
 mortality is off, WOOD buffers are zeroed, and the strong-bar gate is reused unchanged except for the
 scenario parameter `min_indirect_target_goods = 2`. Built, gated, conserving — per
-`docs/impl-multigood-money.md`:
+`docs/archive/impl-multigood-money.md`:
 
 - [x] **S18.1 — the woodcutter role + market WOOD supply.** `frontier_multigood` re-adds a real WOOD
       node to the produced-bread frontier, adds non-lineage `Gatherer` woodcutters, and routes them
@@ -2132,7 +2132,7 @@ both failed? S19 builds a **3-good production cycle** — A makes X (needs Z), B
 Z (needs Y) — with **no pairwise double coincidence** (the holder of a role's input never wants that
 role's output), demand **derived from the producer-input want** (not invented taste), survival isolated
 off-market (so the universal hunger/warmth ladders don't flood the book), and SALT the neutral token +
-the heterogeneous direct-use anchor. Built, gated, conserving — per `docs/impl-cycle-money.md`:
+the heterogeneous direct-use anchor. Built, gated, conserving — per `docs/archive/impl-cycle-money.md`:
 
 - [x] **S19.1 — the 3-good production cycle.** 3 goods X/Y/Z + 3 recipes (A: Z→X, B: X→Y, C: Y→Z) + 3
       cycle vocations; demand is the derived `Horizon::Next` input want driving generic pre-money barter
@@ -2192,7 +2192,7 @@ media) but **never promotes**, because the **one-live-offer-per-agent** book plu
 "give output → SALT" and missing the complementary "give SALT → input" side — the medium could not
 round-trip, so indirect exchange never cleared. S20 replaces only that crippled barter institution with a
 **minimally realistic bilateral order book: two lanes per agent**, behind the default-off
-`multi_offer_medium` flag — per `docs/impl-two-lane-clearing.md`:
+`multi_offer_medium` flag — per `docs/archive/impl-two-lane-clearing.md`:
 
 - [x] **S20.1 — the two-lane capability (explicit lanes) + a Society-level microtest.** A gated
       `multi_offer_medium` flag, threaded like `v2_enabled` (scenario → `try_from_scenario` → Society

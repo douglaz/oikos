@@ -5,7 +5,7 @@ wall.** The `flour_holder_ask_census` diagnostic landed (PR #5) and its claim wa
 Cut 2 (the lever) stays deferred to a successor chosen by this result. See `## −0.9` for the outcome,
 `## −0`/`## −0.5` for the build history.
 Successor to impl-74 (C3R.i). Origin: the C3R.i
-census (`docs/impl-flour-reignition.md` §−0.9, report §37) proved the mortal wall is **`HolderWithoutAsk`**
+census (`docs/archive/impl-flour-reignition.md` §−0.9, report §37) proved the mortal wall is **`HolderWithoutAsk`**
 — at the first post-death Bake decline, living holders sit on >100 units of flour yet **not one** has a
 computable `reservation_ask_for_money(flour)`. R2-as-specced was closed INTERVENTION-INVALID before it
 was built. **This milestone does NOT pull a lever until Cut 1 measures why.**

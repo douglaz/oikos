@@ -23,7 +23,7 @@
 //!
 //! The assertions pin EITHER + the negative interaction. An economy change that makes a
 //! single lever stop sustaining, or that lets L1+L2 sustain, will FAIL this suite and force
-//! a re-read of `docs/impl-final-stage-demand.md`.
+//! a re-read of `docs/archive/impl-final-stage-demand.md`.
 
 use sim::settlement::BakerRoundTrip;
 use sim::{Settlement, SettlementConfig, Vocation};

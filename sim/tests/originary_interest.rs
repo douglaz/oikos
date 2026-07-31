@@ -9,7 +9,7 @@
 //! planner. Capital formation then tracks each colonist's `time_preference_bps`: patient
 //! colonists invest in the roundabout tooled chain, present-biased ones do not — with NO
 //! cardinal discount (originary interest expressed ordinally via the multi-horizon savings
-//! ladder). These are the named acceptance tests from `docs/impl-originary-interest.md`.
+//! ladder). These are the named acceptance tests from `docs/archive/impl-originary-interest.md`.
 
 use sim::{
     capital_build_outcome_for_culture, savings_ladder_depth, CapitalDeclineReason, CultureParams,

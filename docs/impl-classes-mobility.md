@@ -3,7 +3,7 @@
 Status (spec): **DRAFT — pending Codex spec-review.** Layer C9 of the civilization-core roadmap
 (`docs/spec-civ-core-roadmap.md`). A **measurement study**, not a new mechanism — **no new decision
 flag**, so **no new digest tag**. Composes as an observation over **C1–C4** running together + the merged
-**S14/S17** demography. Mirrors the `docs/impl-robustness-appendix.md` study structure.
+**S14/S17** demography. Mirrors the `docs/archive/impl-robustness-appendix.md` study structure.
 
 Falsifiable bar (headline): over a long horizon with C1–C4 on, do **durable economic classes with real
 mobility** form — a non-trivial, non-frozen income-source transition matrix, a persistent
@@ -50,7 +50,7 @@ class *acts*; mobility is the market's ongoing re-sorting of individuals. **Anti
 - **Demography + heritable selection:** `HouseholdSpec.time_preference_base_bps` + `mutation_delta_bps`
   (demography.rs:29–102) — the heritable trait under selection that drives lineage class trajectories; the
   Malthusian band (S14/S17) bounds population.
-- **Study-harness precedent:** `docs/impl-robustness-appendix.md` — `WIDE_SEEDS` (12), per-axis 1-D
+- **Study-harness precedent:** `docs/archive/impl-robustness-appendix.md` — `WIDE_SEEDS` (12), per-axis 1-D
   sweeps across `CROSS_SEEDS`, interaction maps, a capstone verdict that **classifies, never asserts
   ROBUST**, with the broken-invariant guards (`conserved`, `!extinct`, provenance-clean).
 

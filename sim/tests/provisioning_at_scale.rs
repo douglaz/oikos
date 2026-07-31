@@ -7,7 +7,7 @@
 //! the S5 bread chain is NOT regressed and the WOOD supply is not starved.
 //!
 //! These are the eight named acceptance tests from
-//! `docs/impl-provisioning-at-scale.md`.
+//! `docs/archive/impl-provisioning-at-scale.md`.
 
 use econ::scenario::{builtin_market_scenario, ScenarioName};
 use sim::{GoodId, Settlement, SettlementConfig, Society, Vocation, WOOD};

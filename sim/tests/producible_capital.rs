@@ -9,7 +9,7 @@
 //! no runaway over-building (capital formation stops when demand is met), and
 //! conservation holding every tick across each build.
 //!
-//! These are the eight named acceptance tests from `docs/impl-producible-capital.md`.
+//! These are the eight named acceptance tests from `docs/archive/impl-producible-capital.md`.
 
 use sim::{GoodId, Settlement, SettlementConfig, Vocation, WOOD};
 

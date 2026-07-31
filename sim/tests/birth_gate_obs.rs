@@ -1,4 +1,4 @@
-//! DH.b-obs (impl-70) — the birth-gate-stock diagnostic (`docs/impl-birth-gate-obs.md`).
+//! DH.b-obs (impl-70) — the birth-gate-stock diagnostic (`docs/archive/impl-birth-gate-obs.md`).
 //!
 //! A PURE-OBSERVATION slice on the exact DH.b 60-cell grid, run ONCE under observation:
 //! decompose WHY no producer-household member ever holds q≥3 free loaves at the atomic

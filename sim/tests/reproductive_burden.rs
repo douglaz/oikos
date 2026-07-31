@@ -1,4 +1,4 @@
-//! DH.b (impl-69) — the reproductive-burden robustness audit (`docs/impl-reproductive-burden.md`).
+//! DH.b (impl-69) — the reproductive-burden robustness audit (`docs/archive/impl-reproductive-burden.md`).
 //!
 //! The 60-cell grid: on the EXACT closed base (`frontier_closed_circulation()`), sweep the birth
 //! burden q∈{0,1,2,3,4,8} × the two-field saving arm {Off, On(Motive)} × the landed seeds

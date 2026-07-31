@@ -159,13 +159,13 @@ Falsifiable bar: production survives the death of producers.
 > inheritance (chosen first over role succession — on this engine the tool GATES the role, so inheriting the
 > mill is the load-bearing mechanism and the existing S7 path re-adopts the role for free) → **C3R.c** the
 > demand-side constraint C3R.b exposed.
-> - **C3R.a — LANDED (impl-62, spec `docs/impl-mortal-producers.md`).** Verdict `ChainCollapsesOnProducerDeath`
+> - **C3R.a — LANDED (impl-62, spec `docs/archive/impl-mortal-producers.md`).** Verdict `ChainCollapsesOnProducerDeath`
 >   ×5: the chain dies with its producers. Instrumented honest (reservoir provably closed
 >   `immortal_producer_count=0`; not a thin-pool artifact; ~150 re-adoptions/run + 2–3 mortal builds/run — the
 >   chain churns but never stabilizes; the payback horizon bites). Flag `mortal_chain_producers`, tag 27.
 >   rb-lite clean in 6 rounds; RoR ACCEPT-AS-HONEST-FINDING no P0/P1. Report §27 + appendix. Preserved on
 >   **`feat/mortal-producers-impl-rb`** (tip `d8e0ddc`).
-> - **C3R.b — LANDED (impl-63 v2, spec `docs/impl-mortal-producer-inheritance.md`).** Capital inheritance:
+> - **C3R.b — LANDED (impl-63 v2, spec `docs/archive/impl-mortal-producer-inheritance.md`).** Capital inheritance:
 >   the mill routes to a live heir via the existing estate seam, the heir re-adopts via the existing S7 path
 >   (no new succession code). Result: **inheritance preserves chain STRUCTURE in a narrow subsidy window
 >   (`food_provision=1, cap=2`, 4/5 seeds — both stages staffed ~1500/1600 ticks, the keystone's first
@@ -177,7 +177,7 @@ Falsifiable bar: production survives the death of producers.
 >   **v2 swept the subsidy `{0,1,2,3}` × cap `{1,2,3}` + split structure/flow verdict** → rb-lite clean 2
 >   rounds, RoR ACCEPT-AS-HONEST-FINDING. Report §28 + appendix. Preserved on
 >   **`feat/mortal-producer-inheritance-v2-impl-rb`** (tip `395d11b`).
-> - **C3R.c — LANDED (impl-64, spec `docs/impl-earned-provisioning.md`).** Earned provisioning: both
+> - **C3R.c — LANDED (impl-64, spec `docs/archive/impl-earned-provisioning.md`).** Earned provisioning: both
 >   producer-side mints retired; producer households provisioned from the producer's externally-earned bread
 >   revenue (P0 ledger — cross-household only, buyer-class split, genuine external = consumers+gatherers+
 >   lineage, producer-class recirculation excluded; conserved gold transfers on unprovided wants; no pool/
@@ -193,7 +193,7 @@ Falsifiable bar: production survives the death of producers.
 >   in 2 rounds; RoR ACCEPT-AS-HONEST-FINDING (formal label retained; causal headline reframed; zero-
 >   activation prominently disclosed; dormant ledger provenance gap flagged for repair before any positive
 >   run). Report §29 + appendix. Preserved on **`feat/earned-provisioning-impl-rb`** (tip `ec3417d`).
-> - **C3R.d — LANDED (impl-65, spec `docs/impl-birth-stock-saving.md`).** The birth-stock saving motive,
+> - **C3R.d — LANDED (impl-65, spec `docs/archive/impl-birth-stock-saving.md`).** The birth-stock saving motive,
 >   built minimally (the full 4-unit Next-horizon want block while below cap; Slice 0 = the ledger
 >   provenance repair; a conserved out-of-household sufficiency control; flag `birth_stock_saving`, tag 31).
 >   **Result: the motive works as built and the trap holds — a BOOTSTRAP/ALLOCATION TRAP.** The control
@@ -209,7 +209,7 @@ Falsifiable bar: production survives the death of producers.
 >   negligible producer-class bypass 0–14 gold); round-7 claude reviewer degraded; gated on codex review +
 >   independent verification + RoR ACCEPT-AS-HONEST-FINDING (narrowed framing). Report §30 + appendix.
 >   Preserved on **`feat/birth-stock-saving-impl-rb`** (tip `45a922e`).
-> - **C3R.e-obs — LANDED (impl-66, spec `docs/impl-saving-allocation-obs.md`).** The instrumentation
+> - **C3R.e-obs — LANDED (impl-66, spec `docs/archive/impl-saving-allocation-obs.md`).** The instrumentation
 >   prerequisite: for every failed saving quote-opportunity, one cause by pinned precedence, from an inert
 >   four-record allocation trace (digest = OFF + one two-byte tag emission; the pinned oracle re-runs the
 >   full C3R.d classification under observation). **Diagnosis: `MixedDiagnosis` ×5 — three correlated
@@ -220,7 +220,7 @@ Falsifiable bar: production survives the death of producers.
 >   → ACCEPT-AS-HONEST-FINDING. Endorsed conclusion: "correlated economic bottlenecks, microstructure
 >   minor, direct provision as the maximin next intervention." Report §31 + appendix. Preserved on
 >   **`feat/saving-allocation-obs-impl-rb`** (tip `06e3180`).
-> - **C3R.e — LANDED (impl-67, spec `docs/impl-ignition-withdrawal.md`): THE KEYSTONE CLOSES.** Three finite
+> - **C3R.e — LANDED (impl-67, spec `docs/archive/impl-ignition-withdrawal.md`): THE KEYSTONE CLOSES.** Three finite
 >   interventions × two regimes against the strictest preregistered bar (the launder-proof intervention-
 >   origin flag, global exhaustion, drawn-lot birth funding, live-demand windows, matched twins).
 >   **Result: undetermined-class verdicts across the grid — the escape experiment cannot yet be POSED.**

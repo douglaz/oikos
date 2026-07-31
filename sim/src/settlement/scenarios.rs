@@ -129,7 +129,7 @@ impl SettlementConfig {
     /// bread but eat the raw grain they already over-gather to survive when the
     /// chain stalls. Tests whether a subsistence floor keeps the colony fed (no
     /// chronic-hunger collapse) over a long horizon while specialization still
-    /// emerges — the synthesis of `docs/experiment-money-circulation.md`.
+    /// emerges — the synthesis of `docs/archive/experiment-money-circulation.md`.
     /// Additive and game-only; econ goldens untouched.
     pub fn frontier_subsistence() -> Self {
         let mut cfg = Self::frontier();
@@ -470,7 +470,7 @@ impl SettlementConfig {
     /// A household that produces nothing and earns nothing cannot exist in a closed economy; the
     /// lineage surround (like the consumer cohort) is endowment scaffolding from earlier arcs. DH.a
     /// removes scaffolding rather than converting it. No parameter tuning, no new mechanism: every
-    /// market the regime needs already exists. See `docs/impl-closed-circulation.md`.
+    /// market the regime needs already exists. See `docs/archive/impl-closed-circulation.md`.
     pub fn frontier_closed_circulation() -> Self {
         // The {durable} regime exactly as the oracle builds it: the earned trap base + the retired
         // producer WOOD mint + gatherers pinned at 48 (double the base 24).
@@ -624,7 +624,7 @@ impl SettlementConfig {
     /// acceptance by the OTHERS → breadth gate → promotion. No designated money, no
     /// seeded gold, no re-added medium want.
     ///
-    /// Observed result (`docs/impl-strong-bar-emergence.md`): money EMERGES — SALT
+    /// Observed result (`docs/archive/impl-strong-bar-emergence.md`): money EMERGES — SALT
     /// promotes from real saleability across seeds, then the S8 chain + capital
     /// sustain on the emerged unit. The indirect demand concentrates on the staple
     /// (bread) — the one near-universal unmet want the colony re-trades SALT to reach

@@ -18,7 +18,7 @@
 //! monotonic birth sequence, so generation consumes the `Rng` only for culture (as
 //! G1/G2/G3 already do) and demography adds no `Rng` draw at all.
 //!
-//! See `docs/impl-g4b.md` and the G4b section of `docs/engine-divergence.md`.
+//! See `docs/archive/impl-g4b.md` and the G4b section of `docs/engine-divergence.md`.
 
 use life::deterministic_mix64;
 

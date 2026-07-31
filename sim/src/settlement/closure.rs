@@ -3,7 +3,7 @@
 //! `classify_closure` verdict. All of it is pure OBSERVATION — active only under the
 //! `closed_circulation` marker and altering no settlement (the DH.a inertness test proves it).
 //!
-//! See `docs/impl-closed-circulation.md`. The tape is PHYSICAL only (no raw gold events ride it);
+//! See `docs/archive/impl-closed-circulation.md`. The tape is PHYSICAL only (no raw gold events ride it);
 //! the gold buckets are maintained by the production ledger alone (the sale-split rule driven by the
 //! tape's physical decompositions), guarded by the `earned + endowed == agent.gold` invariant.
 

@@ -2,7 +2,7 @@
 //! digest tag 34. The ledger/reducer/`classify_closure` verification lives alongside (added below as
 //! the ledger lands); the ignition/withdrawal oracle re-run lives in `ignition_withdrawal.rs`.
 //!
-//! See `docs/impl-closed-circulation.md`.
+//! See `docs/archive/impl-closed-circulation.md`.
 
 use sim::{Settlement, SettlementConfig, GOLD};
 

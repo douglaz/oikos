@@ -8,7 +8,7 @@
 //! is allowed and is not scaffolding.
 //!
 //! These are the sharpened acceptance tests from
-//! `docs/impl-endogenous-specialization.md`.
+//! `docs/archive/impl-endogenous-specialization.md`.
 
 use econ::scenario::{builtin_market_scenario, ScenarioName};
 use sim::{Settlement, SettlementConfig, Society, Vocation};

@@ -1,6 +1,6 @@
 //! `world` — the pure spatial substrate (game milestone G2a).
 //!
-//! The first slice of G2 (game-spec §11, decomposed in `docs/impl-g2a.md`): a
+//! The first slice of G2 (game-spec §11, decomposed in `docs/archive/impl-g2a.md`): a
 //! standalone, econ-*independent* spatial layer the rest of G2 builds on. It
 //! provides a tile grid with terrain, resource nodes, stockpiles, agents with
 //! positions and carried inventory, deterministic movement and pathfinding

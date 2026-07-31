@@ -25,7 +25,7 @@
 //!   no-overlay path is byte-identical (test 7).
 //!
 //! The multi-seed robustness STUDY and multi-settlement composition are deferred (see
-//! `docs/impl-g5b.md` and `docs/engine-divergence.md`).
+//! `docs/archive/impl-g5b.md` and `docs/engine-divergence.md`).
 
 use econ::good::{Gold, GoodId, GOLD, SALT, WOOD};
 use econ::society::V2PromotionFailureReason;

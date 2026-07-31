@@ -20,7 +20,7 @@ not one — before this milestone is meaningful. **impl-73 (C3R.h) is that miles
 diagnostic + a price-path measurement + a Codex review localized the wall to a **stale
 input-price appraisal** (the baker is rejected on a phantom flour price frozen from an early boom;
 `realized_price` has no recency gate) — with weak final demand a secondary contributor. impl-73
-fixes that and must clear the five-seed gate first. See `docs/impl-final-stage-demand.md` §−0. Prior status (now blocked): **v2 —
+fixes that and must clear the five-seed gate first. See `docs/archive/impl-final-stage-demand.md` §−0. Prior status (now blocked): **v2 —
 SPEC-READY** (Codex xhigh spec-review, 1 round: 1 P0 + 9 P1 folded into the authoritative `## −0`
 section below). Successor to impl-62 (C3R.a: mortal chain-producers, no
 succession) and impl-63 (C3R.b: capital inheritance). Renamed C3R.c → **C3R.f** (C3R.c is impl-64
@@ -67,7 +67,7 @@ reviews also verified the code **rules out** a mandatory handover gap and "heir 
 
 **REDIRECT.** Do **not** build this lifespan sweep as the milestone — it would return a correct but
 **unattributed MORTALITY-BREAKS-IT** with a wrong causal frame (an eighth "obvious lever isn't the
-wall"). The successor milestone is **impl-74 (C3R.i), `docs/impl-flour-reignition.md`** — the
+wall"). The successor milestone is **impl-74 (C3R.i), `docs/archive/impl-flour-reignition.md`** — the
 **flour-market re-ignition deadlock** (make the flour market
 re-ignite after a producer die-off — e.g. millers keep a flour buffer / keep supplying without a
 current baker buyer, or a would-be baker may bootstrap-appraise against a miller *ask* even with no

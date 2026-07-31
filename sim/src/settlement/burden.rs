@@ -5,7 +5,7 @@
 //! [`Settlement::closure_active`] — the same predicate the landed DH.a force-disable control flips
 //! — so a marker-off (or force-disabled) run records nothing and stays byte-identical. Nothing in
 //! this module is serialized into `canonical_bytes` (no digest tag — R1-11: identity is proven by
-//! the §5.6 tests, not a new tag). See `docs/impl-reproductive-burden.md`.
+//! the §5.6 tests, not a new tag). See `docs/archive/impl-reproductive-burden.md`.
 //!
 //! The pure half (`classify_burden_cell`, `synthesize_burden_grid`, `classify_birth_funding`,
 //! `build_burden_windows`) is total over its inputs and carries the exhaustive per-rung payloads;
