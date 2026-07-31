@@ -2717,6 +2717,13 @@ pub struct SettlementConfig {
     /// closure-observation pass — pure observation that alters no settlement (proven by the DH.a
     /// inertness test). See [`mod@closure`].
     pub closed_circulation: bool,
+    /// impl-79 — the **named ruleset identity tag**. `None` for every config except
+    /// [`ruleset_v1`], so every existing config and golden is byte-identical by construction
+    /// (digest tag 38 is emitted ON-only and `None` emits zero bytes). `Some` asserts the
+    /// config *is* that frozen, resolved snapshot: [`Settlement::generate`] rejects any
+    /// tagged config unequal to the pinned snapshot, so the label cannot be forged by
+    /// mutating a copy. See [`mod@ruleset`].
+    pub ruleset_version: Option<RulesetVersion>,
 }
 
 pub mod birth_gate;
@@ -2754,8 +2761,11 @@ mod demography;
 mod generation;
 /// Econ-tick phase implementations (extracted from mod.rs — pure code motion).
 mod phases;
+/// impl-79: the frozen `RulesetV1` product-integration baseline.
+pub mod ruleset;
 /// Frontier scenario preset constructors (extracted from mod.rs — pure code motion).
 mod scenarios;
+pub use ruleset::{ruleset_v1, RulesetVersion, RULESET_V1_VERSION};
 
 impl SettlementConfig {
     /// A viable single-FOOD-node settlement: gatherers haul FOOD from a node a
@@ -2825,6 +2835,7 @@ impl SettlementConfig {
             tender_bench: None,
             tax: None,
             closed_circulation: false,
+            ruleset_version: None,
         }
     }
 
@@ -3146,6 +3157,7 @@ impl SettlementConfig {
             tender_bench: None,
             tax: None,
             closed_circulation: false,
+            ruleset_version: None,
         }
     }
 
@@ -3224,6 +3236,7 @@ impl SettlementConfig {
             tender_bench: None,
             tax: None,
             closed_circulation: false,
+            ruleset_version: None,
         }
     }
 
@@ -3342,6 +3355,7 @@ impl SettlementConfig {
             tender_bench: None,
             tax: None,
             closed_circulation: false,
+            ruleset_version: None,
         }
     }
 
@@ -3485,6 +3499,7 @@ impl SettlementConfig {
             tender_bench: None,
             tax: None,
             closed_circulation: false,
+            ruleset_version: None,
         }
     }
 
@@ -3739,6 +3754,7 @@ impl SettlementConfig {
             tender_bench: None,
             tax: None,
             closed_circulation: false,
+            ruleset_version: None,
         }
     }
 
@@ -6348,6 +6364,11 @@ pub struct Settlement {
     /// Deliberately absent from [`Settlement::canonical_bytes`] except via the ON-only digest tag
     /// 34 (see [`closure`]).
     closed_circulation: bool,
+    /// impl-79: the ruleset identity tag, copied from [`SettlementConfig::ruleset_version`].
+    /// `None` for every untagged settlement, which emits ZERO digest bytes — so no existing
+    /// stream moves. `Some` is committed to by the FNV digest (ON-only tag 38) but not
+    /// exposed by it, hence the readable [`Settlement::ruleset_version`] accessor.
+    ruleset_version: Option<RulesetVersion>,
     /// DH.a (impl-68): the whole-population gold/physical provenance ledger + raw event tape,
     /// maintained only when `closed_circulation` is on. Pure observation — runtime-only, never
     /// serialized in `canonical_bytes`, and provably behaviour-inert (the DH.a inertness test).
@@ -13419,6 +13440,13 @@ impl Settlement {
     /// completes; never decreases (tools are durable). Read-only.
     pub fn tools_built(&self) -> u64 {
         self.tools_built
+    }
+
+    /// impl-79: the named ruleset this settlement was generated under, or `None` for an
+    /// untagged config. The FNV [`Self::digest`] *commits to* the version (ON-only tag 38)
+    /// but does not expose it, so this accessor is how a reader recovers it.
+    pub fn ruleset_version(&self) -> Option<RulesetVersion> {
+        self.ruleset_version
     }
 
     /// C3R.a runtime-only telemetry: old-age deaths among mortal chain-producer

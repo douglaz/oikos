@@ -18,6 +18,28 @@ impl Settlement {
     /// randomness (per-colonist culture) is drawn here; neither loop draws any.
     /// Deterministic: same `(seed, config)` → byte-identical settlement.
     pub fn generate(seed: u64, config: &SettlementConfig) -> Self {
+        // impl-79: a named ruleset is NON-FORGEABLE. A version-tagged config must be equal
+        // to the pinned snapshot, so a caller cannot mutate a `SettlementConfig` and keep
+        // the label. Placed AHEAD of the finance early return below, or a tagged finance
+        // config would skip the check entirely. Untagged configs (every existing one) take
+        // the `None` arm and are unaffected.
+        //
+        // `ruleset_v1()` carries `Some(V1)` itself, so the equality alone also rejects every
+        // other version tag — no separate version comparison is needed. The message names
+        // both ways to get here, because "you mutated a v1 config" and "you minted a later
+        // version and did not extend this check" are different repairs.
+        if let Some(version) = config.ruleset_version {
+            assert!(
+                *config == ruleset_v1(),
+                "a config tagged with ruleset version {} is not equal to the pinned \
+                 snapshot, and version {} is the only one pinned here — either a v1 config \
+                 was mutated under its tag (a named ruleset is frozen: mint a new version \
+                 instead of mutating one), or a later version was minted without extending \
+                 this check",
+                version.0,
+                RULESET_V1_VERSION,
+            );
+        }
         // G8c-1/G8c-2/G8c-3: a finance settlement (the credit cycle, a tender bench, or
         // the tax overlay on the cycle) is built from econ's unchanged scenario, not a
         // spatial colony — branch before the spatial setup. The guards live in
@@ -1561,6 +1583,9 @@ impl Settlement {
             // whole-population provenance ledger + closure observation on it. Default-false, so a
             // non-closed settlement is byte-identical.
             closed_circulation: config.closed_circulation,
+            // impl-79: carry the ruleset identity tag into the runtime so it reaches the
+            // digest (ON-only tag 38) and the readable accessor. `None` everywhere else.
+            ruleset_version: config.ruleset_version,
             closure: closure::ClosureLedger::default(),
             burden: burden::BurdenTelemetry::default(),
         };
@@ -1950,6 +1975,10 @@ impl Settlement {
             tax: tax_runtime,
             // DH.a (impl-68): a finance settlement is never closed-circulation.
             closed_circulation: false,
+            // impl-79: carry the tag here too — the rejection above already proved a tagged
+            // config equals the (spatial) v1 snapshot, so this arm always sees `None` today;
+            // copying rather than hard-coding keeps the carry honest if that ever changes.
+            ruleset_version: config.ruleset_version,
             closure: closure::ClosureLedger::default(),
             burden: burden::BurdenTelemetry::default(),
         }

@@ -135,6 +135,11 @@ pub use era::{
     Era, EraDetector, DEFAULT_ERA_WINDOW, DEFAULT_MIN_BARTER_VOLUME, DEFAULT_MIN_PRODUCER_SHARE_BPS,
 };
 pub use region::{Region, RegionConfig, RegionTickReport, RoadPlan, Route};
+/// impl-79: the frozen `RulesetV1` product-integration baseline — the resolved snapshot,
+/// its version constant, and the identity tag carried into the digest. Re-exported so the
+/// product lane names them through `sim` alone. See [`settlement::ruleset`].
+pub use settlement::{ruleset_v1, RulesetVersion, RULESET_V1_VERSION};
+
 pub use settlement::{
     capital_build_outcome_for_culture, capital_build_outcome_with_forecast, recipe_adoption_pays,
     recipe_adoption_pays_for_money, rival_subsistence_commons_regen_for_phi, AcquisitionChannels,

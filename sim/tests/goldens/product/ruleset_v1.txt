@@ -1,0 +1,20 @@
+# RulesetV1 product golden — `Settlement::digest()` after HORIZON econ ticks.
+#
+# Minted ONLY after the §6 chain-integration viability gate passed on the exact frozen
+# snapshot (v1 passes every seed; the matched fix-off control fails 4 of 5 — seed 3's base
+# arm already functions, which is why the gate does not require per-seed fail→pass).
+#
+# Pinned on the §6 GATE SEED SET at the §6 GATE HORIZON (2,400 ticks). Anything shorter
+# would let an interpreter change that diverges late escape the byte pin entirely. This is
+# the sole byte pin on the `stale_input_price_fix` = ON code path — every existing golden
+# pins a fix-OFF config.
+#
+# PRODUCT GOLDENS ARE IMMUTABLE UNDER A GIVEN VERSION. A moved line here is either a bug to
+# revert or a `ruleset_v2()` mint — NEVER a regeneration.
+#
+# seed  digest
+3   0x55e27c23a313db75
+7   0x18394e4d0fbfae4d
+11  0xad450c21b3aad010
+19  0x5838ca7a9335884e
+23  0x1d15a3b1d1f9f0e0

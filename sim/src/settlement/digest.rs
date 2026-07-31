@@ -838,6 +838,18 @@ impl Settlement {
             }
         }
 
+        // impl-79: the named-ruleset identity tag. Settlement-level (not chain-gated) and
+        // OUTSIDE the satiated-surplus conditional above, so the block is unconditional in
+        // the only sense that matters: `None` — every existing config — emits ZERO bytes, so
+        // every prior stream is byte-identical. `Some` emits tag 38 (1-37 are taken) plus the
+        // version word, which distinguishes a settlement running a frozen product ruleset
+        // from an otherwise field-identical ad-hoc config: the two are NOT interchangeable
+        // under the immutability policy even though they step identically today.
+        if let Some(version) = self.ruleset_version {
+            out.push(38);
+            out.extend_from_slice(&version.0.to_le_bytes());
+        }
+
         // The G5a emergent-money config + runtime. The config fields steer future
         // barter ticks even before they show up in holdings or tracker outputs
         // (`medium_want_qty`, endowments, and the Mengerian thresholds/candidates),
@@ -2147,6 +2159,8 @@ fn digest_coverage_settlement(v: &Settlement) {
         bench: _,
         tax: _,
         closed_circulation: _,
+        // impl-79: DIGESTED — ON-only tag 38 above (`None` emits zero bytes).
+        ruleset_version: _,
         // NOT DIGESTED — inherited baseline at guard introduction (each was
         // implicitly omitted by the hand-maintained digest; kept as-is so the
         // guard lands with zero byte-stream change). Every NEW field added below
