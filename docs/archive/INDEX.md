@@ -51,9 +51,10 @@ For *what was learned*, read the living documents, not these:
   `impl-unified-households`, `impl-factor-income-rent`, `impl-state-fiscal`, `impl-tech-ladder`,
   `impl-credit-cycle`, `impl-multi-settlement-trade`, `impl-classes-mobility`,
   `impl-conflict-political-means`). Each carries a **blocking banner**: `docs/spec-civ-core-roadmap.md`
-  records their sequencing as superseded and demotes them to material to be **re-derived**, and each
-  reserves a digest tag in the 23–30 range that landed work now occupies — so building from them as
-  written would collide and break determinism. Kept for the layer's *shape*, not its schedule or its
+  records their sequencing as superseded and demotes them to material to be **re-derived**, and **eight
+  of the nine** reserve a digest tag in the 23–30 range that landed work now occupies — so building from
+  those as written would collide and break determinism. (`impl-classes-mobility` reserves no tag; only
+  its sequencing is stale, and its banner says so.) Kept for the layer's *shape*, not its schedule or its
   plumbing. The layer **taxonomy** itself still stands, in the roadmap.
 
 ## What is NOT in here
@@ -78,6 +79,13 @@ replan, RulesetV1 and its register, and `docs/impl-wage-labor.md` (C1 — see th
 ## How things were classified
 
 A document was archived if its milestone has landed, been closed, or been redirected. It was kept if
-it is a living reference, ships with the product, or specifies work not yet built. Every reference to
-a moved file — in other documents **and in Rust source comments**, which this project uses to cite
-evidence — was rewritten in the same commit, and verified to resolve.
+it is a living reference, ships with the product, or specifies work not yet built — **except** where
+the tripwire above pulls a landed document back to the root.
+
+Every reference to a moved file — in other documents **and in Rust source comments**, which this
+project uses to cite evidence — was rewritten and verified to resolve. That took **three** commits,
+not one, and two sweeps claimed success while defective: the first missed a path wrapped across two
+comment lines, a parenthesised bare reference, and citations carrying line numbers after the `.md`,
+because the filter matched the wrong part of the search output. A stale backlog item was **closed**
+rather than path-patched, its work having already been discharged. Verification now runs over tracked
+files only and covers all four reference forms.

@@ -1372,7 +1372,7 @@ with **no chain-specific global placement**. Sliced per `docs/archive/impl-endog
       against a willing ask, records a real `Trade`); overrides are cleared after the step. **Additive
       and gated** — with no override set, the six conformance goldens (m5/m6/m7/m8/m9) are
       byte-identical (the disabled-hook regression is the tripwire).
-- [x] **S2 — project-aware producer bid** (`sim/src/settlement.rs`): the input bid price is the imputed
+- [x] **S2 — project-aware producer bid** (`sim/src/settlement/` (then a single file, since split into a module directory)): the input bid price is the imputed
       reservation from the **project-bundle appraisal** (`imputed_input_reservation` reuses
       `recipe_adoption_pays_for_money` / `appraise_project_bundle_for_money`) — the highest input price
       at which running the recipe-as-project still provisions the producer's savings want, off the
@@ -1422,7 +1422,7 @@ with **no chain-specific global placement**. Sliced per `docs/archive/impl-endog
       one build in flight, idle-tool slack — bound it; a general stop theorem is not proven) and
       conservation every tick.
 - [x] acceptance suite (`sim/tests/producible_capital.rs`: the eight named tests) + S7.1/S7.2 mechanism
-      and digest tests (in `sim/src/settlement.rs`) + the viewer `capital` scenario.
+      and digest tests (in `sim/src/settlement/` (then a single file, since split into a module directory)) + the viewer `capital` scenario.
 
 The curated-placement scenarios (`in-kind-advance`, `input-advance`, `economy`) and their flags are
 **kept for comparison**; the S5/S6/S7 DoDs pass with them off. The `endogenous` scenario keeps productive
@@ -1567,7 +1567,7 @@ goods/labor for a future, more-roundabout return, on its own value scale, with i
 S10 moves the decision from the planner into the colonist. Sliced per `docs/archive/impl-originary-interest.md`:
 
 - [x] **S10.1 — the per-agent ordinal build appraisal** (`appraise_capital_tool_bundle_for_money`,
-      `sim/src/settlement.rs`), behind a default-off `ChainConfig::per_agent_capital`. The PRESENT side
+      `sim/src/settlement/` (then a single file, since split into a module directory)), behind a default-off `ChainConfig::per_agent_capital`. The PRESENT side
       is the WOOD removed from the builder's own stock + the labor sacrifice as forgone Leisure (the
       build displaces the agent's `Leisure` want at its scale rank — not S7's scalar `operating_cost ×
       tool_build_labor`); the FUTURE side is the tool's recipe net margin as a **generalized dated

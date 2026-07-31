@@ -39,7 +39,7 @@ not a set of aggregate dials — it is the **institutional stack that lets ever 
 cooperate through exchange**, plus the honest consequences when those institutions are absent,
 malformed, or coercively distorted.
 
-The engine already contains the atoms of that stack (verified, `sim/src/settlement.rs`,
+The engine already contains the atoms of that stack (verified, `sim/src/settlement/` (then a single file, since split into a module directory),
 `econ/src/*`). What is missing to reach civilization scale, in dependency order:
 
 1. **A circular flow of income** so non-owners can participate at all (the S23c–e blocker).

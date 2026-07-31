@@ -51,8 +51,11 @@ composition alone.
 ## 2b. Buyers have no recurring income; wage labor is off — **RELEASE BLOCKER**
 
 v1 runs on seeded gold endowments and mints. A colony can satisfy every §6 predicate —
-conserved production, staffed stages, one early capital build, persistent unmet wants — while
-buyers never *earn*. The integration spec names this exactly: without the buyer-income loop it
+conserved production, staffed stages, one early capital build, persistent unmet wants — while the
+**pure-consumer** class never *earns*. Be precise about the gap: the 24 gatherers on this base **do**
+have recurring income (the report identifies them as the dominant external buyers), so the claim is
+not that nobody earns. It is that the gate does **not** prove final demand funded from earnings, and
+that no wage channel exists to fund the consumers who eat the chain's output. The integration spec names this exactly: without the buyer-income loop it
 is a **subsidy-bound colony, not a market economy**
 (`spec-civ-game-integration.md:45-49`). `wage_labor = false` on this base.
 

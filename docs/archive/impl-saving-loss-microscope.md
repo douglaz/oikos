@@ -249,7 +249,7 @@ reservation conflict) · `RESERVATION-CONFLICT` (§1.2 signature wins) · `PROTE
 
 **No diagnosis authorises a mechanism milestone** (§−0.4). `RECORD-CORRECTION` obliges only one
 thing: a correction note against C3R.d's published "the saving bid loses" headline, since that
-result would then be substantially a count of satisfied savers.
+result would then be substantially a count of bidders whose **target was already provisioned**. *(This spec's original phrasing, "satisfied savers", is RETRACTED: the 4 == 4 mint/target coincidence means an at-target member may be a saver OR a producer held at the subsistence line. Report §40 permits only "target already provisioned".)*
 
 ### 2.6 C-1 and C-2 are both OUT of this milestone
 

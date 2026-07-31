@@ -6,9 +6,9 @@
 > superseded by `docs/review-and-replan-2026-07.md`. The **layer taxonomy C1–C10 and the praxeology
 > contract still stand**; these per-layer specs are demoted to **reference material to be re-derived**.
 >
-> **Its reserved digest tag is already taken.** This spec reserves a tag in the 23–30 range, and every
-> tag in that range is now occupied by landed work (`sim/src/settlement/digest.rs`). Building from the
-> tag numbers as written would collide and break determinism.
+> **(This one reserves no digest tag** — unlike its eight sibling drafts, whose reserved tags in the
+> 23–30 range are now occupied by landed work. Its plumbing claim is therefore not stale; only its
+> sequencing is.**)**
 >
 > Kept as reference for the layer's *shape*, not its schedule or its plumbing.
 

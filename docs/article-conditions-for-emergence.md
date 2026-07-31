@@ -52,7 +52,7 @@ capital inheritance restores the chain's *structure* but the subsidy that suppli
 and caps its *flow*; retire the subsidy and everyone eats but no one saves the four-loaf stock a birth
 requires; supply the saving behavior and it works, into a market it almost never wins (an instrumented
 diagnosis: three correlated economic bottlenecks at roughly a third each, with deterministic-queue
-artifacts at two to seven percent — the trap survives its own disconfirmation test); intervene with
+artifacts at two to seven percent — the trap survives its own disconfirmation test) *(**RETRACTED as stated** — report §40: the `no-bid` third is not a loss family)*; intervene with
 one-time stock or a withdrawn subsidy, under a launder-proof provenance regime and a preregistered
 hysteresis bar, and the interventions' preconditions fail before persistence can be measured — the
 producers' founders are dead before the aid arrives, and **external demand dies before any measurement
@@ -629,7 +629,7 @@ someone's prior accumulation, could ever start the accumulating?"
 
 > **⚠ CORRECTED 2026-07-29 — read with the paragraph below.** The "no bid posted at all" third is **not
 > a loss cause**: its dominant member is a bidder whose staple target was **already provisioned**, so no
-> bid was warranted. The instrument admitted already-satisfied members into its opportunity domain — a
+> bid was warranted (**dominance measured on C3R.m's substrate, which restores the producer mint; it does not transfer to C3R.d's mint-free base — the *defect* is substrate-independent, the *share* is not**). The instrument admitted already-satisfied members into its opportunity domain — a
 > validity defect, not a re-reading. **"A three-way split of economic causes" is retracted**, and the
 > renormalized split is open. The measured null is unaffected (the saving motive engaged and did not
 > restore continuity), as is the arc's terminal claim. Full detail:
@@ -886,7 +886,7 @@ production must survive the producer, the economy collapses into a bootstrap tra
 measured wall by wall — capital that cannot cross generations, subsidies that drown the market they enable,
 income that feeds the living but never funds reproduction, saving that works into a market it cannot win,
 and interventions whose preconditions die before persistence can be asked. The trap is economic (its
-microstructure share is a rounding error), and its walls are correlated symptoms of one impoverished
+microstructure share is a rounding error) *(**RETRACTED as stated** — report §40: the `no-bid` third is not a loss family)*, and its walls are correlated symptoms of one impoverished
 circulation. The study's last move took its own oldest wall at face value — nobody in a mortal economy
 earns forever — and built the candidate economy that removes it: a closed circulation in which every
 remaining class could earn and spend from its own production, instrumented to classify whether it did.
@@ -944,7 +944,7 @@ yes" are treated as real findings.
 | C3R.b | Capital inheritance | finding: inheritance restores *structure*; the heir-supplying subsidy floods the market and caps *flow* (narrow viable window) |
 | C3R.c | Earned provisioning | finding: earned income feeds the living but never funds reproduction — the prior-saving problem relocates to the family fund |
 | C3R.d | Birth-stock saving | finding: the saving motive works, into a market it almost never wins (a handful of attributable purchases against ~500 wants; a 4-loaf sufficiency control births at every otherwise-eligible opportunity) |
-| C3R.e-obs | Allocation-contest instrumentation | diagnosis: three correlated economic bottlenecks at ~⅓ each; microstructure 2–7% — the trap survives its sharpest disconfirmation challenge |
+| C3R.e-obs | Allocation-contest instrumentation | **RETRACTED as stated (report §40)** — diagnosis: three correlated economic bottlenecks at ~⅓ each; microstructure 2–7% — the trap survives its sharpest disconfirmation challenge |
 | C3R.e | Ignition and withdrawal | finding: every finite intervention's preconditions fail before persistence can be measured — founders dead before aid arrives; external demand dead in every eligible measurement window any cell reached |
 | DH.a | The closed circulation | **finding: with the endowed non-producing surround removed and demand carried by a deathless earning class, both producer classes are extinct before the first classified window — closure was never classifiable; reproduction, not demand, binds first** |
 | DH.b | Reproductive-burden robustness audit | **finding: the reproduction wall is not the four-loaf constant — no birth at the tested burdens of 3, 4, and 8, a childless trickle at 1–2, mechanical replacement only at zero cost (flow-broken on 4/5 seeds); the tested transition sits between zero and one loaf, and an individual saving motive changes no verdict rung (it slightly reduces births in two one-loaf cells)** |

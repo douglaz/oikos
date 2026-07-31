@@ -27,7 +27,9 @@
 //! in this suite reads `reached_four`.
 //!
 //! **NOT re-run here:** impl-77's 2×2. Its published `GRID-INVALID` stands untouched, its post-hoc
-//! `PARTIAL_LIFT` is adopted nowhere, and `sim/tests/lever_saving_composition.rs` is not modified.
+//! `PARTIAL_LIFT` is adopted nowhere. That suite is **not on master** — a known-invalid experiment is
+//! preserved as history, not kept as a regression test; its code is at the annotated tag
+//! `archive/c3rl-grid-invalid`.
 //! This milestone runs on the fresh seeds fixed in the spec before any run — the next five primes
 //! above impl-77's cohort — and measures a decomposition, not a grid.
 
@@ -724,11 +726,17 @@ fn bid_outcome_microscope() {
         .copied()
         .map(|family| (family, votes_for(&votes, family)))
         .collect();
-    // Seeds that actually reached a decomposition — a wall existed AND the post-`W` opportunity
-    // denominator was positive. Reported in the table below, then asserted non-zero.
+    // Seeds that actually reached a decomposition — a wall existed, the post-`W` opportunity
+    // denominator was positive, AND there was non-zero mass to decompose. Reported in the table
+    // below, then asserted non-zero.
+    //
+    // `ZeroMass` MUST be excluded here. It was not, originally, and that made the non-vacuity
+    // assertion below unfalsifiable in the one way that matters: every seed could reach the wall
+    // with a positive denominator and still decompose *nothing*, and `measured` would count all
+    // five. An instrument that measured an empty split would have reported success.
     let measured = votes
         .iter()
-        .filter(|vote| !matches!(vote, Vote::NoWall | Vote::ZeroDenominator))
+        .filter(|vote| !matches!(vote, Vote::NoWall | Vote::ZeroDenominator | Vote::ZeroMass))
         .count();
     println!(
         "C3R.m DIAGNOSIS={diagnosis:?} (≥{VOTES_TO_WIN} of {} seeds) measured_seeds={measured} \

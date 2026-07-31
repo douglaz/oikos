@@ -1,3 +1,10 @@
+> ## ⚠ CLOSED — the arc this design opened has concluded
+>
+> This document selects **impl-72** as its next step; that work and its successors landed, and the
+> **C3R arc closed at C3R.m**. Its "approved direction, not yet specced" status line is historical.
+> For what the arc concluded, read `docs/c3r-keystone.md`; for the correction it later forced to
+> its own middle chapter, `docs/report-emergence-and-its-limits.md` §40.
+
 # Design: Mortal producers and the succession of a productive role
 
 **Date:** 2026-07-17

@@ -81,7 +81,9 @@ minor. So the next lever should bypass all three at once rather than bet on one 
 > **⚠ CORRECTED 2026-07-29 (C3R.m; full detail in report §40).** The "no bid posted" third is **not a
 > loss cause**. Its dominant member is a bidder whose staple target was **already provisioned**, so no
 > bid was warranted — the instrument's opportunity domain admitted already-satisfied members
-> (`mod.rs:10015-10028`). This is a validity defect, substrate-independent. The paragraph above stands
+> (`mod.rs:10015-10028`). This is a validity defect, and it is substrate-independent. The **share**
+> is not: the 65–100% dominance was measured on C3R.m's substrate, which restores the producer mint,
+> and does not transfer to C3R.d's mint-free base. The paragraph above stands
 > as the record of what was claimed; **"the split is economic, three ways" is retracted**, the
 > renormalized split is **open**, and the correct reading of this rung is C3R.d's own precise sentence:
 > *no uncommitted surplus reaches saving.* The arc's terminal claim is unaffected — it never routed
