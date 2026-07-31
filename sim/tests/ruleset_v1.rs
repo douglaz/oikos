@@ -657,10 +657,12 @@ impl GateRun {
     fn demand(&self) -> bool {
         self.nonlineage_survivors > 0 && self.window_flour_gold_spent > 0
     }
-    /// The measured economy, identity tag aside — what §6 criterion 3's "the paired runs
-    /// diverge" has to mean here. A digest comparison cannot serve: the v1 arm is
-    /// version-tagged and emits digest tag 38 while the matched control unsets the version,
-    /// so the two byte streams differ before either economy takes a tick. This tuple is
+    /// The measured economy, identity tags aside — what §6 criterion 3's "the paired runs
+    /// diverge" has to mean here. No digest comparison can serve, and not only because of
+    /// the version: the v1 arm emits tag 38 where the control unsets the version, *and* the
+    /// delta flag is itself canonical identity (tag 36), so even an untagged-v1 third arm
+    /// splits from the control before either economy takes a tick. Both halves of that are
+    /// proved by [`no_paired_digest_comparison_can_measure_divergence`]. This tuple is
     /// behaviour only, so a behaviourally-inert `stale_input_price_fix` collapses it to
     /// equality and the assertion trips.
     fn behaviour(&self) -> Behaviour {
@@ -797,6 +799,51 @@ fn report(seed: u64, arm: &str, r: &GateRun) {
     );
 }
 
+/// The evidence for the one §6 deviation, made mechanical rather than argued. §6 words
+/// criterion 3 as "the paired runs **diverge** (digest inequality at horizon)"; the gate
+/// measures divergence on [`GateRun::behaviour`] instead, and this is why: on the §6 pairing
+/// **no** digest comparison can carry behavioural weight, so a horizon digest assertion would
+/// be a guard that cannot fail.
+///
+/// The obvious repair — a third, untagged-v1 arm, so the tag-38 version byte is out of both
+/// streams — does not work either, and that is the point of testing it rather than asserting
+/// it. `stale_input_price_fix` is *itself* canonical identity: `digest.rs:190` pushes tag 36
+/// ON-only via `stale_input_price_fix_can_run` (`mod.rs:10557`), keyed on the live candidate
+/// roster and not on whether the corrected branch ever changes a decision. So the two arms
+/// split before either takes a tick, with the version removed from both.
+///
+/// If this test ever fails, the flag has stopped being canonical identity on this config and
+/// §6's literal digest comparison becomes meaningful — add the third arm then. Until it does,
+/// the behaviour tuple is not a narrower substitute chosen for convenience; it is the only
+/// falsifiable measure of criterion 3 available here.
+#[test]
+fn no_paired_digest_comparison_can_measure_divergence() {
+    let fix_on = Settlement::generate(SEEDS[0], &untagged_v1());
+    let fix_off = Settlement::generate(SEEDS[0], &matched_control());
+    let (on, off) = (fix_on.canonical_bytes(), fix_off.canonical_bytes());
+
+    let split = on
+        .iter()
+        .zip(off.iter())
+        .position(|(a, b)| a != b)
+        .expect("the flag must reach canonical_bytes");
+    assert_eq!(
+        on[split], 36,
+        "tag 36 is the flag's entire canonical footprint"
+    );
+    assert_eq!(
+        &on[split + 1..],
+        &off[split..],
+        "and it is purely additive — the arms are otherwise byte-identical at tick 0"
+    );
+    assert_ne!(
+        fix_on.digest(),
+        fix_off.digest(),
+        "the untagged arms already differ at tick 0, so a horizon digest inequality \
+         between them is entailed by the config alone and proves no divergence"
+    );
+}
+
 /// AC4 — the §6 chain-integration viability gate, on the EXACT frozen v1, versus the
 /// matched control. Permanent, not a one-off pre-mint check: §7's immutability policy is
 /// unenforceable by construction (any golden *can* be regenerated), so this is the only
@@ -822,10 +869,12 @@ fn chain_integration_viability_gate() {
             arm.failures(),
         );
         // (3) the paired runs DIVERGE, with the corrected branch genuinely exercised.
-        // Deliberately NOT `arm.digest != ctl.digest`: the v1 arm is version-tagged and
-        // emits digest tag 38 while the control unsets the version, so digest inequality
-        // holds before either economy takes a tick and would be evidence of nothing. The
-        // behaviour tuple is falsifiable — an inert flag makes the two arms identical.
+        // Deliberately NOT `arm.digest != ctl.digest`, and NOT an untagged-v1 third arm
+        // either: tag 38 (the version) and tag 36 (the delta flag) are both canonical
+        // identity, so either digest inequality holds before either economy takes a tick
+        // and would be evidence of nothing — see
+        // `no_paired_digest_comparison_can_measure_divergence`. The behaviour tuple is
+        // falsifiable — an inert flag makes the two arms identical.
         assert_ne!(
             arm.behaviour(),
             ctl.behaviour(),

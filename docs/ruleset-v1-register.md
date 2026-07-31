@@ -127,6 +127,15 @@ guaranteed clearing price**: it has no ordering guarantee against a live ask, an
 can adopt against a price the book would not currently honour. It is the right fix for the
 frozen-realized-price bug (v1's one delta) and it is still a proxy.
 
+**And the evidence for it is not uniformly favourable.** The §6 gate's case rests entirely on
+the four seeds where the fix-off control **collapses** the baker class (7, 11, 19, 23:
+`window_min_bakers = 0`, zero bread). On seed 3 — the one seed where both arms function — the
+proxy produces *less*: flour 2499 vs 2505, bread 1434 vs 1440, window flour gold spent 478 vs
+514. It wins there only on baker-class gold (12 vs 8). So on a functioning economy the
+optimistic appraisal is, on this sample, a small production cost paid for a large
+collapse-avoidance benefit — a trade worth making at n=1, and not a demonstration that the
+proxy is free.
+
 *Removal condition (testable):* an **executable top-of-book read** replacing the reservation
 proxy, passing the §6 gate. Note the constraint that produced the proxy: the live order book
 (`Society::reservations` / `live_quotes`) is **not** serialized by `canonical_bytes`, so a
@@ -174,7 +183,7 @@ regeneration.
 ## Build notes — three spec deviations, reported rather than worked around
 
 **§10 size budget: OVERRUN, reported.** The soft budget is ≤800 authored non-fixture lines in
-new files. Actual: `sim/src/settlement/ruleset.rs` 307 + `sim/tests/ruleset_v1.rs` 905 = 1,212.
+new files. Actual: `sim/src/settlement/ruleset.rs` 307 + `sim/tests/ruleset_v1.rs` 954 = 1,261.
 §10 says an overrun is a **stop-and-report, never a reason to thin a guard or drop a
 predicate**, so this is the report and nothing was thinned. Where it went: the ~200-value
 resolved literal (§3 requires it self-contained), the AC7 exhaustive destructure of *both*
@@ -182,25 +191,42 @@ resolved literal (§3 requires it self-contained), the AC7 exhaustive destructur
 is a compile error), and the §6 gate with its per-seed evidence table.
 
 **§6 criterion 3: divergence is measured on behaviour, not on the two-arm digest.** §6 words
-criterion 3 as "the paired runs **diverge** (digest inequality at horizon)". In the required
-tagged-v1 versus unversioned-control pairing, that comparison is vacuous as behavioural evidence:
-§8 makes the v1 arm emit digest tag 38 while §6 makes the control unset the version, so
-`arm.digest != ctl.digest` holds before either economy takes a tick and a behaviourally **inert**
-`stale_input_price_fix` would still pass it. A third, untagged-v1 arm could make a full-state digest
-comparison meaningful; the permanent gate instead uses a targeted **behaviour tuple** (window
-miller/baker floors, window flour and bread produced, window baker-gold floor, tools built,
-acquired-tool actors, window flour gold spent), which an inert flag collapses to equality. It
-separates on all five seeds — including seed 3, where both arms pass the composite (flour 2499 vs
-2505, bread 1434 vs 1440, baker gold 12 vs 8, flour gold spent 478 vs 514). The substance of
-criterion 3 — the paired economies diverge, with nonzero L2 appraisal attempts — is implemented;
-the measurement is deliberately narrower than a third-arm full-state digest, and the call site
-records why.
+criterion 3 as "the paired runs **diverge** (digest inequality at horizon)". On the §6 pairing
+**no** digest comparison can carry behavioural weight, so a horizon digest assertion would be a
+guard that cannot fail. Two independent identity tags cause this, not one:
+
+- §8 makes the v1 arm emit digest **tag 38** while §6 makes the control unset the version; and
+- the delta flag is itself canonical identity — `digest.rs:190` pushes **tag 36** ON-only via
+  `stale_input_price_fix_can_run` (`mod.rs:10557`), keyed on the live candidate roster and not on
+  whether the corrected branch ever changes a decision.
+
+So a behaviourally **inert** `stale_input_price_fix` would still pass `arm.digest != ctl.digest`,
+and — the non-obvious half — **the third, untagged-v1 arm does not repair it**: with the version
+removed from both sides, tag 36 alone still splits the streams before either economy takes a tick.
+That is tested, not argued: `no_paired_digest_comparison_can_measure_divergence` pins the
+first-differing byte as tag 36, asserts it is purely additive, and asserts the two tick-0 digests
+already differ. If that test ever fails, the flag has stopped being canonical identity and §6's
+literal comparison becomes meaningful — add the third arm then.
+
+Until then the permanent gate uses a targeted **behaviour tuple** (window miller/baker floors,
+window flour and bread produced, window baker-gold floor, tools built, acquired-tool actors,
+window flour gold spent), which an inert flag collapses to equality. It is not a narrower
+substitute chosen for convenience; it is the only falsifiable measure of criterion 3 available
+here. It separates on all five seeds — including seed 3, where both arms pass the composite (flour
+2499 vs 2505, bread 1434 vs 1440, baker gold 12 vs 8, flour gold spent 478 vs 514; **on that seed
+the fix produces slightly *less*** — see item 9). The substance of criterion 3 — the paired
+economies diverge, with nonzero L2 appraisal attempts — is implemented; the measurement covers
+eight aggregates where a digest would cover all serialized state, and the call site records why.
 
 **§9 struct-literal count: six, not one.** §9 calls `viable()` "the only full
 `SettlementConfig` struct literal in the workspace". It is not: adding `ruleset_version` forced
-`ruleset_version: None` into six literals in `sim/src/settlement/mod.rs` — `viable()`,
-`grain_flour_bread_chain()`, `research_control()`, `emergent_chain_control()`,
-`barter_camp_control()`, and `frontier()`. All six are inside the file the lock already permits,
+`ruleset_version: None` into six literals in `sim/src/settlement/mod.rs` — `viable()` (`:2838`),
+`grain_flour_bread_chain()` (`:3160`), `research_with_scholars()` (`:3239`),
+`emergent_chain_with_demand()` (`:3358`), `barter_camp_with_medium()` (`:3502`), and `frontier()`
+(`:3757`). The last three are the **shared private builders**, not the `*_control()` wrappers that
+call them (`research_control` `:3183`, `emergent_chain_control` `:3266`, `barter_camp_control`
+`:3393` are one-liners holding no literal) — so each of those three additions is also reached by
+the builder's non-control sibling. All six are inside the file the lock already permits,
 every addition is `None` (so no existing byte stream and no existing default moves), and no
 other value was touched. Recorded here so a later auditor comparing the diff against §9's
 parenthetical does not read the five extras as a lock breach.
