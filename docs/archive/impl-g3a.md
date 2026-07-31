@@ -90,7 +90,7 @@ G3a includes:
 - a `chain` scenario in the `oikos` viewer (read-only) showing the three
   goods' prices/volumes and conservation OK;
 - acceptance tests in `sim/tests/g3a_production.rs`;
-- README + `engine-divergence.md` (production via reused `Recipe`; content as
+- README + `docs/engine-divergence.md` (production via reused `Recipe`; content as
   code-level `ContentSet`; TOML loader and role-emergence deferred).
 
 G3a excludes:
@@ -154,7 +154,7 @@ accounted) — not that anyone *chose* their role (G3b).
    read produced/consumed) — additive only; goldens unchanged.
 5. Viewer `chain` scenario (read-only).
 6. Tests (below).
-7. README + `engine-divergence.md` updates.
+7. README + `docs/engine-divergence.md` updates.
 
 ## Acceptance Tests
 

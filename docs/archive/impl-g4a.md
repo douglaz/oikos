@@ -87,7 +87,7 @@ G4a includes:
   agent leaves no dangling cache reference;
 - migration of the G1 tombstone tests to real-removal semantics (a dead
   colonist's slot is freed and reusable, not frozen-in-place);
-- `engine-divergence.md`: the G0b-deferred free/reconciliation now done;
+- `docs/engine-divergence.md`: the G0b-deferred free/reconciliation now done;
   estate-to-commons (heirs are G4b);
 - acceptance tests in `sim/tests/g4a_death.rs` (+ econ arena/reconcile unit
   tests);
@@ -157,5 +157,5 @@ cargo run -p viewer -- run starved-hauler --ticks 20   # a death occurs, run con
 - Reconciliation must be deterministic (id-ordered rebuild), nothing drawn.
   Test 5 is the tripwire.
 - This unblocks G4b (births/aging/households/inheritance) and retires the
-  G1 tombstone seam recorded in `engine-divergence.md`.
+  G1 tombstone seam recorded in `docs/engine-divergence.md`.
 - `git add` new files; gitignore stray build artifacts.

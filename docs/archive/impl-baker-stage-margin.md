@@ -2,7 +2,7 @@
 
 Status (spec): **v2 — DRAFT** (diagnostic milestone; corrected after Codex review 2026-07-18).
 Origin: the grill-with-docs re-diagnosis of 2026-07-18
-(`docs/design-mortal-producer-succession.md` §8), refined by an adversarial Codex review that
+(`docs/archive/design-mortal-producer-succession.md` §8), refined by an adversarial Codex review that
 found v1 named the wrong decision seam. Blocks impl-71 (C3R.f) and every downstream succession
 milestone. **Diagnostic, not a mechanism change** — runtime-only telemetry, no engine behavior
 change, no golden touched. **v1 (superseded)** attributed the baker collapse to

@@ -1,5 +1,13 @@
 # OIKOS — From-Scratch Review and Replan (July 2026)
 
+> **⚠ PARTIALLY OVERTAKEN BY EVENTS (2026-07-31).** Kept as a living reference for its *diagnosis* and
+> its P1–P4 sequencing, which landed. Its **forward** slice is stale: it still advertises
+> `DH.b-income-obs` as awaiting approval, and the P4 `C3R` arc it schedules has since **closed**
+> (C3R.a–m). For what that arc concluded and what it opened, read `docs/c3r-keystone.md`; for the
+> correction it later forced to its own middle chapter, read
+> `docs/report-emergence-and-its-limits.md` §40. The project's current next step is the product
+> baseline (`docs/impl-ruleset-v1.md`), not a further research slice.
+
 > Status: review + replan, supersedes the **build ordering** (§5) of `spec-civ-core-roadmap.md` — not its
 > praxeology contract (§4), not its layer taxonomy, and not the game spec. Produced deliberately with
 > fresh eyes after the C1 null: three independent inputs — a newcomer's critical review with no stake in

@@ -71,7 +71,7 @@ G5a includes:
 - viewer surfacing of the barter phase, the saleability leader, and the
   promotion tick;
 - acceptance tests in `sim/tests/g5a_emergence.rs`;
-- README + `engine-divergence.md` (spatial money emergence; G5b and the
+- README + `docs/engine-divergence.md` (spatial money emergence; G5b and the
   robustness study deferred).
 
 G5a excludes:
@@ -166,7 +166,7 @@ cargo run -p viewer -- run barter-camp-control --ticks 40
   converts good→money units EXACTLY (the lab's rule). Test 4 is the tripwire.
 - This is the MECHANISM slice: a plain gatherer/consumer barter camp.
   Composition with production/demography is G5b; the multi-seed robustness
-  gate is a deferred study (note both in `engine-divergence.md`). Do not pull
+  gate is a deferred study (note both in `docs/engine-divergence.md`). Do not pull
   them in here.
 - econ goldens byte-identical; determinism; nothing drawn in the loops.
 - `git add` new files; gitignore stray build artifacts.

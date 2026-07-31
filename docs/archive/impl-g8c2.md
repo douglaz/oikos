@@ -56,7 +56,7 @@ G8c-2 includes:
 - conservation (tender changes media composition, never totals); determinism;
 - viewer surfacing of the active tender policies + the cycle outcome;
 - acceptance tests in `sim/tests/g8c2_tender.rs`;
-- README + `engine-divergence.md` (tender policies as levers; the wage-tender
+- README + `docs/engine-divergence.md` (tender policies as levers; the wage-tender
   ×cycle result; tax receivability is G8c-3).
 
 G8c-2 excludes:

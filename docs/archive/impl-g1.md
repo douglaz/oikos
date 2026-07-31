@@ -58,7 +58,7 @@ that conflicts.
    consumption and overwrite each agent's `scale` — no engine edits beyond
    additive read accessors if any are missing.
 5. **`AgentArena::free` exists but its cache reconciliation is a documented
-   G4 prerequisite** (`engine-divergence.md`). G1 therefore does NOT free
+   G4 prerequisite** (`docs/engine-divergence.md`). G1 therefore does NOT free
    dead colonists from the arena; it tombstones them (see Known Seam).
 6. **Determinism discipline** (lab rule, inherited): one seed → one `Rng`,
    consumed at world-generation only, never in the tick loop. The camp's
@@ -103,7 +103,7 @@ G1 includes:
 - the divergence-log entry recording the tombstone seam and the deferred
   estate/free work;
 - acceptance tests in `life/tests/g1_needs_to_wants.rs`;
-- README + `engine-divergence.md` updates.
+- README + `docs/engine-divergence.md` updates.
 
 G1 excludes:
 
@@ -209,7 +209,7 @@ All generation randomness is `Rng`-seeded; `step` draws nothing.
    living agents) — additive only; run the full econ conformance suite to
    prove goldens unchanged.
 7. Tests (below).
-8. `engine-divergence.md`: record the tombstone-death seam + deferred
+8. `docs/engine-divergence.md`: record the tombstone-death seam + deferred
    estate/free (G4); README: add the `life` crate + G1 status.
 
 ## Acceptance Tests

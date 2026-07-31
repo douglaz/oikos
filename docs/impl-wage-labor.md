@@ -24,7 +24,7 @@ labor turn `SubsistenceBoundDespiteScarcity` into a **sustained producer/buyer m
 
 The S23c→d→e strand proved the whole living-economy frontier is blocked on one thing: the non-owner
 demand side has **no sustained purchasing power** — a one-time endowment that depletes, with no wage,
-rent, or payment stream to renew it (`report-emergence-and-its-limits.md` §21). S23e isolated it
+rent, or payment stream to renew it (`docs/report-emergence-and-its-limits.md` §21). S23e isolated it
 cleanly at the **marginal** commons: money promotes, owners produce and sell a surplus, the commons
 is scarce — yet hungry non-owners buy **nothing** and simply go hungry. C1 adds the missing channel
 in the most faithful, least-fiat form: a **voluntary wage-labor relation**. An owner of a plot or
@@ -48,7 +48,7 @@ the provenance ledger.
 
 ## 1. Why this milestone, why this lever
 
-The roadmap's dependency analysis (`spec-civ-core-roadmap.md` §2) is unambiguous: income in a market
+The roadmap's dependency analysis (`docs/spec-civ-core-roadmap.md` §2) is unambiguous: income in a market
 economy is the proceeds of selling a factor service (labor, land-use, capital) plus entrepreneurial
 profit. A colonist who owns neither land nor capital has exactly one factor to sell — **his labor** —
 and the institution that lets him sell it is the **wage relation**. This is the natural next lever
@@ -284,7 +284,7 @@ This bridge is the **largest piece of genuinely new code** in C1.
 Clearing reuses `LaborBook` matching (`match_hire`/`match_work`, factor.rs:360–470; resting order wins
 at the intersection wage). The payment path changes: today `apply_labor_trade` pays + advances
 synchronously (factor.rs:649/685/691). Under `wage_labor` C1 uses the two-rate delivery-escrow
-(`game-spec.md` §4.3):
+(`docs/game-spec.md` §4.3):
 
 1. At labor-clearing (econ tick T), the wage moves employer → **escrow**; the worker is assigned to the
    owner's worksite; no project progress yet.
@@ -352,7 +352,7 @@ This makes "wages come from real earnings" a **checkable invariant**, not a hope
 ### 4.7 Money-regime handling (the emergent-money gotcha)
 
 The escrow primitives (§4.5) must use the **same conserved gold path the S23d/S23e base already uses**.
-The trap (`report-emergence-and-its-limits.md`; mapper): post-promotion emergent money makes
+The trap (`docs/report-emergence-and-its-limits.md`; mapper): post-promotion emergent money makes
 `uses_closed_gold_money()` false while `money_system` is `None`, so the *closed-gold* primitives are
 blocked — the escrow debit/credit must move `Agent.gold` directly (the emergent-regime path the
 rival-commons branch already exercises) rather than route through the closed-gold helpers. Pre-promotion

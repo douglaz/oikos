@@ -59,7 +59,7 @@ G6b includes:
   non-conserved accumulator;
 - viewer surfacing: Knowledge level, current tier, unlock tick;
 - acceptance tests in `sim/tests/g6b_research.rs`;
-- README + `engine-divergence.md` (research/tiers; multi-tier trees,
+- README + `docs/engine-divergence.md` (research/tiers; multi-tier trees,
   diffusion, building-defs deferred).
 
 G6b excludes:
@@ -147,6 +147,6 @@ cargo run -p viewer -- run research-control --ticks 60
   that, don't weaken the test.
 - Scope is ONE tier unlock with SEEDED scholars; multi-tier trees, knowledge
   diffusion, building-defs, and scholar-role emergence are deferred (note in
-  `engine-divergence.md`).
+  `docs/engine-divergence.md`).
 - econ goldens byte-identical (scholars/tiers are game-only); determinism.
 - `git add` new files; gitignore stray build artifacts.

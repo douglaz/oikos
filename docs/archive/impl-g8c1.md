@@ -71,7 +71,7 @@ G8c-1 includes:
 - viewer surfacing: regime, the shadow gap, boom/bust indicators, capital
   consumed;
 - acceptance tests in `sim/tests/g8c1_cycle.rs`;
-- README + `engine-divergence.md` (the cycle in the game; tender/tax G8c-2;
+- README + `docs/engine-divergence.md` (the cycle in the game; tender/tax G8c-2;
   multi-seed robustness deferred).
 
 G8c-1 excludes:

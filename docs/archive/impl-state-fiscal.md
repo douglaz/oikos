@@ -1,3 +1,17 @@
+> ## ⚠ SUPERSEDED DRAFT — do NOT build from this as written
+>
+> **Sequencing superseded (2026-07-04).** `docs/spec-civ-core-roadmap.md` records that the C1 build
+> landed `WageMarketVacuous` and that this roadmap's build ordering was **teleological where it should
+> be genetic** — institutions must be ordered by their *preconditions*. The §5 build order is
+> superseded by `docs/review-and-replan-2026-07.md`. The **layer taxonomy C1–C10 and the praxeology
+> contract still stand**; these per-layer specs are demoted to **reference material to be re-derived**.
+>
+> **Its reserved digest tag is already taken.** This spec reserves a tag in the 23–30 range, and every
+> tag in that range is now occupied by landed work (`sim/src/settlement/digest.rs`). Building from the
+> tag numbers as written would collide and break determinism.
+>
+> Kept as reference for the layer's *shape*, not its schedule or its plumbing.
+
 # impl-52 — C5: The State — Taxation, Spending, Enforcement, Public Goods (does the chartalist circuit close through treasury spending?)
 
 Status (spec): **DRAFT — pending Codex spec-review.** Layer C5 of the civilization-core roadmap
@@ -56,7 +70,7 @@ mandate → Cantillon + labor-supply shift; a binding price band → shortage).
 - **Public goods as projects:** `build_road_template` (project.rs:210, pure-labor, `output_qty=0`), the
   `project.rs` lifecycle + `apply_labor_trade` labor binding — a public work is a `Project` in `Forming`
   advanced by hired labor.
-- **C1 labor market:** the state hires through it as a **funded bidder** (`impl-wage-labor.md` §3.1,
+- **C1 labor market:** the state hires through it as a **funded bidder** (`docs/impl-wage-labor.md` §3.1,
   wage from the treasury reserve, not conjured), never a wage-setter.
 - **Money conservation:** `BaseLedger`/`ClaimsLedger`, `tms()` (ledger.rs:64–97), the C1 `total_gold()` +
   money invariant.

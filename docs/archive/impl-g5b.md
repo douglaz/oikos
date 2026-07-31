@@ -59,7 +59,7 @@ G5b includes:
 - viewer `frontier` scenario surfacing the phase, money good, producer roles,
   and population together;
 - acceptance tests in `sim/tests/g5b_frontier.rs`;
-- README + `engine-divergence.md` (the composed society; robustness study and
+- README + `docs/engine-divergence.md` (the composed society; robustness study and
   multi-settlement composition deferred).
 
 G5b excludes:
@@ -161,5 +161,5 @@ cargo run -p viewer -- run frontier --ticks 80   # money emerges, then roles, wi
 - econ goldens byte-identical (overlays are game-only); determinism; nothing
   drawn in the loops.
 - The multi-seed robustness study and multi-settlement composition remain
-  deferred (note in `engine-divergence.md`).
+  deferred (note in `docs/engine-divergence.md`).
 - `git add` new files; gitignore stray build artifacts.

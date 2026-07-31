@@ -61,7 +61,7 @@ G2d includes:
   (ranked wants), needs, vocation, alive/dead, carry — the "why";
 - `oikos scenarios` / `oikos help` — list configs and usage;
 - a deterministic-output contract and tests in `viewer/tests/`;
-- README + `engine-divergence.md` (the first binary; the viewer is
+- README + `docs/engine-divergence.md` (the first binary; the viewer is
   read-only and renders from accessors).
 
 G2d excludes:
@@ -124,7 +124,7 @@ the period. Output is plain text, column-aligned, deterministic.
 6. Any additive read-only `sim` accessor the renderers need (e.g. iterate a
    colonist's scale) — additive only; goldens unchanged.
 7. Tests (below).
-8. README + `engine-divergence.md` updates.
+8. README + `docs/engine-divergence.md` updates.
 
 ## Acceptance Tests
 

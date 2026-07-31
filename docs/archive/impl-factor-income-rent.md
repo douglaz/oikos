@@ -1,3 +1,17 @@
+> ## ⚠ SUPERSEDED DRAFT — do NOT build from this as written
+>
+> **Sequencing superseded (2026-07-04).** `docs/spec-civ-core-roadmap.md` records that the C1 build
+> landed `WageMarketVacuous` and that this roadmap's build ordering was **teleological where it should
+> be genetic** — institutions must be ordered by their *preconditions*. The §5 build order is
+> superseded by `docs/review-and-replan-2026-07.md`. The **layer taxonomy C1–C10 and the praxeology
+> contract still stand**; these per-layer specs are demoted to **reference material to be re-derived**.
+>
+> **Its reserved digest tag is already taken.** This spec reserves a tag in the 23–30 range, and every
+> tag in that range is now occupied by landed work (`sim/src/settlement/digest.rs`). Building from the
+> tag numbers as written would collide and break determinism.
+>
+> Kept as reference for the layer's *shape*, not its schedule or its plumbing.
+
 # impl-51 — C4: Complete Factor Markets — Rent and Capital Income (do idle owners lease instead of forfeit or hoard?)
 
 Status (spec): **DRAFT — pending Codex spec-review.** Layer C4 of the civilization-core roadmap
@@ -76,7 +90,7 @@ of its own) may **bid to rent** it. A matched tenancy is a record
 
 Plot-use is not a `Good` in the scale, so C4 defines a new adapter, `appraise_tenancy_for_money`:
 - **Tenant bid — own-money, no credit (spec-review P1).** As C1's wage appraisal established
-  (`impl-wage-labor.md` §4.3), the existing bundle appraisal models a future *payable* and leaves present
+  (`docs/impl-wage-labor.md` §4.3), the existing bundle appraisal models a future *payable* and leaves present
   gold unchanged (`bundle.rs:109`) — reusing it would smuggle credit. So `appraise_tenancy_for_money` is a
   **true own-money adapter**: the rent is paid **now** from the tenant's own gold, and the appraisal
   compares the tenant's ordinal provisioning at **current gold** vs **(gold − rent_now)** plus the

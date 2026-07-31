@@ -3,7 +3,7 @@
 ## Purpose
 
 G0a forked the lab engine verbatim; G0b is the first deliberate divergence.
-Three migrations from `game-spec.md` §11, each priced honestly and each
+Three migrations from `docs/game-spec.md` §11, each priced honestly and each
 gated by the same proof: **the conformance suite stays green and the lab
 goldens stay byte-identical** — natively where possible, through a thin
 compat layer where not.
@@ -237,13 +237,13 @@ milestone's definition of done:
    consulting the lab-compat `good_name` shim is correct-by-construction
    today. Migrating renderers to registry-aware naming lands with the
    first dynamic content (G3) or the G2 inspectors, whichever comes
-   first — recorded in `engine-divergence.md`, not done here.
+   first — recorded in `docs/engine-divergence.md`, not done here.
 2. **`AgentArena::free` performance and Society-cache reconciliation are
    G4 scope.** G0b's contract for `free` is CORRECTNESS only (stale ids
    resolve `None`, no revival, iteration excludes freed agents), proven
    at unit level; no engine path frees. The O(N) cost and the cache
    reconciliation design are documented G4 prerequisites in
-   `engine-divergence.md`. Re-raising them does not block G0b.
+   `docs/engine-divergence.md`. Re-raising them does not block G0b.
 3. **Generation saturation**: `free` refusing (or saturating safely)
    when a slot's generation cannot advance is in scope as a one-line
    correctness guard — accepted.

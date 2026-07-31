@@ -91,7 +91,7 @@ G2a includes:
   conservation total);
 - world generation from a seed (`World::generate(seed, &WorldGen)`);
 - acceptance tests in `world/tests/g2a_world.rs` + unit tests;
-- README + `engine-divergence.md` (note: new leaf crate, the G2
+- README + `docs/engine-divergence.md` (note: new leaf crate, the G2
   decomposition recorded).
 
 G2a excludes:
@@ -174,7 +174,7 @@ No RNG in `tick`. Agent iteration is always `AgentId` order.
    `tick`, accessors, conservation report.
 6. Tests (below).
 7. README (the `world` crate + the G2 decomposition) and
-   `engine-divergence.md` (G2a entry: new leaf crate, no econ coupling,
+   `docs/engine-divergence.md` (G2a entry: new leaf crate, no econ coupling,
    the decomposition recorded as superseding the single-G2 lump).
 
 ## Acceptance Tests

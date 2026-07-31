@@ -100,7 +100,7 @@ impl SettlementConfig {
     /// class; the chain, food model, nodes, and demography are otherwise
     /// identical. It tests whether segregating money from production (the
     /// consumer class) is what causes the circular-flow cold-start deadlock —
-    /// the producer-working-capital finding in `docs/experiment-money-
+    /// the producer-working-capital finding in `docs/archive/experiment-money-
     /// circulation.md`. Additive and game-only; econ goldens untouched.
     pub fn frontier_no_consumers() -> Self {
         let mut cfg = Self::frontier();

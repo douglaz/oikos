@@ -503,7 +503,7 @@ and new costs:
    surplus beyond subsistence; barter-encounter rate above a stated floor
    (settlement layout cannot isolate every household); spoilage and
    transport friction below stated ceilings — initial envelope parameters
-   to be refined per `docs/emergence-study.md` (M19). Inside the envelope: money
+   to be refined per the lab's `docs/emergence-study.md` (M19). Inside the envelope: money
    emerges in ≥80% of 200 randomized worlds within the era-3 time budget,
    with ≥3 distinct winning goods across the corpus. Outside the envelope
    the REQUIRED result inverts where appropriate: worlds with no tradeable

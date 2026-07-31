@@ -83,7 +83,7 @@ G8c-3 includes:
 - viewer surfacing: active tax receivability, taxes levied, fiat vs specie
   receipts, defaults;
 - acceptance tests in `sim/tests/g8c3_tax.rs`;
-- README + `engine-divergence.md` (tax receivability as the state's
+- README + `docs/engine-divergence.md` (tax receivability as the state's
   counter-lever; the chartalist channel; **G9 graphical UI is the next
   milestone and the hand-off point — not autonomously buildable on the
   headless test loop**).
@@ -182,5 +182,5 @@ cargo run -p viewer -- run tax-in-specie --ticks 80   # the control: no compelle
   unmet-by-rule, not a leak).
 - **After G8c-3, the next milestone is G9 (the Bevy graphical UI). G9 cannot
   be driven by the headless rb-lite + golden-test loop and is the explicit
-  hand-off point to the user.** Record this in `engine-divergence.md`.
+  hand-off point to the user.** Record this in `docs/engine-divergence.md`.
 - `git add` new files; gitignore stray build artifacts.

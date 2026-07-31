@@ -75,7 +75,7 @@ G4b includes:
 - viewer surfacing population/births/deaths and per-lineage wealth;
 - acceptance tests in `sim/tests/g4b_demography.rs` (+ econ add_agent unit
   tests);
-- README + `engine-divergence.md` (insert-side reconciliation done; demography
+- README + `docs/engine-divergence.md` (insert-side reconciliation done; demography
   mechanisms; the stability/selection studies deferred).
 
 G4b excludes:
@@ -184,6 +184,6 @@ cargo run -p viewer -- run lineages --ticks 200   # population + per-lineage wea
   (G1), not a fitness function.
 - The stability BAND and the selection result are sign/smoke claims on
   curated configs; the multi-seed STUDIES are deferred (note in
-  `engine-divergence.md`). Do not chase a tuned population number or a
+  `docs/engine-divergence.md`). Do not chase a tuned population number or a
   statistical selection gate here.
 - `git add` new files; gitignore stray build artifacts.

@@ -120,7 +120,7 @@ G2c includes:
 - a `region` scenario in the `oikos` viewer (read-only): per-settlement prices
   + the convergence gap over time (surfacing the result);
 - acceptance tests in `sim/tests/g2c_region.rs`;
-- README + `engine-divergence.md` (multi-settlement by composition; the
+- README + `docs/engine-divergence.md` (multi-settlement by composition; the
   caravan-as-trader-pair model; why no Society internal extraction).
 
 G2c excludes:
@@ -148,7 +148,7 @@ G2c excludes:
    deterministic arbitrage decision on the price differential).
 4. Viewer `region` scenario (read-only price + gap rendering).
 5. Tests (below).
-6. README + `engine-divergence.md` updates.
+6. README + `docs/engine-divergence.md` updates.
 
 ## Acceptance Tests
 

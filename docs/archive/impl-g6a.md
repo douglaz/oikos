@@ -63,7 +63,7 @@ G6a includes:
 - viewer surfacing: an era banner/column in the dashboard (and the era
   timeline if cheap);
 - acceptance tests in `sim/tests/g6a_eras.rs`;
-- README + `engine-divergence.md` (era detection is measured/read-only; the
+- README + `docs/engine-divergence.md` (era detection is measured/read-only; the
   Credit/Modern rungs deferred to G8).
 
 G6a excludes:

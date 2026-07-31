@@ -20,8 +20,20 @@ life/    needs → wants: colonist value scales generated from need state (G1)
 world/   the spatial substrate — grid, terrain, nodes, stockpiles, movement (G2a)
 sim/     the two-rate orchestrator (G2b) + region (G2c) + content & production chain (G3a) + role emergence (G3b)
 viewer/  the oikos binary — read-only debug viewer + price/colonist inspectors (G2d)
-docs/    the game spec and design documents
+docs/    living documents — the spec, roadmaps, the running report, RulesetV1
+docs/archive/  the closed record — landed specs, findings, superseded drafts
 ```
+
+**Reading the docs.** `docs/` holds only what still governs work: the design
+constitution (`docs/game-spec.md`), the roadmaps, the running findings report
+(`docs/report-emergence-and-its-limits.md` — its appendix is the authoritative
+milestone index), the product baseline (`docs/impl-ruleset-v1.md` with
+`docs/ruleset-v1-register.md`), and the engine-divergence log. Everything
+finished, closed, or superseded lives in `docs/archive/`, indexed by
+[`docs/archive/INDEX.md`](docs/archive/INDEX.md) — which explains what is there,
+what deliberately is not, and the two documents most likely to mislead a reader.
+That directory is append-only with stable paths, because live source cites
+several of its documents as evidence at the decision sites they explain.
 
 Future crates per the spec's §4.1: a standalone `content/` crate (a TOML loader
 over the `ContentSet` seam G3a establishes as a `sim` module), `ui/` (Bevy

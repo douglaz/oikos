@@ -57,7 +57,7 @@ G7 includes:
   `no-road` control (same region, no road — slower convergence);
 - viewer surfacing: road build progress, route transit, the convergence gap;
 - acceptance tests in `sim/tests/g7_roads.rs`;
-- README + `engine-divergence.md` (community-labor public works; state-funded
+- README + `docs/engine-divergence.md` (community-labor public works; state-funded
   works deferred to G8; road networks / grid-pathable roads deferred).
 
 G7 excludes:

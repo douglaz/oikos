@@ -25,7 +25,7 @@ SPEC-READY** (Codex xhigh spec-review, 1 round: 1 P0 + 9 P1 folded into the auth
 section below). Successor to impl-62 (C3R.a: mortal chain-producers, no
 succession) and impl-63 (C3R.b: capital inheritance). Renamed C3R.c → **C3R.f** (C3R.c is impl-64
 earned provisioning; C3R.d/e are also taken). Design origin:
-`docs/design-mortal-producer-succession.md` (office-hours 2026-07-17) + the plan-eng-review that
+`docs/archive/design-mortal-producer-succession.md` (office-hours 2026-07-17) + the plan-eng-review that
 verified the C3R.b subsystem. **v1 (superseded):** framed the sweep as a "subsidy-free ratio" —
 Codex's review showed `food_provision=0` is NOT subsidy-free (the `producer_subsistence` cushion
 and legacy-household provisioning remain), the "ratio" has no operational denominator, and the

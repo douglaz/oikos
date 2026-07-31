@@ -70,7 +70,7 @@ G8a includes:
 - viewer surfacing of the M3 money composition (specie; fiat/claims zero);
 - acceptance tests in `sim/tests/g8a_m3_money.rs` (+ econ M3-removal unit
   tests);
-- README + `engine-divergence.md` (M3-money settlement; M3 estate routing
+- README + `docs/engine-divergence.md` (M3-money settlement; M3 estate routing
   resolved; banks/fiat/regime/tender deferred to G8b/c).
 
 G8a excludes:

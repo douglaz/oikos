@@ -118,7 +118,7 @@ G2b includes:
 - a whole-system conservation check + a per-econ-tick report;
 - realized-price accessors sufficient for the distance test;
 - acceptance tests in `sim/tests/g2b_two_rate.rs`;
-- README + `engine-divergence.md` (the `sim` crate; the transfer seam; the
+- README + `docs/engine-divergence.md` (the `sim` crate; the transfer seam; the
   escrow-as-carry modeling; sim supersedes `Camp` as the driver).
 
 G2b excludes:
@@ -196,7 +196,7 @@ only.
 4. The two-rate loop + haul-escrow per Domain Semantics; reuse G1
    `regenerate_scale`/needs/tombstone.
 5. Tests (below).
-6. README + `engine-divergence.md` updates.
+6. README + `docs/engine-divergence.md` updates.
 
 ## Acceptance Tests
 

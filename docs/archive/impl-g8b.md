@@ -57,7 +57,7 @@ G8b includes:
 - viewer surfacing of the M3 composition (specie / claims / reserves /
   fiduciary) and bank balance sheet;
 - acceptance tests in `sim/tests/g8b_banks.rs`;
-- README + `engine-divergence.md` (banks/credit in the sim; the full credit-
+- README + `docs/engine-divergence.md` (banks/credit in the sim; the full credit-
   cycle demonstration + fiat/regime/tender/tax deferred to G8c).
 
 G8b excludes:
@@ -176,7 +176,7 @@ ledger paths unchanged; six goldens byte-identical; wiring additive/game-only"):
   colonist reaching the death window must be settle-able (`can_remove_agent`) —
   as the backstop for any future claim/fiat holder introduced outside those
   generation guards. This is the design the shipped code, tests, README, and
-  `engine-divergence.md` already implement coherently.
+  `docs/engine-divergence.md` already implement coherently.
 - **The conservation gate is complete (G8b, shipped):**
   `invariants_hold_with_banks` asserts the sum of bank `demand_deposits` equals
   the ledger's aggregate `demand_claims` (not only that reserves reconcile) — so

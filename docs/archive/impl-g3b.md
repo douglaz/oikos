@@ -81,7 +81,7 @@ G3b includes:
   `flat-prices`/no-spread control config (the falsification twin);
 - the chain forming from prices in `emergent-chain` and NOT forming in the
   control — the DoD;
-- `engine-divergence.md` note: ordinal entrepreneurship for occupation,
+- `docs/engine-divergence.md` note: ordinal entrepreneurship for occupation,
   robustness study deferred;
 - a viewer `emergent-chain` scenario (read-only) showing roles adopted +
   the three prices;
@@ -144,7 +144,7 @@ cargo run -p viewer -- run emergent-chain-control --ticks 40
   If both form roles, the mechanism is reading something other than the
   spread — fix that, don't weaken the test.
 - This is the MECHANISM milestone; the multi-seed robustness gate is a
-  deferred study (note it in `engine-divergence.md`). Do not chase a
+  deferred study (note it in `docs/engine-divergence.md`). Do not chase a
   "≥X% of N seeds" number here.
 - Reuse G3a's recipes/conservation unchanged; G3b only changes how a
   vocation is acquired.

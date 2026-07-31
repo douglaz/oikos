@@ -1,7 +1,21 @@
+> ## ⚠ SUPERSEDED DRAFT — do NOT build from this as written
+>
+> **Sequencing superseded (2026-07-04).** `docs/spec-civ-core-roadmap.md` records that the C1 build
+> landed `WageMarketVacuous` and that this roadmap's build ordering was **teleological where it should
+> be genetic** — institutions must be ordered by their *preconditions*. The §5 build order is
+> superseded by `docs/review-and-replan-2026-07.md`. The **layer taxonomy C1–C10 and the praxeology
+> contract still stand**; these per-layer specs are demoted to **reference material to be re-derived**.
+>
+> **Its reserved digest tag is already taken.** This spec reserves a tag in the 23–30 range, and every
+> tag in that range is now occupied by landed work (`sim/src/settlement/digest.rs`). Building from the
+> tag numbers as written would collide and break determinism.
+>
+> Kept as reference for the layer's *shape*, not its schedule or its plumbing.
+
 # impl-49 — C2: The Firm as a Going Concern (does persistent enterprise organize production without satiating and retiring?)
 
 Status (spec): **DRAFT — pending Codex spec-review.** Layer C2 of the civilization-core roadmap
-(`docs/spec-civ-core-roadmap.md`). Composes on **C1** (`impl-wage-labor.md`, `wage_labor` tag 22).
+(`docs/spec-civ-core-roadmap.md`). Composes on **C1** (`docs/impl-wage-labor.md`, `wage_labor` tag 22).
 Flag `firm_enterprise`, digest **tag 23**, ON-only.
 
 Falsifiable bar (headline): a firm — an entrepreneur-owner who advances money from **retained earnings**,
@@ -49,7 +63,7 @@ magnitudes (already conserved gold), not a utility number.
   (:215, Waiting→Mature at maturity), `record_project_sale` (:229, Mature→Sold), `abandon_project`
   (:274, salvage at `salvage_bps`; `advanced_gold` is unrecovered loss). This IS a firm's production +
   dissolution mechanics; C1's worksite bridge already wraps an owner's recipe in a `Forming` M2Project.
-- **The reserve / retained earnings = C1's wage-eligible retained-earnings ledger** (`impl-wage-labor.md`
+- **The reserve / retained earnings = C1's wage-eligible retained-earnings ledger** (`docs/impl-wage-labor.md`
   §4.6) over `Agent.gold` (`econ/src/agent.rs:95`, persistent across ticks). C1 credits it from realized
   output-sale proceeds and debits wages from it. C2 makes it the firm's **balance sheet**.
 - **Profit/loss inputs**: S11 `PriceBelief`/`forecast_output_price` (`expect.rs:5`, settlement.rs:21312);

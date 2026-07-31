@@ -91,7 +91,7 @@ recovery the classifier keys on.
    warmth does not kill on this base (1730) but it is a recurring economic endowment; the headline scope is
    the FOOD circular flow, and the WOOD mint is disclosed (retiring it would change warmth economics beyond
    this milestone's variable).
-7. **Households are not actors; no pool exists.** `docs/impl-unified-households.md` (§, DRAFT): members act
+7. **Households are not actors; no pool exists.** `docs/archive/impl-unified-households.md` (§, DRAFT): members act
    individually on their own scales; a shared budget pool is an optional, separately-gated, UNIMPLEMENTED
    sub-experiment. **C3R.c must use individual holdings + explicit conserved `transfer_gold`, never a pool.**
 8. **The external demand is real but depleting.** Consumers are NOT hearth-fed (household:None — no
