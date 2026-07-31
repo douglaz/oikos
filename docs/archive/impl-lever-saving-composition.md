@@ -83,7 +83,7 @@ classifier.** v2 measures post-`W` *deltas* and living producer-house membership
 
 v1 claimed C3R.d's saving motive lost "because bread was unwinnable — no flour was purchasable...
 bidding into a market that could not deliver." The landed C3R.e-obs record is a **three-way economic
-split**, no family a majority (`c3r-keystone.md:74-78`, report §31), and the decision path separates
+split**, no family a majority (`docs/c3r-keystone.md:74-78`, report §31), and the decision path separates
 them (`SavingLossOutcome`, `mod.rs:4622-4639`):
 
 | Loss family | Share | Can the C3R.k lever touch it? |
@@ -92,7 +92,7 @@ them (`SavingLossOutcome`, `mod.rs:4622-4639`):
 | `CompetitiveLoss` (a purchasable offer existed; a hungrier buyer won it) | ≈⅓ | Indirectly at best — bread *was* winnable, just contested |
 | no-offer variants (`SelfAskOnly` / `NoExecutableAskInWindow` / `AllAsksAboveLimit`) | ⅕–⅖ | **Yes** — the only bucket it directly addresses |
 
-C3R.d itself cleared 3–7 purchases per run (`c3r-keystone.md:69`), which "could not deliver"
+C3R.d itself cleared 3–7 purchases per run (`docs/c3r-keystone.md:69`), which "could not deliver"
 contradicts. §1 is rewritten as an **interaction hypothesis about the no-offer bucket**, not an
 established causal complement, and the loss decomposition becomes required evidence (§2.4 lens 5).
 
@@ -120,7 +120,7 @@ counters (§2.4).
 | 8 | both | **Cut 2 (the lifespan sweep) is deleted** and deferred to its own milestone. It requires a producer-house-scoped lifespan override — a **new digested config field** (`impl-producer-lifespan-ratio.md:77-83`) — which this milestone forbids by construction; the colony-wide knobs C3R.f explicitly ruled out also scale the consumer demography and the founder start-age spread (`demography.rs:172-175`), and `FINAL_WINDOW = 160` is shorter than a ×8 lifespan (288 ticks), violating C3R.f's window discipline. |
 | 9 | both | **The ≤700-line budget was not achievable.** `surplus_ask.rs` is 1,003 lines for a single arm. Raised to ≤1,000 with Cut 2 gone; "zero mechanism" remains the real gate. |
 | 10 | both | **G-3 was unimplementable across test binaries** (`surplus_ask.rs::config()` is private to another integration-test crate and the file lock forbids exporting it). Replaced by explicit constructor-delta assertions against the recipe. |
-| 11 | both | **`WALL_HOLDS` over-claimed.** "Strongest available falsification" is false while E1/E3/C4R are unbuilt, and the keystone itself disclaims generalization (`c3r-keystone.md:176-181`). Requires 5/5 for an unqualified null, reports every dissenting seed, and no longer auto-authorizes a successor programme. |
+| 11 | both | **`WALL_HOLDS` over-claimed.** "Strongest available falsification" is false while E1/E3/C4R are unbuilt, and the keystone itself disclaims generalization (`docs/c3r-keystone.md:176-181`). Requires 5/5 for an unqualified null, reports every dissenting seed, and no longer auto-authorizes a successor programme. |
 | 12 | Codex | **Determinism wording narrowed** to "no digest implementation and no existing golden changes." Full canonical bytes already differ before `W` when a future policy is configured (`surplus_ask.rs:804-826`); only the realized-state prefix with the policy record omitted is identical. Active arms must have *distinct* canonical identities. |
 | 13 | Fable | The DH.b `q=1` birth deltas are **negative** (seed 19: 13→12; seed 23: 11→8) — the motive mildly *suppressed* births in the only cells it moved. Stated in BF-1, since it is the prior this milestone must beat. |
 
@@ -130,7 +130,7 @@ A confirm pass on v2 returned **NEEDS-REVISION** with a six-item minimal diff. A
 
 | # | Correction |
 |---|---|
-| 1 | **v2's substrate removed a load-bearing C3R.k condition.** v2 claimed dropping `producer_subsistence = 4` was a "strengthening." It is **not monotone**: the mint feeds producers and *frees their money for recipe inputs* (`phases.rs:988-992`), which bears directly on the money-satiation wall the lever targets. **Every landed C3R.k wall/delivery result ran with `producer_subsistence = 4`** (`surplus_ask.rs:50`), and C3R.c measured the `= 0` regime as 1–5 births then structural extinction (`c3r-keystone.md:56`). v2's substrate was therefore a *second* plausibly-null-by-construction design. **Restored** (§2.1). Verified coherent: the staple mint gates on `!own_labor_subsistence_can_run() && !retire_food_mints()` (`phases.rs:973`), **not** on `earned_provisioning` — so `..._earned()`'s `producer_subsistence = 0` is a config choice, not a runtime consequence, and restoring it genuinely re-runs the mint. |
+| 1 | **v2's substrate removed a load-bearing C3R.k condition.** v2 claimed dropping `producer_subsistence = 4` was a "strengthening." It is **not monotone**: the mint feeds producers and *frees their money for recipe inputs* (`phases.rs:988-992`), which bears directly on the money-satiation wall the lever targets. **Every landed C3R.k wall/delivery result ran with `producer_subsistence = 4`** (`surplus_ask.rs:50`), and C3R.c measured the `= 0` regime as 1–5 births then structural extinction (`docs/c3r-keystone.md:56`). v2's substrate was therefore a *second* plausibly-null-by-construction design. **Restored** (§2.1). Verified coherent: the staple mint gates on `!own_labor_subsistence_can_run() && !retire_food_mints()` (`phases.rs:973`), **not** on `earned_provisioning` — so `..._earned()`'s `producer_subsistence = 0` is a config choice, not a runtime consequence, and restoring it genuinely re-runs the mint. |
 | 2 | **`mortal_producer_tool_inheritance` is not an override** — the heritable constructor already sets it (`scenarios.rs:413`) and earned inherits it. Moved from the delta list to an assertion. |
 | 3 | **`WALL_CROSSED` was specified but unbuildable.** The §2.7 chain needs identity-bearing streams that are closure-gated (`burden.rs`, `reproductive_burden.rs:186-203`) and recorded in files the lock forbids (`phases.rs:562`, `demography.rs:417`, `phases.rs:2424`, `phases.rs:855`); the aggregate `producer_birth_funded_by_channel()` cannot join a funded birth to the *same* descendant and is empty unless the acquisition ledger is active (`mod.rs:10842`). **Under this file lock `WALL_CROSSED` is deleted as an emit-able outcome**; every joint sustain routes to `WALL_CROSSED-UNATTRIBUTED`. Building the identity telemetry is a larger milestone and is not needed for this composition test. |
 | 4 | **G-2b contradicted the invalid states.** A seed cannot both hard-fail a guard and be reported as `LEVER_NOT_APPLICABLE` / `INVALID_ASK`. G-2b is now conditional on an applicable wall and a passing V-1, and a new `INVALID_DELIVERY` per-seed state covers "ask posts and fills but no heir delivery" — the most likely failure mode — counted as invalid for `GRID-INVALID`. |

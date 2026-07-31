@@ -36,7 +36,7 @@ additive read/transfer accessors (goldens byte-identical).
    colonists, exchange, conservation report (settlement.rs). A `Region` can
    hold `Vec<Settlement>` with each unchanged; G2b's tests stay valid.
 2. **Runtime agent roster changes are the G4-deferred work** — `AgentArena`
-   `free`/cache reconciliation is parked at G4 (engine-divergence.md). So
+   `free`/cache reconciliation is parked at G4 (`docs/engine-divergence.md`). So
    caravans must NOT add/remove agents from a `Society` at runtime. Instead,
    a caravan is a **pair of permanent resident trader agents** (one per
    linked settlement, present from generation); the Region shuttles their

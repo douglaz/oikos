@@ -42,7 +42,7 @@ load-bearing DoD: pure observation adds no wants, no transfers, no behavior).
 > below is a *hypothesis* that hardened into a family name, and impl-78 measured that reading false as
 > a general account of the bucket. `GoldBind` is a bare alias for `no_bid_posted`, whose dominant
 > member is a bidder whose staple target was **already provisioned** — no bid warranted, not a bid
-> lost. The opportunity domain itself admits already-satisfied members (`mod.rs:9990-10008`), so this
+> lost. The opportunity domain itself admits already-satisfied members (`mod.rs:10015-10028`), so this
 > is a validity defect and not a naming quibble. This spec is retained unmodified below as the
 > pre-registration record.
 

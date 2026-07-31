@@ -63,7 +63,7 @@ each colonist's own ordinal comparison; transport cost is real (distance); spoil
 Extend `caravan_step` (region.rs:684) from the hard-coded A→B single flow to **route/good selection by
 each trader's own ordinal reservations**. **Correction (spec-review P1): this must NOT be a scalar
 max-`(ask − bid − cost)` optimization** — a cardinal/aggregate decision criterion is forbidden
-(spec-civ-core-roadmap.md §4). Instead a trader hauls a good on a leg only if buying it at the origin and
+(docs/spec-civ-core-roadmap.md §4). Instead a trader hauls a good on a leg only if buying it at the origin and
 reselling at the destination *provisions one of its own future-money wants* — reusing the ordinal
 `reservation_bid_for_money`/`reservation_ask_for_money` rank-walk (the same the goods market uses), with
 the destination price a **forecast** (S11 belief) and transport cost + capacity entering as a reduction in

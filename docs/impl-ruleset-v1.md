@@ -146,7 +146,7 @@ know before editing this ruleset.
 condition**, so the register is a work list, not an alibi. (Named for *liabilities and hazards*
 because the last entry is a future interaction rather than an active scaffold.)
 
-**Three release blockers**, labelled as such: mortality (1), emergent money (2), and buyer income (3).
+**Three release blockers**, labelled as such: mortality (1), emergent money (2), and buyer income (2b).
 
 1. **Mortality is old-age-only and lineage-only; famine can kill nobody.** `hunger_critical =
    need_max + 1` is inherited and never enabled on this line (only `scenarios.rs:1136`, the
@@ -198,7 +198,7 @@ freeze whatever it does, including a collapse.
 
 **This is a chain-integration gate, not proof that "the economy functions."** It certifies the
 production chain composes and runs on this config. It does **not** certify a market economy — see
-release blocker 3 (§5).
+release blocker 2b (§5).
 
 **Constants, frozen in this spec.** Taken from `baker_roundtrip_2x2.rs:31-40`, chosen for C3R.h
 *before* RulesetV1 existed and therefore not tunable to this result. The build **may not change

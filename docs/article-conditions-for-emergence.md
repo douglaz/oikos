@@ -616,7 +616,8 @@ three to seven purchases clear, because the chain upstream produces nothing and 
 either not offered or lost to hungrier bidders — the telemetry cannot yet say which, and the write-up is careful
 to claim only that *no uncommitted surplus reaches saving*, not that nothing exists to save. The keystone's four
 slices thus close into a single figure: a **bootstrap trap**. The chain is dead for want of heirs; heirs are
-absent for want of the birth stock; the stock cannot be assembled for want of winnable bread; and bread goes
+absent for want of the birth stock; the stock cannot be assembled for want of winnable bread *(this clause
+over-attributes — see the correction note above and report §40)*; and bread goes
 unmade for want of a chain. Each slice removed a wall — capital destruction, the subsidy flood, the absent
 motive — and behind the last wall was not a missing behavior but a missing *starting point*: an economy already
 inside the trap found no exit in any individual behavior tested here. What the trap names as its own next question is,
@@ -671,7 +672,8 @@ slice (DH.a, below) tested that reading directly — and overturned it.
 single figure. A mortal production chain collapses because capital cannot cross the generational gap;
 carry the capital across and the structure holds but the subsidy that makes heirs possible drowns the
 market; retire the subsidy and everyone eats but no one saves the stock a birth requires; supply the
-saving behavior and it works — into a market that almost never lets it win; intervene with finite stock or
+saving behavior and it works — into a market that almost never lets it win *(**retracted as stated**: the
+instrument counted already-provisioned bidders as losses — report §40)*; intervene with finite stock or
 subsidy and the intervention's own preconditions fail before persistence can be measured. At every layer
 the same praxeological grammar: the mechanism supplied works exactly as built, and the *precondition* it
 needed — capital continuity, un-subsidized demand, prior saving, winnable surplus, a demand base that

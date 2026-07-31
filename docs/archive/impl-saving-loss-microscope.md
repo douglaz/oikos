@@ -49,7 +49,7 @@ funded recipients who do not fill immediately (`mod.rs:10063-10098`). Same-tick 
 establish "structurally incapable of funding."
 
 **C-2 is demoted to a static, already-proven same-tick fact** (§2.5). It is not measured at runtime.
-The terminal question concerns a *conserved fund across re-entry* (`c3r-keystone.md:208-218`) and any
+The terminal question concerns a *conserved fund across re-entry* (`docs/c3r-keystone.md:208-218`) and any
 test of it must be **longitudinal** — named here as future work, not run here.
 
 ### −0.3 Sim-side Tier 2 was unbuildable *correctly*, and the fix has an exact precedent

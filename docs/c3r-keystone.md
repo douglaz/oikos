@@ -1,7 +1,7 @@
 # The C3R keystone — does production survive the producer?
 
-*A consolidated write-up of the C3R arc (C3R.a–k). The per-milestone sections in
-`report-emergence-and-its-limits.md` §§27–39 remain the incremental record and the source of every number
+*A consolidated write-up of the C3R arc (C3R.a–m). The per-milestone sections in
+`report-emergence-and-its-limits.md` §§27–40 remain the incremental record and the source of every number
 here; this document is the arc read as one argument.*
 
 ---
@@ -68,7 +68,8 @@ future-bread want, no new parameters. A sufficiency control settles the gate que
 possession of four loaves was the final missing birth condition *every time* (`failed_injected_births = 0`;
 births rise ~2 → 702–730). But the *motive* emits 384–540 wants per run and only **3–7 purchases clear**.
 The circle closes: the chain is dead for want of heirs, heirs absent for want of birth stock, the stock
-unassembled for want of winnable bread, and bread unmade for want of a chain. **An individual saving
+unassembled for want of winnable bread *(this clause over-attributes — report §40)*, and bread unmade for
+want of a chain. **An individual saving
 behavior alone does not escape a low-level equilibrium this deep.**
 
 **C3R.e-obs — why the saving bid loses.** Instrument the allocation contest before intervening. Every failed
@@ -80,7 +81,7 @@ minor. So the next lever should bypass all three at once rather than bet on one 
 > **⚠ CORRECTED 2026-07-29 (C3R.m; full detail in report §40).** The "no bid posted" third is **not a
 > loss cause**. Its dominant member is a bidder whose staple target was **already provisioned**, so no
 > bid was warranted — the instrument's opportunity domain admitted already-satisfied members
-> (`mod.rs:9990-10008`). This is a validity defect, substrate-independent. The paragraph above stands
+> (`mod.rs:10015-10028`). This is a validity defect, substrate-independent. The paragraph above stands
 > as the record of what was claimed; **"the split is economic, three ways" is retracted**, the
 > renormalized split is **open**, and the correct reading of this rung is C3R.d's own precise sentence:
 > *no uncommitted surplus reaches saving.* The arc's terminal claim is unaffected — it never routed
@@ -143,7 +144,7 @@ the answer. Every wall it broke revealed the same deeper one:
 | inheritance (b) | structure persists, flow capped — the subsidy that supplies heirs floods demand |
 | earned income (c) | nobody starves; **reproduction** is what fails |
 | saving behavior (d) | bootstrap/allocation trap — no uncommitted surplus reaches saving |
-| allocation instrumented (e-obs) | correlated economic bottlenecks, not microstructure |
+| allocation instrumented (e-obs) | ~~correlated economic bottlenecks, not microstructure~~ — **RETRACTED as stated, see report §40**: the `no-bid` third is not a loss family |
 | escape attempted (e) | demand dies before the question can be posed |
 | live input price (f–h) | the immortal chain works; the mortal wall is elsewhere |
 | census (i) / decomposition (j) | a genuine, actor-independent **pricing** wall — flour present, unpriced |
@@ -170,7 +171,9 @@ What the arc **establishes**: the collapse under producer mortality (five seeds,
 obvious artifacts); that inheritance buys structure at the cost of flow, with the trade-off's mechanism
 measured; that reproduction, not consumption, is the binding demographic failure; that the birth gate is
 locally sufficient given stock, and that an individual saving motive does not assemble that stock; that the
-allocation failure is economic rather than microstructural; that a stale input price was suppressing the
+allocation failure is economic rather than microstructural *(**withdrawn** — report §40: the instrument
+counted already-provisioned bidders as losses, so this scope claim is not established)*; that a stale
+input price was suppressing the
 *immortal* chain, and that lifespan is not the mortal lever; that the mortal wall is an actor-independent
 money-satiation refusal to price a costless surplus; and that a marginal money-demand correction *causally*
 crosses that wall and is *insufficient*.
