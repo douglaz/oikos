@@ -1,12 +1,17 @@
 # OIKOS — From-Scratch Review and Replan (July 2026)
 
-> **⚠ PARTIALLY OVERTAKEN BY EVENTS (2026-07-31).** Kept as a living reference for its *diagnosis* and
-> its P1–P4 sequencing, which landed. Its **forward** slice is stale: it still advertises
-> `DH.b-income-obs` as awaiting approval, and the P4 `C3R` arc it schedules has since **closed**
-> (C3R.a–m). For what that arc concluded and what it opened, read `docs/c3r-keystone.md`; for the
-> correction it later forced to its own middle chapter, read
-> `docs/report-emergence-and-its-limits.md` §40. The project's current next step is the product
-> baseline (`docs/impl-ruleset-v1.md`), not a further research slice.
+> **⚠ FORWARD SLICE SUPERSEDED (2026-08-01).** Kept as a living reference for its *diagnosis* and its
+> P1–P4 sequencing, which landed. **This document's forward plan is superseded outright by
+> `docs/plan-realism-scoreboard.md`** — read that for the current direction. What is stale here: it
+> still advertises `DH.b-income-obs` as awaiting approval; the P4 `C3R` arc it schedules has since
+> **closed** (C3R.a–m); and an earlier revision of this banner named the RulesetV1 product baseline
+> as the next step, which the adopted plan reverses — the next step is the §40 measurement, then —
+> **only if that fails to resolve the question** — the source-provenance instrumentation milestone,
+> then the board and ledger, then **the mechanism the measurement selects** — the plan's
+> candidate is a non-satiating want architecture, but §8 makes that build conditional on the rerun
+> landing on bounded satiation rather than destitution or allocation contention. RulesetV1 is demoted
+> to the frozen baseline of the *game* lane. For what the C3R arc concluded, read `docs/c3r-keystone.md`; for the
+> correction it later forced to its own middle chapter, `docs/report-emergence-and-its-limits.md` §40.
 
 > Status: review + replan, supersedes the **build ordering** (§5) of `spec-civ-core-roadmap.md` — not its
 > praxeology contract (§4), not its layer taxonomy, and not the game spec. Produced deliberately with
