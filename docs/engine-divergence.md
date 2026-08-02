@@ -2233,6 +2233,9 @@ settlement whose wages are **specie-only** (fiat credit inert, no private fiat d
 refusal, sitting opposite the M17 wage lever. **G8c-3 is the last economic milestone before the G9
 graphical-UI hand-off.**
 
+> **⚠ SUPERSEDED — see the note at the end of this entry (2026-08-01).** Further economic
+> milestones are now scheduled ahead of G9 by `docs/plan-realism-scoreboard.md` §8.
+
 ### The divergence: a tax LEVER routed into econ's unchanged M21 machinery
 
 The M21 tax layer already lives in econ: a tax is a `DebtContract` with `principal = ZERO` whose
@@ -2319,3 +2322,8 @@ is unchanged. No `HashMap` in logic.
   point to the user.** G8c-3 closes the economic-engine arc the headless loop has built from G0b
   through the full Austrian cycle, the tender levers, and now the chartalist tax counter-lever; the
   remaining work (wiring these proven levers to a graphical UI) is handed off.
+
+  > **⚠ SUPERSEDED — 2026-08-01.** The statement above stands as the record of what was decided at
+  > G8c-3; it is no longer the sequence. `docs/plan-realism-scoreboard.md` §8 puts the realism
+  > measurement, board and mechanism work ahead of G9, and its §9 gates rendering on the rung it
+  > would display. The hand-off is deferred, not cancelled.

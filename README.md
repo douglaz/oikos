@@ -12,6 +12,15 @@ per map), capital structure that lengthens because colonists actually saved,
 and late-game financial crises that follow from the player's own monetary
 policy by causal necessity.
 
+**That paragraph is the goal, not a claim about what is currently earned.** Each of those outcomes
+has been demonstrated in the lab under conditions that are themselves part of the result — the
+money result is scaffold-dependent, and capital lengthening is unmeasured at long horizon.
+For what has actually been demonstrated and under what conditions, read
+`docs/report-emergence-and-its-limits.md` — its appendix is the authoritative result-by-result
+record. `docs/plan-realism-scoreboard.md` is the *plan* for a board that will score these claims
+under a stated envelope; it is not yet scored, and §8 schedules minting it. Read one of the two
+before quoting this pitch as a description of the engine's demonstrated behaviour.
+
 ## Workspace
 
 ```
@@ -1301,8 +1310,9 @@ credit is **inert**. **G8c-3** adds the *state's* counter-lever — **tax receiv
 the `SetTaxReceivability` / `LevyTax` events, and the issuer tax accounts (`taxes_levied`,
 `tax_receipts_fiat` / `tax_receipts_specie`, `taxes_defaulted`) are all **unchanged**; G8c-3 only
 **routes** the levy/receivability in (config-set; the player-`Command` route is G9). It adds **no** tax
-logic to econ, so the six conformance goldens stay byte-identical by construction. **G8c-3 is the last
-economic milestone before the G9 graphical-UI hand-off.**
+logic to econ, so the six conformance goldens stay byte-identical by construction. **G8c-3 closed the engine's economic arc.**
+(Its original claim — that this was the *last* economic milestone before the G9 hand-off — no
+longer holds: `docs/plan-realism-scoreboard.md` §8 schedules further economic work ahead of G9.)
 
 - **The headline: a fiat-receivable tax compels what the market refused.** This is the chartalist
   answer to private refusal. In a settlement whose **wages are specie-only** (the G8c-2
@@ -1353,8 +1363,9 @@ G8c-3:
 
 **The player-`Command` tax/tender route and the Bevy graphical UI (G9), and the multi-seed robustness
 study (deferred)** are **not** here — G8c-3 is the tax-receivability counter-lever + the chartalist
-headline. **The next milestone is G9 (the Bevy graphical UI), which cannot be driven by the headless
-test loop and is the explicit hand-off point to the user.** See `sim/tests/g8c3_tax.rs` and
+headline. **G9 (the Bevy graphical UI) closes the engine arc's hand-off, but is no longer the next
+milestone** — see `docs/plan-realism-scoreboard.md`, which gates rendering, player commands and
+save/replay on the realism work in its §8 and supersedes this hand-off. See `sim/tests/g8c3_tax.rs` and
 `docs/engine-divergence.md` (the G8c-3 entry).
 
 ## Status: endogenous specialization (the grain→flour→bread chain self-organizes) — complete

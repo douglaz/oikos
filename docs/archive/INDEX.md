@@ -36,7 +36,7 @@ For *what was learned*, read the living documents, not these:
 | Does production survive the producer? | `docs/c3r-keystone.md` — the consolidated C3R arc |
 | The public-facing version | `docs/article-conditions-for-emergence.md` |
 | What is the game's economy? | `docs/impl-ruleset-v1.md` + `docs/ruleset-v1-register.md` |
-| Where is the project going? | `docs/spec-civ-core-roadmap.md`, `docs/spec-civ-game-integration.md` |
+| Where is the project going? | `docs/plan-realism-scoreboard.md` (adopted direction + order of work); `docs/spec-civ-core-roadmap.md` and `docs/spec-civ-game-integration.md` for the layer specs, whose *ordering* it supersedes |
 | Why does the engine differ from the lab? | `docs/engine-divergence.md` |
 
 ## What is in here
