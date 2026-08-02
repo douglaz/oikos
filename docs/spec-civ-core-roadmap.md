@@ -1,12 +1,13 @@
 # Spec: Toward a Realistic Civilization Core
 
-*A praxeology-consistent architectural roadmap for the OIKOS simulation engine.*
-
 > **⚠ ORDERING SUPERSEDED — 2026-08-02.** `docs/plan-realism-scoreboard.md` is the adopted
 > direction and owns the **order of work**; its §8 puts the report-§40 measurement, then — **only
 > if that is inconclusive** — the source-provenance instrumentation milestone, then the board and
-> assumption ledger, then the mechanism that measurement selects, ahead of the sequencing below. This document's *content* stands — the layers it specifies are still the
-> layers — but do not treat its ordering, or its "first gate", as current.
+> assumption ledger, then the mechanism that measurement selects, ahead of the sequencing below.
+> This document's *content* stands — the layers it specifies are still the layers — but do not
+> treat its ordering, or its "first gate", as current.
+
+*A praxeology-consistent architectural roadmap for the OIKOS simulation engine.*
 
 > Status: design spec (roadmap tier), revision 1 (2026-07-03). This is **not** a single-milestone
 > impl spec — it is the sequencing document from which each layer below becomes its own
