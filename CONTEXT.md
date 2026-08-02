@@ -155,6 +155,10 @@ never evidence for the emergence claim beside it, and the two are never added to
 
 ## Matched twin
 
-The absent-lever arm every interventional claim requires: the same substrate with the supplied
-institution removed. A consequence that also appears without the lever is not that lever's
-consequence. (The lab's M17 wage-tender pair is the house template.)
+The control arm every interventional claim requires, on the same substrate. Its form depends on the
+treatment: a **binary** institution is *removed* (no charter, no ceiling); a **scalar** — time
+preference, saving rate, subsistence — has no absent state, since every configuration assigns it
+some value, so its twin is a **pre-registered baseline level** and the claim is the contrast against
+that baseline. An arbitrary zero is a different intervention, not a control. A consequence that also
+appears in the twin is not that treatment's consequence. (The lab's M17 wage-tender pair is the
+house template for the binary case.)

@@ -1,12 +1,13 @@
 # Spec: Integrating the Civilization Core into a Playable Game
 
-*How to wrap the OIKOS engine in a praxeology-faithful, single-settlement-first civilization game.*
-
 > **⚠ ORDERING SUPERSEDED — 2026-08-02.** `docs/plan-realism-scoreboard.md` is the adopted
 > direction and owns the **order of work**; its §8 puts the report-§40 measurement, then — **only
 > if that is inconclusive** — the source-provenance instrumentation milestone, then the board and
-> assumption ledger, then the mechanism that measurement selects, ahead of the sequencing below. This document's *content* stands — the layers it specifies are still the
-> layers — but do not treat its ordering, or its "first gate", as current.
+> assumption ledger, then the mechanism that measurement selects, ahead of the sequencing below.
+> This document's *content* stands — the layers it specifies are still the layers — but do not
+> treat its ordering, or its "first gate", as current.
+
+*How to wrap the OIKOS engine in a praxeology-faithful, single-settlement-first civilization game.*
 
 > Status: design spec (integration tier), revision 1 (2026-07-03). **Successor to `game-spec.md`**
 > (rev 2, pre-G0, 2026-06-12), which it does not replace but *updates*: `game-spec.md` was written

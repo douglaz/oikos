@@ -47,7 +47,8 @@ would be the lie the goal forbids:
 
 - **Emergence** — needs a corpus, a declared envelope, a rate, and true negatives.
 - **Conditional (comparative statics)** — given a lever, a sign follows, with a **matched twin**
-  showing it does *not* follow without the lever. **Interventional by construction:** the lever
+  (§4.2: the absent arm for a binary lever, the pre-registered baseline for a scalar) in which it
+  does *not*. **Interventional by construction:** the lever
   *is* the treatment under test, so by §4.2's precedence a conforming conditional result is always
   interventional and these rungs have **no emergent cell**. Creating one would leave a cell no
   conforming result could ever populate — a permanent blank the board would render as if it were
@@ -238,8 +239,10 @@ predicate the board does not have; row 8 cannot serve, being an explicitly paral
 multi-settlement price-convergence branch rather than a founding-band rung. **`Modern`** needs
 fiat-as-marginal-medium; the only finance row is ABCT, which serves `Credit`. So a re-founded
 detector does **not** yet cover the ladder end to end. Until each gap has a regularity with its own
-matched control, those two rungs stay on their legacy triggers and render as **unscored** — visibly
-outside the board, not silently inside it.
+matched control, those two rungs have **no scoreboard cell at all** and stay on their legacy
+triggers — visibly outside the board, not silently inside it. If the UI wants a label for that,
+`unscored` is a **presentation-only** word for "no cell exists here"; it is not a fifth claim
+status and nothing stores it.
 
 A single run is an existence witness, not robustness. The scientific capstone is a corpus-backed
 trajectory suite with matched controls; one ladder run is kept as the public demonstration witness.
