@@ -1718,13 +1718,14 @@ result-review ACCEPT-AS-HONEST-FINDING conditional on this narrowed framing. Pre
 
 > **⚠ CORRECTED — see §40 (2026-07-29).** The `GoldBind` family this section reads as a *loss* cause is
 > not one: its dominant member is a bidder whose staple target was **already provisioned**, so no bid
-> was warranted (**dominance measured on C3R.m's substrate, which restores the producer mint; it does not transfer to C3R.d's mint-free base — the *defect* is substrate-independent, the *share* is not**). The instrument admitted already-satisfied members into its opportunity domain
+> was warranted (**dominance measured on C3R.m's substrate, which restores the producer mint; it does not transfer to C3R.d's producer-food-mint-free base — the *defect* is substrate-independent, the *share* is not**). The instrument admitted already-satisfied members into its opportunity domain
 > (`mod.rs:10015-10028`) — a validity defect, not a matter of interpretation. The raw shares and the
 > `MixedDiagnosis` verdicts stand as measured; "every **failed** opportunity," the "three-way split of
 > **economic causes**," and "correlated economic bottlenecks, microstructure minor" are retracted as
 > stated. **The loss-renormalized split on this substrate is OPEN**, so the "no family reaches a
-> majority" conclusion does not survive here. Text below left unrewritten as the record of what was
-> claimed.
+> majority" conclusion does not survive here. **[MEASURED 2026-08-03 — see §41: the split is
+> `MIXED_NO_MAJORITY`, qualified by the impl-81 leaf defect.]** Text below left unrewritten as
+> the record of what was claimed.
 
 Before building any trap-escape, the program did what both the C3R.d result-review and the second-opinion
 review demanded: it *instrumented the allocation contest*. A pure-observation slice — provably inert twice
@@ -2307,6 +2308,7 @@ into a family name. C3R.m measures that reading false as a general account of th
   non-losses from the denominator lifts AllocationPriority (~⅓) toward a majority and widens
   OfferScarcity (⅕–⅖) substantially. **The loss-renormalized split on C3R.d's own substrate is OPEN**
   — never measured — so "no family reaches a majority" does not survive on that base.
+  **[Measured 2026-08-03 — §41. It returns `MIXED_NO_MAJORITY`, qualified by impl-81.]**
 - **§30's causal clause.** "The stock unassembled for want of **winnable** bread" and "the saving bids
   almost never win" over-attribute. §30's own precise sentence survives and is the diagnosis to read:
   **"No uncommitted surplus reaches saving" is the closest surviving statement — not, literally, that
@@ -2338,12 +2340,87 @@ into a family name. C3R.m measures that reading false as a general account of th
 
 ### The one measurement that would close it
 
-Re-run the C3R.d cells under observation on their **own** mint-free substrate; the instrument is
+Re-run the C3R.d cells under observation on their **own** producer-food-mint-free substrate; the instrument is
 already engine-side and obs-gated, so it needs no new mechanism. **Not run here** — the statements
 above are bounded accordingly.
 
 *Related: impl-77 / C3R.l returned `GRID-INVALID` on its own instrument defect and is archived off
 master at the tag `archive/c3rl-grid-invalid`; its post-hoc `PARTIAL_LIFT` is adopted nowhere.*
+
+## 41. The loss-renormalized split, measured — and the leaf defect that qualifies it (C3R.n, impl-80/81)
+
+**This closes the measurement §40 left open, and immediately qualifies it.** §§30–31 and §40's own
+"loss-renormalized split is OPEN" statements are left standing above, unrewritten, with pointers
+here — what was claimed is part of the record.
+
+### What was measured
+
+impl-80 (C3R.n) re-read C3R.d's own producer-food-mint-free substrate — `frontier_mortal_producers_saving()`,
+seeds {3,7,11,19,23}, 1 600 ticks, observation-only, no engine change — removing the
+already-provisioned mass from the denominator and partitioning the remainder into eight families
+that must sum to it exactly.
+
+| Pre-registered verdict | Result |
+|---|---|
+| §5.3 corpus bucket | **`MIXED_NO_MAJORITY`** — ballots: AllocationPriority ×2 (seeds 3, 23), OfferScarcity ×2 (7, 19), one abstention (11). Triggers plan §8 part 2 — **conditionally**: authorized only if impl-81 §5a returns `C3RN_BUCKET_CONFIRMED`. |
+| §5.4 correction | **`CORRECTION_ABSENT`** — `N*2 ≤ U` on 5/5 seeds. |
+
+**Two negative findings, both pre-registered as hypothesis-killing:**
+
+- **§40's correction still applies here; its DOMINANCE does not.** The *validity defect* — the
+  instrument counting already-provisioned bidders as contest losers — is **substrate-independent**,
+  and this run applies the correction exactly as §40 requires: 24–38% of unfilled opportunities are
+  removed from the denominator as non-losses. What does **not** reproduce is the *share* — 24–38%
+  here against 65–100% on the mint-restored base — so the already-provisioned mass is a minority
+  here rather than dominant. Transferring those shares across substrates, which
+  `plan-realism-scoreboard.md` §5.1 forbids, would have been wrong; this is the first measurement
+  run under that rule vindicating it.
+- **Destitution is zero on all five seeds.** `cashless_at_attempt = 0` everywhere. The income wall
+  the producer-food-mint-free prior predicted is **absent at the quote attempt**.
+
+The renormalized mass sits in **OfferScarcity and AllocationPriority**, with no majority. Note
+what that does *not* say: `OfferScarcity` bundles `no_executable_ask_in_window` with
+`all_asks_above_limit`, and the second is only an ask/limit gap — equally consistent with low
+buyer reservations or thin tender as with sellers withholding. **It does not identify a
+seller-side cause**, and impl-81 §5d splits the two before the re-read for exactly that reason. **Neither mechanism plan §8 was choosing between is supported
+here**, and the measurement selects none.
+
+### The qualification (impl-81, `docs/impl-81-nogold-masks-provisioned.md`)
+
+Post-measurement review found `Agent::reservation_bid_outcome` tests destitution **before** it tests
+whether the want is already provisioned (`econ/src/agent.rs:488` vs `:493`). A bidder that is *both*
+cashless and already provisioned is therefore recorded as a **loss**. **This is the §40 defect one
+level down** — §40 removed already-provisioned agents from the contest losers; they remain inside
+the destitution leaves. The engine's early return destroys the distinction, so no reader can
+recover it, and impl-80's file lock could not have fixed it.
+
+`N` is therefore a **lower bound**, `L` an upper bound, and the destitution families are
+contaminated. The masked mass is bounded per seed by `cashless_at_attempt + reservation_conflict`
+(0, 0, 3, 1, 0) — small, but seed 11 abstains only just, and the rule is strict: reclassifying
+**two** of its three masked opportunities carries it. Enough to matter.
+
+**Neither verdict above is retracted, and they are not equally exposed.**
+
+**§5.4 `CORRECTION_ABSENT` is already robust.** The masked mass is the only thing that can move
+`N` under a behaviour-preserving relabel, and absorbing all of it still leaves `2N ≤ 42` against
+`U ≥ 48` on every seed — `CORRECTION_REPRODUCES` is unreachable, 0 of 5, closest margin seed 23
+at 36 vs 48. **That the already-provisioned mass does not
+dominate on this substrate is settled** — a claim about the *share*, not a licence to stop
+applying §40's correction, which remains required here and is applied above.
+
+**§5.3's bucket is the exposed one.** It has no such bound: reclassification moves `L` as well as
+the family counts, so the corpus bucket is not monotone in the masked mass, and **endpoint
+sampling cannot establish which way it goes** — an interior split can produce a bucket neither
+endpoint produces (worked counterexample in impl-81 §2). impl-81 refines the leaf on the
+recording path — leaving the quote hot path untouched — and re-runs the corpus
+unchanged. **Only the §5.3 bucket is pre-registered for re-read** —
+`C3RN_BUCKET_{CONFIRMED,OVERTURNED,INDETERMINATE}`. §5.4 is deliberately **not** re-registered:
+its bound already settles it, and registering an outcome for a verdict that cannot move would be
+a check whose result is fixed before the run.
+
+**Also still open:** `no_unprovided_target` is exactly 18 on all five seeds while `U` (48–75),
+`reservation_none` and `spot_ticks` all vary. A seed-invariant count in a stochastic corpus is
+unexplained, and is its own spec.
 
 ## Appendix — milestone index
 
@@ -2406,4 +2483,5 @@ master at the tag `archive/c3rl-grid-invalid`; its post-hoc `PARTIAL_LIFT` is ad
 | C3R.k | The satiated-surplus ask — the arc's one tested lever (§39) | **`DOWNSTREAM_NULL`: the lever crosses the wall and re-ignition does not persist.** Causally delivers (116–293 flour ON vs 0 OFF) and is insufficient; exit attribution is test-backed (old-age death, **not** starvation, **not** de-adoption). |
 | C3R.l | The composition twin — both levers together | **`GRID-INVALID` — an instrument defect in the pre-registration, not an economic result.** A validity leg read a counter from the injection driver, structurally zero in a Motive cell at config time. **Archived off master** at tag `archive/c3rl-grid-invalid`; its post-hoc `PARTIAL_LIFT` is **adopted nowhere**. |
 | C3R.m | The bid-outcome diagnostic (§40) | **`RECORD-CORRECTION`, 5/5 seeds.** Splitting `no_bid_posted` with the engine's own bid rule showed it is **not a loss family**: 65–100% is `NoUnprovidedTarget` — the bidder's target was already provisioned, so no bid was warranted. A **validity defect of the instrument**, substrate-independent; forced the §40 correction. Destitution ≈0–5%; `ReservationConflict` exactly 0. |
+| C3R.n | The loss-renormalized split, measured (§41) | **`MIXED_NO_MAJORITY`** + **`CORRECTION_ABSENT`**, 5 seeds. Closes the measurement §40 left open. §40's correction still applies; its **dominance** does not (24–38% here vs 65–100% on the mint-restored base), so the already-provisioned mass is a minority on this base. **Destitution is zero on every seed.** Mass sits in OfferScarcity/AllocationPriority with no majority — neither §8 candidate mechanism is supported. **Qualified by impl-81**: `NoGold` is returned before the provisioned check, so `N` is a lower bound. |
 | RulesetV1 | The first named, versioned product-integration baseline | **product milestone (not a research result).** Freezes `frontier_capital()` + `stale_input_price_fix` as a self-contained snapshot with a version tag, a frozen-value pin, a provenance audit, and a chain-integration viability gate (passed 5/5; the fix-off control fails 4/5). Ships a register of ten knowingly-carried liabilities and **three release blockers**: mortality, emergent money, buyer income. |

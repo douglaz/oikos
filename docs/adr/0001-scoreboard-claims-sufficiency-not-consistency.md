@@ -41,8 +41,9 @@ is falsifiable, revocable, and attackable, which is what makes it worth anything
   of it — "which loses the allocation contest" becomes "which did not restore continuity" — and says
   in terms that *the terminal claim itself is unaffected*, never having routed through the
   invalidated bucket, resting instead on C3R.c, C3R.d's outcome metrics and C3R.k. What §40 does
-  leave open is narrower and separate: the loss-renormalized split on C3R.d's own substrate, never
-  measured, which is what `docs/plan-realism-scoreboard.md` §8 reruns. A pending that survives
+  leave open is narrower and separate: the loss-renormalized split on C3R.d's own substrate, which
+  `docs/plan-realism-scoreboard.md` §8 scheduled and impl-80 measured on 2026-08-03 —
+  `MIXED_NO_MAJORITY`, qualified by impl-81 (`report-emergence-and-its-limits.md` §41). A pending that survives
   repeated serious attempts must resolve into `blocked(M)` or name the next discriminating
   **measurement**, not the next lever.
 - **The headline the project may claim** is: *a constructive demonstration that praxeological agent

@@ -629,11 +629,13 @@ someone's prior accumulation, could ever start the accumulating?"
 
 > **⚠ CORRECTED 2026-07-29 — read with the paragraph below.** The "no bid posted at all" third is **not
 > a loss cause**: its dominant member is a bidder whose staple target was **already provisioned**, so no
-> bid was warranted (**dominance measured on C3R.m's substrate, which restores the producer mint; it does not transfer to C3R.d's mint-free base — the *defect* is substrate-independent, the *share* is not**). The instrument admitted already-satisfied members into its opportunity domain — a
+> bid was warranted (**dominance measured on C3R.m's substrate, which restores the producer mint; it does not transfer to C3R.d's producer-food-mint-free base — the *defect* is substrate-independent, the *share* is not**). The instrument admitted already-satisfied members into its opportunity domain — a
 > validity defect, not a re-reading. **"A three-way split of economic causes" is retracted**, and the
-> renormalized split is open. The measured null is unaffected (the saving motive engaged and did not
-> restore continuity), as is the arc's terminal claim. Full detail:
-> `docs/report-emergence-and-its-limits.md` §40.
+> renormalized split is open **[MEASURED 2026-08-03 — see
+> `docs/report-emergence-and-its-limits.md` §41: on C3R.d's producer-food-mint-free base the split
+> is `MIXED_NO_MAJORITY` with destitution at zero, qualified by the impl-81 leaf defect]**. The
+> measured null is unaffected (the saving motive engaged and did not restore continuity), as is the
+> arc's terminal claim. Full detail: `docs/report-emergence-and-its-limits.md` §40 and §41.
 
 **The trap survives its sharpest challenge, and its anatomy is measured.** Before building any escape, the
 program instrumented the allocation contest itself: a pure-observation slice — provably inert down to a

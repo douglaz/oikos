@@ -1,4 +1,8 @@
-# impl-80 / C3R.n — the loss-renormalized saving split on the mint-free base
+# impl-80 / C3R.n — the loss-renormalized saving split on the producer-food-mint-free base
+
+> **Naming note (2026-08-04):** this heading originally read "on the mint-free base", the exact
+> shorthand §2 of this document forbids. Corrected to match §2. **No registered content — no
+> outcome, condition, constant, guard or procedure — is altered by this edit.**
 
 **Status:** pre-registration. Written before any run. Nothing below may be revised after first
 read of the data; every revision is a new spec.
@@ -53,9 +57,16 @@ authorizes. Selecting one is a separate pre-registered spec.
 
 **Substrate.** `SettlementConfig::frontier_mortal_producers_saving()`
 (`sim/src/settlement/scenarios.rs:508`), obs flag ON. Accurately named
-**producer-food-mint-free**: it zeroes `producer_subsistence` and producer-household
-`food_provision` over `frontier_mortal_producers_earned()`; the surrounding population is
-unchanged. It is *not* globally mint-free and must not be described as such.
+**producer-food-mint-free**: `producer_subsistence` and producer-household `food_provision` are
+both zero, and the surrounding population is unchanged. It is *not* globally mint-free and must
+not be described as such.
+
+> **⚠ ATTRIBUTION CORRECTED 2026-08-04.** This paragraph originally said the substrate zeroes
+> those two fields *over* `frontier_mortal_producers_earned()`, implying `earned()` still carries
+> the producer food mint. It does not: the zeroing is inside `earned()` itself
+> (`scenarios.rs:441` and `:450`), and `frontier_mortal_producers_saving()` (`:508`) adds only
+> `birth_stock_saving` + `Motive` on top. The resulting config — the registered substrate — is
+> unchanged; only the attribution is corrected.
 
 **Cells.** Exactly the landed C3R.d identity — seeds `{3, 7, 11, 19, 23}`, `RUN_TICKS = 1_600`,
 the existing four-cell classifier. Headline additionally run obs-OFF for the inertness twin.
@@ -159,7 +170,11 @@ most repeated error.
 ### 4.2 Tripwires (CANNOT fail on this substrate — not evidence of anything)
 
 `bid.target_not_provisioned`, `bid.money_good_or_zero_qty`, and `bid.defensive_exit` are
-**structurally unreachable here**, per their own documentation at `mod.rs:4749-4757`: unit wants
+**structurally unreachable here**, per their own documentation at `mod.rs:4749-4757` (which labels them "G-7 anomaly bucket" —
+that is the **archived microscope spec's** numbering, `docs/archive/impl-saving-loss-microscope.md`
+§G-7, and collides with *this* spec's G-7, the digest-inertness guard. Same token, two guards, in
+two documents this section routes between; the leaves are unnumbered tripwires here, and
+`clamp_zero` is deliberately G-5 data rather than a fourth tripwire): unit wants
 make a qty-1 bid always cover a shortfall of one; the staple is never the money good on this
 config; the defensive exit is arithmetically unreachable and debug-asserted.
 
@@ -201,8 +216,15 @@ the **correction rate** `N / U` per seed.
 
 - `CORRECTION_REPRODUCES` — `N * 2 > U` on ≥3 seeds.
 - `CORRECTION_ABSENT` — `N * 2 <= U` on ≥3 seeds. **Hypothesis-killing for §40's generality**: the
-  already-provisioned mass that dominated the mint-restored base does not dominate here, and §40's
-  correction is substrate-bound.
+  already-provisioned mass that dominated the mint-restored base does not dominate here.
+
+  > **⚠ INTERPRETATION CORRECTED 2026-08-04.** This bullet originally ended "and §40's correction
+  > is substrate-bound." That is wrong and would license the opposite action: §40's validity
+  > defect is **substrate-independent**, and removing already-provisioned bidders from the
+  > denominator remains **mandatory** here — it is exactly what `N` computes. What is
+  > substrate-bound is the *share* (24–38% here vs 65–100% on the mint-restored base).
+  > **The registered CONDITION is untouched** — still `N * 2 <= U` on ≥3 seeds. Only the gloss is
+  > corrected. See report §41 and impl-81 §5b.
 
 This is reported *independently* of §5.3. A dominant `N` establishes only **target already
 provisioned at the quote attempt**. It does **not** establish that finite wants caused reproductive
