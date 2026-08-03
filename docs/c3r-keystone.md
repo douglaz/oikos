@@ -83,9 +83,11 @@ minor. So the next lever should bypass all three at once rather than bet on one 
 > bid was warranted — the instrument's opportunity domain admitted already-satisfied members
 > (`mod.rs:10015-10028`). This is a validity defect, and it is substrate-independent. The **share**
 > is not: the 65–100% dominance was measured on C3R.m's substrate, which restores the producer mint,
-> and does not transfer to C3R.d's mint-free base. The paragraph above stands
+> and does not transfer to C3R.d's producer-food-mint-free base. The paragraph above stands
 > as the record of what was claimed; **"the split is economic, three ways" is retracted**, the
-> renormalized split is **open**, and the correct reading of this rung is C3R.d's own precise sentence:
+> renormalized split is **open** **[MEASURED 2026-08-03 — see `report-emergence-and-its-limits.md`
+> §41: the split is `MIXED_NO_MAJORITY`, qualified by the impl-81 leaf defect]**, and the correct
+> reading of this rung is C3R.d's own precise sentence:
 > *no uncommitted surplus reaches saving.* The arc's terminal claim is unaffected — it never routed
 > through this bucket.
 

@@ -112,7 +112,7 @@ summed.
 | 3 | Capital lengthens with saving (Böhm-Bawerk) | conditional | mechanisms present; long-horizon outcome unmeasured |
 | 4 | Production survives its producers | viability | C3R a–m; no substrate has sustained it |
 | 5a | Current-income closure | viability | C1N clears, but only where scarcity keeps need recurring |
-| 5b | **Reproductive-fund closure** | viability | ~7 attempts; the §8 measurement is pending |
+| 5b | **Reproductive-fund closure** | viability | ~7 attempts; the §8 measurement RAN 2026-08-03 (impl-80/C3R.n → `MIXED_NO_MAJORITY`, `CORRECTION_ABSENT`; report §41). `CORRECTION_ABSENT` is settled; only the **bucket** is pending impl-81 |
 | 6 | Credit expansion → malinvestment → bust (ABCT) | conditional | demonstrated in the lab on **designated** gold (`econ/src/scenario.rs:2177`) seeded by a *static* bridge — not runtime-emerged money; the live V2→M3 bridge is still missing (`game-spec.md` §13) |
 | 7 | Population checks on subsistence (Malthus) | conditional | landed (S14/S17) |
 | 8 | Price convergence with trade | conditional | sign only, one route |
@@ -267,11 +267,26 @@ project**; where one appears to conflict with the order below, this section wins
 is history, not an instruction.
 
 **First move, part 1 — the §40 measurement (already built).** Re-run the C3R.d cells under
-observation on their **own mint-free substrate** and read the loss decomposition there. Bounded
+observation on their **own producer-food-mint-free substrate** (impl-80 §2: *not* globally
+mint-free — the surrounding population is unchanged, and the shorthand invites exactly the
+over-general destitution prior the result then contradicts) and read the loss decomposition there. Bounded
 verdict either way. **No new lever.** Pre-registered in §40, engine-side and obs-gated — days, not a
 milestone. It discriminates destitution from allocation contention from already-provisioned satiation
 *on the correct substrate*, and applies the project's own doctrine — diagnostics before interventions
 — to the one place circumstance violated it.
+
+**Part 1 has run (impl-80 / C3R.n, 2026-08-03).** It returned `MIXED_NO_MAJORITY` and
+`CORRECTION_ABSENT` — see `report-emergence-and-its-limits.md` §41. Per its own §5.3 that bucket
+**triggers part 2 below** — but that trigger is **conditional, not merely deferred**.
+`CORRECTION_ABSENT` is **settled**; its bound proves it cannot move. The **bucket** is what impl-81
+re-reads, correcting a leaf defect (`NoGold` is returned before the already-provisioned check) that
+makes the correction mass a lower bound.
+
+**Part 2 is authorized only if impl-81 §5a returns `C3RN_BUCKET_CONFIRMED`.** impl-81 is the
+governing pre-registration for that re-read, and its own §5a exists because the bucket can flip.
+On any other outcome, what happens next is re-decided on the corrected numbers — not inherited
+from the landed run. Reading this as a purely temporal hold, satisfied by any re-read reporting
+anything, would start part 2 in violation of the registered spec.
 
 **First move, part 2 — the source split (needs instrumentation; conditional).** Tracing consumption
 and reproductive stock *by source* — earned income, retained production, founding endowment,
