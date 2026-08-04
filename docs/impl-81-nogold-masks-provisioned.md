@@ -171,8 +171,9 @@ masked mass is the *only* thing that can move `N`, and even absorbing all of it 
 on **0 of 5** seeds — and not narrowly: the closest margin is seed 23 at 36 against 48.
 
 So **§5.4 `CORRECTION_ABSENT` is robust and is recorded as settled now**, not pending. §40's
-correction still applies on this base — it is what `N` implements — but its **dominance** does not
-reproduce here. Only §5a remains open.
+correction applies on this base — it is what `N` implements — and on §40's own denominator
+(`N/no_bid_posted`) its dominance **reproduces** here, 85.7–100% against 65–100%. `CORRECTION_ABSENT`
+is a fact about `N/unfilled`, a different ratio, and does not test §40's claim. Only §5a remains open.
 
 The re-read still *reports* the correction, because a `BEHAVIOUR_CHANGED` result in §4 would
 invalidate the premise of the table above — but it is reported as a confirmation of a settled

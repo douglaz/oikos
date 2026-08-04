@@ -215,16 +215,31 @@ the **correction rate** `N / U` per seed.
 ### 5.4 Separately pre-registered: does §40's correction reproduce here?
 
 - `CORRECTION_REPRODUCES` — `N * 2 > U` on ≥3 seeds.
-- `CORRECTION_ABSENT` — `N * 2 <= U` on ≥3 seeds. **Hypothesis-killing for §40's generality**: the
-  already-provisioned mass that dominated the mint-restored base does not dominate here.
+- `CORRECTION_ABSENT` — `N * 2 <= U` on ≥3 seeds. The already-provisioned mass is not a majority
+  of `unfilled()`.
 
-  > **⚠ INTERPRETATION CORRECTED 2026-08-04.** This bullet originally ended "and §40's correction
-  > is substrate-bound." That is wrong and would license the opposite action: §40's validity
-  > defect is **substrate-independent**, and removing already-provisioned bidders from the
-  > denominator remains **mandatory** here — it is exactly what `N` computes. What is
-  > substrate-bound is the *share* (24–38% here vs 65–100% on the mint-restored base).
-  > **The registered CONDITION is untouched** — still `N * 2 <= U` on ≥3 seeds. Only the gloss is
-  > corrected. See report §41 and impl-81 §5b.
+  > **⚠ GLOSS CORRECTED 2026-08-04 — this bullet is not a test of §40's generality, though it was
+  > registered as one.** It originally read "**Hypothesis-killing for §40's generality**: the
+  > already-provisioned mass that dominated the mint-restored base does not dominate here," and
+  > ended "and §40's correction is substrate-bound."
+  >
+  > **Both halves are wrong, and the second error was found only when the first was corrected.**
+  >
+  > 1. §40's correction is **substrate-independent** — the validity defect does not depend on the
+  >    base — and removing already-provisioned bidders remains **mandatory** here. It is exactly
+  >    what `N` computes.
+  > 2. This condition **cannot test §40's dominance claim at all**, because the denominators
+  >    differ. §40's 65–100% is `NoUnprovidedTarget / no_bid_posted`
+  >    (`sim/tests/saving_loss_microscope.rs:422`, `mass = no_bid_posted`), while this condition
+  >    divides by `unfilled()`, which is strictly larger — it also carries ask scarcity and
+  >    competitive losses. On §40's own denominator this corpus gives **85.7–100%**, so the
+  >    dominance **reproduces** here.
+  >
+  > **The registered CONDITION is untouched** — still `N * 2 <= U` on ≥3 seeds, and it evaluated to
+  > `CORRECTION_ABSENT` as measured. Only what it *means* is corrected: it is a fact about
+  > `N/unfilled`, not a verdict on §40. Choosing a denominator that does not answer the question the
+  > gloss named is a design flaw in this pre-registration; it is recorded, not repaired, because the
+  > condition is registered. See report §41 and impl-81 §5b.
 
 This is reported *independently* of §5.3. A dominant `N` establishes only **target already
 provisioned at the quote attempt**. It does **not** establish that finite wants caused reproductive
