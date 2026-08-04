@@ -673,10 +673,7 @@ impl SeedRow {
     }
 }
 
-/// §4.1 G-1..G-3 and the §4.2 tripwires, on the windowed fold. Any failure here is
-/// `INSTRUMENT_INVALID` (§5.3): a run that fails one of these has no economic reading at all, so
-/// the suite stops rather than reporting a bucket.
-/// G-0 (review finding, codex 2026-08-04): the observer ACTUALLY RAN on this seed.
+/// G-0 (review finding, 2026-08-04): the observer ACTUALLY RAN on this seed.
 ///
 /// Without this the result-producing test passes vacuously. If the obs gate ever stops activating
 /// on this substrate — a changed flag, gate, or constructor — every count is zero, G-1..G-4 hold
@@ -702,6 +699,9 @@ fn assert_observation_is_live(seed: u64, obs: &SavingAllocationObs) {
     );
 }
 
+/// §4.1 G-1..G-3 and the §4.2 tripwires, on the windowed fold. Any failure here is
+/// `INSTRUMENT_INVALID` (§5.3): a run that fails one of these has no economic reading at all, so
+/// the suite stops rather than reporting a bucket.
 fn assert_leaf_guards(seed: u64, bid: BidOutcomeCounts, no_bid_posted: u64) {
     // G-1, outer partition. Fails if the per-tick fold and the run aggregate disagree — a
     // `NoBidPosted` opportunity recorded on a tick that opened no `supply_series` row would sit
