@@ -913,13 +913,15 @@ fn assert_bucket_determinate(bucket: Bucket, votes: &[Vote]) {
 enum Correction {
     /// `N * 2 > U` on ≥3 seeds — §40's correction reproduces on this substrate.
     Reproduces,
-    /// `N * 2 <= U` on ≥3 seeds — HYPOTHESIS-KILLING for §40's generality: the already-provisioned
-    /// mass that dominated the mint-restored base does not dominate here.
+    /// `N * 2 <= U` on ≥3 seeds — the already-provisioned mass is not a majority of `unfilled()`.
     ///
-    /// What is substrate-bound is the **share**, NOT the correction. §40's validity defect is
-    /// substrate-independent and removing already-provisioned bidders from the denominator remains
-    /// mandatory here — it is exactly what `N` does. Do not read this variant as licence to stop
-    /// applying it.
+    /// **This does NOT test §40's generality, despite impl-80 §5.4's gloss saying so.** §40's
+    /// 65-100% is `NoUnprovidedTarget / no_bid_posted` (`saving_loss_microscope.rs:422`), and
+    /// `unfilled()` is strictly larger — it also carries ask scarcity and competitive losses. On
+    /// §40's own denominator this corpus gives 85.7-100%, so the dominance REPRODUCES here.
+    ///
+    /// Removing already-provisioned bidders remains mandatory on this base — it is exactly what `N`
+    /// does. Never read this variant as licence to stop applying it.
     Absent,
 }
 

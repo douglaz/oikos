@@ -278,7 +278,9 @@ milestone. It discriminates destitution from allocation contention from already-
 **Part 1 has run (impl-80 / C3R.n, 2026-08-03).** It returned `MIXED_NO_MAJORITY` and
 `CORRECTION_ABSENT` — see `report-emergence-and-its-limits.md` §41. Per its own §5.3 that bucket
 **triggers part 2 below** — but that trigger is **conditional, not merely deferred**.
-`CORRECTION_ABSENT` is **settled**; its bound proves it cannot move. The **bucket** is what impl-81
+`CORRECTION_ABSENT` is **settled** as a fact about its own denominator (`N/unfilled`) — its bound
+proves it cannot move — but it is **not** a verdict on §40: on §40's denominator
+(`N/no_bid_posted`) the dominance reproduces here, 85.7–100%. See report §41. The **bucket** is what impl-81
 re-reads, correcting a leaf defect (`NoGold` is returned before the already-provisioned check) that
 makes the correction mass a lower bound.
 

@@ -2363,18 +2363,23 @@ that must sum to it exactly.
 | Pre-registered verdict | Result |
 |---|---|
 | §5.3 corpus bucket | **`MIXED_NO_MAJORITY`** — ballots: AllocationPriority ×2 (seeds 3, 23), OfferScarcity ×2 (7, 19), one abstention (11). Triggers plan §8 part 2 — **conditionally**: authorized only if impl-81 §5a returns `C3RN_BUCKET_CONFIRMED`. |
-| §5.4 correction | **`CORRECTION_ABSENT`** — `N*2 ≤ U` on 5/5 seeds. |
+| §5.4 correction | **`CORRECTION_ABSENT`** — `N*2 ≤ U` on 5/5 seeds, as registered. **This does not bear on §40's generality**: it is a test over `unfilled()`, while §40's shares are over `no_bid_posted`. See the corrected reading below. |
 
 **Two negative findings, both pre-registered as hypothesis-killing:**
 
-- **§40's correction still applies here; its DOMINANCE does not.** The *validity defect* — the
-  instrument counting already-provisioned bidders as contest losers — is **substrate-independent**,
-  and this run applies the correction exactly as §40 requires: 24–38% of unfilled opportunities are
-  removed from the denominator as non-losses. What does **not** reproduce is the *share* — 24–38%
-  here against 65–100% on the mint-restored base — so the already-provisioned mass is a minority
-  here rather than dominant. Transferring those shares across substrates, which
-  `plan-realism-scoreboard.md` §5.1 forbids, would have been wrong; this is the first measurement
-  run under that rule vindicating it.
+- **§40's correction applies here, and its dominance REPRODUCES.** On §40's own denominator —
+  `NoUnprovidedTarget / no_bid_posted`, which is how C3R.m's shares were computed
+  (`saving_loss_microscope.rs:422`, `mass = no_bid_posted`) — this run gives **85.7–100%**
+  (18/18, 18/18, 18/21, 18/19, 18/18), squarely inside the 65–100% band §40 reported. The
+  already-provisioned mass **dominates on this substrate too**.
+
+  > **⚠ This bullet originally claimed the opposite** — that the dominance failed to reproduce,
+  > citing 24–38% against 65–100%. That was a **denominator error, caught in review before merge**.
+  > The 24–38% figure is `N / unfilled()`, and `unfilled()` also contains ask scarcity and
+  > competitive losses; §40's figure is over `no_bid_posted` alone. The two are not comparable, and
+  > the corrected comparison reverses the reading. Recorded rather than deleted because the error
+  > is instructive: it is the same *class* as the substrate-transfer §5.1 forbids — a share moved
+  > between incompatible bases — committed while citing §5.1 as the lesson.
 - **Destitution is zero on all five seeds.** `cashless_at_attempt = 0` everywhere. The income wall
   the producer-food-mint-free prior predicted is **absent at the quote attempt**.
 
@@ -2401,12 +2406,15 @@ contaminated. The masked mass is bounded per seed by `cashless_at_attempt + rese
 
 **Neither verdict above is retracted, and they are not equally exposed.**
 
-**§5.4 `CORRECTION_ABSENT` is already robust.** The masked mass is the only thing that can move
-`N` under a behaviour-preserving relabel, and absorbing all of it still leaves `2N ≤ 42` against
-`U ≥ 48` on every seed — `CORRECTION_REPRODUCES` is unreachable, 0 of 5, closest margin seed 23
-at 36 vs 48. **That the already-provisioned mass does not
-dominate on this substrate is settled** — a claim about the *share*, not a licence to stop
-applying §40's correction, which remains required here and is applied above.
+**§5.4 `CORRECTION_ABSENT` is robust as a fact about its own denominator, and answers a different
+question than §40 posed.** The masked mass is the only thing that can move `N` under a
+behaviour-preserving relabel, and absorbing all of it still leaves `2N ≤ 42` against `U ≥ 48` on
+every seed — so `CORRECTION_REPRODUCES` is unreachable, 0 of 5, closest margin seed 23 at 36 vs
+48. What that settles is narrow: **the already-provisioned mass is not a majority of *unfilled***.
+It says nothing about §40's claim, which is a share of `no_bid_posted` — and on that denominator
+the mass **does** dominate here (85.7–100%). The pre-registration chose a denominator whose
+verdict does not test the hypothesis its own gloss named; that is a design flaw in impl-80 §5.4,
+recorded here and carried into impl-81 rather than silently reinterpreted.
 
 **§5.3's bucket is the exposed one.** It has no such bound: reclassification moves `L` as well as
 the family counts, so the corpus bucket is not monotone in the masked mass, and **endpoint
@@ -2483,5 +2491,5 @@ unexplained, and is its own spec.
 | C3R.k | The satiated-surplus ask — the arc's one tested lever (§39) | **`DOWNSTREAM_NULL`: the lever crosses the wall and re-ignition does not persist.** Causally delivers (116–293 flour ON vs 0 OFF) and is insufficient; exit attribution is test-backed (old-age death, **not** starvation, **not** de-adoption). |
 | C3R.l | The composition twin — both levers together | **`GRID-INVALID` — an instrument defect in the pre-registration, not an economic result.** A validity leg read a counter from the injection driver, structurally zero in a Motive cell at config time. **Archived off master** at tag `archive/c3rl-grid-invalid`; its post-hoc `PARTIAL_LIFT` is **adopted nowhere**. |
 | C3R.m | The bid-outcome diagnostic (§40) | **`RECORD-CORRECTION`, 5/5 seeds.** Splitting `no_bid_posted` with the engine's own bid rule showed it is **not a loss family**: 65–100% is `NoUnprovidedTarget` — the bidder's target was already provisioned, so no bid was warranted. A **validity defect of the instrument**, substrate-independent; forced the §40 correction. Destitution ≈0–5%; `ReservationConflict` exactly 0. |
-| C3R.n | The loss-renormalized split, measured (§41) | **`MIXED_NO_MAJORITY`** + **`CORRECTION_ABSENT`**, 5 seeds. Closes the measurement §40 left open. §40's correction still applies; its **dominance** does not (24–38% here vs 65–100% on the mint-restored base), so the already-provisioned mass is a minority on this base. **Destitution is zero on every seed.** Mass sits in OfferScarcity/AllocationPriority with no majority — neither §8 candidate mechanism is supported. **Qualified by impl-81**: `NoGold` is returned before the provisioned check, so `N` is a lower bound. |
+| C3R.n | The loss-renormalized split, measured (§41) | **`MIXED_NO_MAJORITY`** + **`CORRECTION_ABSENT`**, 5 seeds. Closes the measurement §40 left open. On §40's own denominator (`N/no_bid_posted`) the already-provisioned mass **dominates here too** — 85.7–100% against §40's 65–100%. (A pre-merge review caught the first draft comparing `N/unfilled` against that band and reading the dominance as failing; different denominators.) **Destitution is zero on every seed** — §40 left it "unmeasured, not disproven" on this base; it is now measured. Mass sits in OfferScarcity/AllocationPriority with no majority — neither §8 candidate mechanism is supported. **Qualified by impl-81**: `NoGold` is returned before the provisioned check, so `N` is a lower bound. |
 | RulesetV1 | The first named, versioned product-integration baseline | **product milestone (not a research result).** Freezes `frontier_capital()` + `stale_input_price_fix` as a self-contained snapshot with a version tag, a frozen-value pin, a provenance audit, and a chain-integration viability gate (passed 5/5; the fix-off control fails 4/5). Ships a register of ten knowingly-carried liabilities and **three release blockers**: mortality, emergent money, buyer income. |
